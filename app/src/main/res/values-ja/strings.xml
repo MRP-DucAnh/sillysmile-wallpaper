@@ -1,0 +1,68 @@
+<resources>
+    <string name="app_name" translatable="false">Wallpaper</string>
+
+    <string name="english" translatable="false">英語</string>
+    <string name="vietnamese" translatable="false">ベトナム語</string>
+    <string name="hindi" translatable="false">ヒンディー語</string>
+    <string name="spanish" translatable="false">スペイン語</string>
+    <string name="french" translatable="false">フランス語</string>
+    <string name="portuguese" translatable="false">ポルトガル語</string>
+    <string name="search">検索</string>
+    <string name="language">言語</string>
+
+    <string name="toolbar_title_settings">設定</string>
+
+    <!-- Onboarding Titles -->
+    <string name="onboard_title_1">壁紙をインポート</string>
+    <string name="onboard_title_2">ダブル壁紙</string>
+    <string name="onboard_title_3">プレビューして壁紙を設定</string>
+
+    <!-- Onboarding Descriptions -->
+    <string name="onboard_desc_1">お気に入りの壁紙を選択</string>
+    <string name="onboard_desc_2">ホーム画面とロック画面用のユニークな壁紙</string>
+    <string name="onboard_desc_3">プレビューしてお気に入りの壁紙を設定</string>
+
+
+    <string name="onboard_btn_next">次へ</string>
+    <string name="onboard_btn_start">開始する</string>
+
+    <string name="setting_language">言語</string>
+    <string name="setting_ratingus">評価する</string>
+    <string name="setting_privacy">プライバシー設定</string>
+    <string name="setting_shareapp">アプリを共有</string>
+    <string name="setting_terms">利用規約</string>
+
+    <string name="hello_blank_fragment">こんにちは、空のフラグメント</string>
+
+    <string name="dialog_setas">設定：</string>
+    <string name="dialog_home">ホーム画面</string>
+    <string name="dialog_lock">ロック画面</string>
+    <string name="dialog_both">ホーム画面とロック画面</string>
+
+    <string name="apply">適用</string>
+    <string name="preview">プレビュー</string>
+    <string name="setas">設定</string>
+
+    <string name="importwall">壁紙をインポート</string>
+    <string name="importlive">ライブ壁紙をインポート</string>
+
+    <string name="thanks_for_rating">評価ありがとうございます！フィードバックに感謝します。</string>
+    <string name="choose_one">一つ選択</string>
+    <string name="dialog_rating_title">評価していただけると嬉しいです。</string>
+
+    <string name="dialog_title_video_too_large">動画ファイルが大きすぎます</string>
+    <string name="dialog_description_video_too_large">選択した動画のサイズが許容範囲を超えています。小さい動画を選択してください。</string>
+    <string name="dialog_button_cancel">キャンセル</string>
+    <string name="dialog_button_go_setting">設定へ移動</string>
+
+    <string name="path_empty">動画のパスが空です</string>
+    <string name="wallpaper_description">カスタムプレビュー</string>
+
+    <string name="dialog_title_permission_denied">権限が拒否されました</string>
+    <string name="dialog_description_permission_denied">アプリが正常に動作するために、この権限が必要です。設定で許可してください。</string>
+    <string name="dialog_title_permission_rationale">権限が必要です</string>
+    <string name="dialog_description_permission_rationale">このアプリを正しく機能させるには、この権限が必要です。許可しますか？</string>
+
+    <string name="tv_done">完了</string>
+
+</resources>

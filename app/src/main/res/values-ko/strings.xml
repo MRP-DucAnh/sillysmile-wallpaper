@@ -1,0 +1,68 @@
+<resources>
+    <string name="app_name" translatable="false">Wallpaper</string>
+
+    <string name="english" translatable="false">영어</string>
+    <string name="vietnamese" translatable="false">베트남어</string>
+    <string name="hindi" translatable="false">힌디어</string>
+    <string name="spanish" translatable="false">스페인어</string>
+    <string name="french" translatable="false">프랑스어</string>
+    <string name="portuguese" translatable="false">포르투갈어</string>
+    <string name="search">검색</string>
+    <string name="language">언어</string>
+
+    <string name="toolbar_title_settings">설정</string>
+
+    <!-- Onboarding Titles -->
+    <string name="onboard_title_1">배경화면 가져오기</string>
+    <string name="onboard_title_2">더블 배경화면</string>
+    <string name="onboard_title_3">미리보기 및 배경화면 설정</string>
+
+    <!-- Onboarding Descriptions -->
+    <string name="onboard_desc_1">좋아하는 배경화면을 선택하세요</string>
+    <string name="onboard_desc_2">홈 화면과 잠금 화면을 위한 독특한 배경화면</string>
+    <string name="onboard_desc_3">미리보기하고 좋아하는 배경화면을 설정하세요</string>
+
+
+    <string name="onboard_btn_next">다음</string>
+    <string name="onboard_btn_start">시작하기</string>
+
+    <string name="setting_language">언어</string>
+    <string name="setting_ratingus">평가하기</string>
+    <string name="setting_privacy">개인정보 설정</string>
+    <string name="setting_shareapp">앱 공유</string>
+    <string name="setting_terms">이용 약관</string>
+
+    <string name="hello_blank_fragment">빈 프래그먼트입니다</string>
+
+    <string name="dialog_setas">다음으로 설정:</string>
+    <string name="dialog_home">홈 화면</string>
+    <string name="dialog_lock">잠금 화면</string>
+    <string name="dialog_both">홈 화면 및 잠금 화면</string>
+
+    <string name="apply">적용</string>
+    <string name="preview">미리보기</string>
+    <string name="setas">설정하기</string>
+
+    <string name="importwall">배경화면 가져오기</string>
+    <string name="importlive">라이브 배경화면 가져오기</string>
+
+    <string name="thanks_for_rating">평가해 주셔서 감사합니다! 귀하의 피드백을 소중히 여기겠습니다.</string>
+    <string name="choose_one">하나를 선택하세요</string>
+    <string name="dialog_rating_title">저희 앱을 평가해 주시면 감사하겠습니다.</string>
+
+    <string name="dialog_title_video_too_large">비디오 파일이 너무 큽니다</string>
+    <string name="dialog_description_video_too_large">선택한 비디오가 허용된 파일 크기 제한을 초과합니다. 더 작은 비디오를 선택해 주세요.</string>
+    <string name="dialog_button_cancel">취소</string>
+    <string name="dialog_button_go_setting">설정으로 이동</string>
+
+    <string name="path_empty">비디오 경로가 비어 있습니다</string>
+    <string name="wallpaper_description">사용자 지정 미리보기</string>
+
+    <string name="dialog_title_permission_denied">권한 거부됨</string>
+    <string name="dialog_description_permission_denied">앱이 정상적으로 작동하려면 이 권한이 필요합니다. 설정에서 권한을 허용해 주세요.</string>
+    <string name="dialog_title_permission_rationale">권한 필요</string>
+    <string name="dialog_description_permission_rationale">앱이 올바르게 작동하려면 이 권한이 필요합니다. 허용하시겠습니까?</string>
+
+    <string name="tv_done">완료</string>
+
+</resources>

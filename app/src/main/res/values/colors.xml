@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="background_main">#F6F6FF</color>
+
+    <color name="transparent">#00000000</color>
+    <color name="gray_transparent">#1A747172</color>
+    <color name="gray">#747172</color>
+    <color name="divider">#D1CECF</color>
+    <color name="red">#DF1F45</color>
+    <color name="purple">#5354BE</color>
+    <color name="blue">#40B8E0</color>
+
+
+    <color name="text_color">#FFFFFF</color>
+    <color name="text_color_unselected">#D1D1D1</color>
+    <color name="text_btn_purple">#5354BE</color>
+    <color name="btn_color_purple">#5354BE</color>
+    <color name="background_color">#1B1B1B</color>
+    <color name="background_item">#232323</color>
+    <color name="splash_card">#443F8E</color>
+    <color name="text_black_color">#1B1B1B</color>
+
+    <color name="background_card_dark_color">#232323</color>
+    <color name="dialog_background">#F2F2F2</color>
+    <color name="line_color">#363C3C43</color>
+
+    <color name="color_main">#797AFE</color>
+
+</resources>

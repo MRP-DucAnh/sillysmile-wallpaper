@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:background="@color/background_color"
+    android:orientation="vertical">
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/top"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="parent"
+        >
+        <include
+            android:id="@+id/toolBar"
+            layout="@layout/tool_bar" />
+        <TextView
+            android:id="@+id/doneBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/tv_done"
+            app:layout_constraintBottom_toBottomOf="@+id/toolBar"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:background="@drawable/background_btn_blueviolet"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="10dp"
+            android:layout_marginEnd="16dp"
+            android:textColor="@color/white"
+            android:layout_marginBottom="10dp"
+            />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+    <LinearLayout
+        android:id="@+id/search"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/size56"
+        android:layout_marginHorizontal="@dimen/size16"
+        android:layout_marginTop="@dimen/size5"
+        android:background="@drawable/bg_search"
+        android:orientation="horizontal"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@+id/top"
+        >
+
+        <ImageView
+            android:layout_width="@dimen/size20"
+            android:layout_height="@dimen/size20"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="@dimen/size16"
+            android:src="@drawable/ic_search" />
+
+        <EditText
+            android:id="@+id/edSearch"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="@dimen/size5"
+            android:layout_marginEnd="@dimen/size16"
+            android:background="@color/transparent"
+            android:hint="@string/search"
+            android:imeOptions="actionDone"
+            android:importantForAutofill="no"
+            android:inputType="text"
+            android:textColorHint="@color/white"
+            android:textColor="@color/text_color"
+            android:textSize="@dimen/size14"
+            />
+
+    </LinearLayout>
+
+
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rcl_language"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            tools:listitem="@layout/item_language"
+            android:layout_marginHorizontal="@dimen/size16"
+            android:layout_marginTop="@dimen/size10"
+            app:layout_constraintTop_toBottomOf="@+id/search"
+            />
+
+<!--    <FrameLayout-->
+<!--        android:id="@+id/frAdsNative"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:layout_marginHorizontal="@dimen/size10"-->
+<!--        android:layout_marginBottom="@dimen/size10"-->
+<!--        app:layout_constraintBottom_toBottomOf="parent"-->
+
+<!--        >-->
+
+<!--        <include-->
+<!--            android:id="@+id/shimmerContainerNative"-->
+<!--            layout="@layout/loading_native_ad_view_type1" />-->
+<!--    </FrameLayout>-->
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

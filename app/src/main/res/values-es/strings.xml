@@ -1,0 +1,67 @@
+<resources>
+    <string name="app_name" translatable="false">Wallpaper</string>
+
+    <string name="english" translatable="false">Inglés</string>
+    <string name="vietnamese" translatable="false">Vietnamita</string>
+    <string name="hindi" translatable="false">Hindi</string>
+    <string name="spanish" translatable="false">Español</string>
+    <string name="french" translatable="false">Francés</string>
+    <string name="portuguese" translatable="false">Portugués</string>
+    <string name="search">Buscar</string>
+    <string name="language">Idioma</string>
+
+    <string name="toolbar_title_settings">Configuración</string>
+
+    <!-- Onboarding Titles -->
+    <string name="onboard_title_1">Importar fondos de pantalla</string>
+    <string name="onboard_title_2">Fondos de pantalla dobles</string>
+    <string name="onboard_title_3">Vista previa y establecer fondo de pantalla</string>
+
+    <!-- Onboarding Descriptions -->
+    <string name="onboard_desc_1">Elige tu fondo de pantalla favorito</string>
+    <string name="onboard_desc_2">Fondos únicos para la pantalla de inicio y la pantalla de bloqueo</string>
+    <string name="onboard_desc_3">Vista previa y establece tu fondo de pantalla favorito</string>
+
+
+    <string name="onboard_btn_next">Siguiente</string>
+    <string name="onboard_btn_start">Comenzar</string>
+
+    <string name="setting_language">Idioma</string>
+    <string name="setting_ratingus">Califícanos</string>
+    <string name="setting_privacy">Configuración de Privacidad</string>
+    <string name="setting_shareapp">Compartir Aplicación</string>
+    <string name="setting_terms">Términos y Servicios</string>
+
+    <string name="hello_blank_fragment">Hola, fragmento en blanco</string>
+
+    <string name="dialog_setas">Establecer como:</string>
+    <string name="dialog_home">Pantalla de Inicio</string>
+    <string name="dialog_lock">Pantalla de Bloqueo</string>
+    <string name="dialog_both">Pantalla de Inicio y Bloqueo</string>
+
+    <string name="apply">Aplicar</string>
+    <string name="preview">Vista previa</string>
+    <string name="setas">Establecer como</string>
+
+    <string name="importwall">Importar Fondos</string>
+    <string name="importlive">Importar Fondos Animados</string>
+
+    <string name="thanks_for_rating">¡Gracias por tu calificación! Apreciamos tus comentarios.</string>
+    <string name="choose_one">Elige uno</string>
+    <string name="dialog_rating_title">Nos encantaría que nos calificaras.</string>
+
+    <string name="dialog_title_video_too_large">Archivo de Video Demasiado Grande</string>
+    <string name="dialog_description_video_too_large">El video seleccionado excede el tamaño permitido. Por favor, elige un video más pequeño.</string>
+    <string name="dialog_button_cancel">Cancelar</string>
+    <string name="dialog_button_go_setting">Ir a configuración</string>
+
+    <string name="path_empty">La ruta del video está vacía</string>
+    <string name="wallpaper_description">Vista previa personalizada</string>
+
+    <string name="dialog_title_permission_denied">Permiso Denegado</string>
+    <string name="dialog_description_permission_denied">La aplicación necesita este permiso para funcionar correctamente. Por favor, otórgalo en la configuración.</string>
+    <string name="dialog_title_permission_rationale">Permiso Requerido</string>
+    <string name="dialog_description_permission_rationale">Este permiso es necesario para que la aplicación funcione correctamente. ¿Deseas permitirlo?</string>
+
+    <string name="tv_done">Hecho</string>
+</resources>

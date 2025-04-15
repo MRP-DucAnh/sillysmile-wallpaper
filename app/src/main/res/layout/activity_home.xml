@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".component.main.ui.home.HomeActivity"
+    android:background="@color/background_color"
+    >
+
+    <include
+        android:id="@+id/toolBar"
+        layout="@layout/tool_bar" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@+id/toolBar"
+        android:layout_marginTop="20dp"
+        android:layout_marginHorizontal="16dp"
+        >
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/importBtn"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            app:layout_constraintDimensionRatio="320:166"
+            android:background="@drawable/home_import_btn"
+            app:layout_constraintTop_toTopOf="parent"
+            >
+            <TextView
+                android:layout_width="160dp"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/bevietnampro_bold"
+                android:textSize="26sp"
+                android:textColor="@color/text_color"
+                android:text="@string/importwall"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="20dp"
+                android:textStyle="bold"
+                />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/importLiveBtn"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            app:layout_constraintDimensionRatio="320:166"
+            android:background="@drawable/home_import_live_btn"
+            app:layout_constraintTop_toBottomOf="@id/importBtn"
+            android:layout_marginTop="20dp"
+            >
+            <TextView
+                android:layout_width="160dp"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/bevietnampro_bold"
+                android:textSize="26sp"
+                android:textColor="@color/text_color"
+                android:text="@string/importlive"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="20dp"
+                android:textStyle="bold"
+                />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

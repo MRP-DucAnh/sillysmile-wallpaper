@@ -1,0 +1,92 @@
+<resources>
+    <string name="app_name" translatable="false">Wallpaper</string>
+    <string name="facebook_app_id" translatable="false">570472572678042</string>
+    <string name="facebook_client_token" translatable="false">d9b28254c620cc56bb347970a571cada</string>
+
+    <string name="english" translatable="false">English</string>
+    <string name="vietnamese" translatable="false">Vietnamese</string>
+    <string name="hindi" translatable="false">Hindi</string>
+    <string name="spanish" translatable="false">Spanish</string>
+    <string name="french" translatable="false">French</string>
+    <string name="portuguese" translatable="false">Portuguese</string>
+    <string name="search" translatable="false">Search</string>
+    <string name="language" translatable="false">Language</string>
+
+    <string name="loading_ads" translatable="false">Loading ads…</string>
+
+<!--system-->
+    <string name="network_error_message" translatable="false">No network connection, please try again!</string>
+    <string name="network_error" translatable="false">Network error</string>
+    <string name="try_again" translatable="false">Try again</string>
+    <string name="confirm_exit" translatable="false">Do you want to exit?</string>
+    <string name="exit" translatable="false">Exit</string>
+    <string name="contain_ads" translatable="false">This action may contain advertising</string>
+    <string name="select_language_error" translatable="false">Please select language</string>
+
+    <!--    Tittle Tool bars-->
+    <string name="toolbar_title_settings">Settings</string>
+
+    <!-- Onboarding Titles -->
+    <string name="onboard_title_1">Import Wallpapers</string>
+    <string name="onboard_title_2">Double Wallpapers</string>
+    <string name="onboard_title_3">Preview and Set Wallpaper</string>
+
+    <!-- Onboarding Descriptions -->
+    <string name="onboard_desc_1">Choose your favorite Wallpaper</string>
+    <string name="onboard_desc_2">Unique wallpapers for home screen and lock screen</string>
+    <string name="onboard_desc_3">Preview and set your favorite wallpaper</string>
+
+    <!-- Onboarding Button Texts -->
+    <string name="onboard_btn_next">Next</string>
+    <string name="onboard_btn_start">Get Started</string>
+
+    <!--    Settings Screen-->
+    <string name="setting_language">Language</string>
+    <string name="setting_ratingus">Rating Us</string>
+    <string name="setting_privacy">Privacy Setting</string>
+    <string name="setting_shareapp">Share App</string>
+    <string name="setting_terms">Terms and Service</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+
+    <!--    bottom dialog set as-->
+    <string name="dialog_setas">Set As:</string>
+    <string name="dialog_home">Home Screen</string>
+    <string name="dialog_lock">Lock Screen</string>
+    <string name="dialog_both">Home Screen And Lock Screen</string>
+
+    <!--    preview-->
+    <string name="apply">Apply</string>
+    <string name="preview">Preview</string>
+    <string name="setas">Set as</string>
+
+    <!--    home-->
+    <string name="importwall">Import Wallpapers</string>
+    <string name="importlive">Import Live Wallpapers</string>
+
+    <!--dialog-->
+    <string name="thanks_for_rating">Thanks for your rating! We appreciate your feedback.</string>
+    <string name="choose_one">Choose_one</string>
+    <string name="dialog_rating_title">We\'d greatly appreciate if you can rate us.</string>
+
+
+    <!-- Dialog Warning -->
+    <string name="dialog_title_video_too_large">Video File Too Large</string>
+    <string name="dialog_description_video_too_large">The video you selected exceeds the allowed file size limit. Please choose a smaller video to proceed.</string>
+    <string name="dialog_button_cancel">Cancel</string>
+    <string name="dialog_button_go_setting">Go to setting</string>
+
+    <!--    ShowLiveWallpaperActivity-->
+    <string name="path_empty"> Video path is empty</string>
+    <string name="wallpaper_description"> custom preview</string>
+
+    <!-- Dialog titles and descriptions -->
+    <string name="dialog_title_permission_denied">Permission Denied</string>
+    <string name="dialog_description_permission_denied">The app requires this permission to function properly. Please grant permission in settings.</string>
+    <string name="dialog_title_permission_rationale">Permission Required</string>
+    <string name="dialog_description_permission_rationale">This permission is necessary for the app to work correctly. Do you want to allow it?</string>
+
+<!--    language activity-->
+    <string name="tv_done">Done</string>
+
+</resources>

@@ -1,0 +1,67 @@
+<resources>
+    <string name="app_name" translatable="false">Wallpaper</string>
+
+    <string name="english" translatable="false">Tiếng Anh</string>
+    <string name="vietnamese" translatable="false">Tiếng Việt</string>
+    <string name="hindi" translatable="false">Tiếng Hindi</string>
+    <string name="spanish" translatable="false">Tiếng Tây Ban Nha</string>
+    <string name="french" translatable="false">Tiếng Pháp</string>
+    <string name="portuguese" translatable="false">Tiếng Bồ Đào Nha</string>
+    <string name="search">Tìm kiếm</string>
+    <string name="language">Ngôn ngữ</string>
+
+    <string name="toolbar_title_settings">Cài đặt</string>
+
+    <!-- Onboarding Titles -->
+    <string name="onboard_title_1">Nhập hình nền</string>
+    <string name="onboard_title_2">Hình nền đôi</string>
+    <string name="onboard_title_3">Xem trước và đặt hình nền</string>
+
+    <!-- Onboarding Descriptions -->
+    <string name="onboard_desc_1">Chọn hình nền yêu thích của bạn</string>
+    <string name="onboard_desc_2">Hình nền độc đáo cho màn hình chính và màn hình khóa</string>
+    <string name="onboard_desc_3">Xem trước và đặt hình nền yêu thích của bạn</string>
+
+
+    <string name="onboard_btn_next">Tiếp theo</string>
+    <string name="onboard_btn_start">Bắt đầu</string>
+
+    <string name="setting_language">Ngôn ngữ</string>
+    <string name="setting_ratingus">Đánh giá ứng dụng</string>
+    <string name="setting_privacy">Cài đặt quyền riêng tư</string>
+    <string name="setting_shareapp">Chia sẻ ứng dụng</string>
+    <string name="setting_terms">Điều khoản dịch vụ</string>
+
+    <string name="hello_blank_fragment">Xin chào, đây là fragment trống</string>
+
+    <string name="dialog_setas">Đặt làm:</string>
+    <string name="dialog_home">Màn hình chính</string>
+    <string name="dialog_lock">Màn hình khóa</string>
+    <string name="dialog_both">Màn hình chính và màn hình khóa</string>
+
+    <string name="apply">Áp dụng</string>
+    <string name="preview">Xem trước</string>
+    <string name="setas">Đặt làm</string>
+
+    <string name="importwall">Nhập hình nền</string>
+    <string name="importlive">Nhập hình nền động</string>
+
+    <string name="thanks_for_rating">Cảm ơn bạn đã đánh giá! Chúng tôi rất trân trọng phản hồi của bạn.</string>
+    <string name="choose_one">Chọn một</string>
+    <string name="dialog_rating_title">Chúng tôi rất mong bạn có thể đánh giá ứng dụng.</string>
+
+    <string name="dialog_title_video_too_large">Tệp video quá lớn</string>
+    <string name="dialog_description_video_too_large">Video bạn đã chọn vượt quá giới hạn kích thước tệp cho phép. Vui lòng chọn video nhỏ hơn để tiếp tục.</string>
+    <string name="dialog_button_cancel">Hủy</string>
+    <string name="dialog_button_go_setting">Đi tới cài đặt</string>
+
+    <string name="path_empty">Đường dẫn video trống</string>
+    <string name="wallpaper_description">Xem trước tùy chỉnh</string>
+
+    <string name="dialog_title_permission_denied">Quyền bị từ chối</string>
+    <string name="dialog_description_permission_denied">Ứng dụng yêu cầu quyền này để hoạt động bình thường. Vui lòng cấp quyền trong cài đặt.</string>
+    <string name="dialog_title_permission_rationale">Yêu cầu quyền</string>
+    <string name="dialog_description_permission_rationale">Quyền này là cần thiết để ứng dụng hoạt động đúng. Bạn có muốn cho phép không?</string>
+
+    <string name="tv_done">Xong</string>
+</resources>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:tag="layout/item_language_0">
+
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/container"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/size56"
+        android:layout_gravity="center_vertical"
+        android:background="@drawable/background_item_language"
+        android:layout_marginBottom="10dp"
+
+        >
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/img_language"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/ic_vietnamese"
+
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:layout_marginHorizontal="16dp"
+            />
+
+        <TextView
+            android:id="@+id/tv_title_language"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/size16"
+            android:text="Vietnamese"
+            android:textColor="@color/text_color"
+            android:textSize="@dimen/size14"
+            app:layout_constraintBottom_toBottomOf="@+id/img_language"
+            app:layout_constraintEnd_toStartOf="@+id/sw_language"
+            app:layout_constraintStart_toEndOf="@+id/img_language"
+            app:layout_constraintTop_toTopOf="@+id/img_language" />
+
+        <androidx.appcompat.widget.AppCompatRadioButton
+            android:id="@+id/sw_language"
+            android:layout_width="@dimen/size30"
+            android:layout_height="@dimen/size30"
+            android:layout_marginEnd="@dimen/size10"
+            android:checked="false"
+            android:clickable="false"
+
+            android:visibility="visible"
+            android:buttonTint="@color/radio_button_tint"
+            app:layout_constraintBottom_toBottomOf="@+id/tv_title_language"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/tv_title_language" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>

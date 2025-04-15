@@ -1,0 +1,68 @@
+<resources>
+    <string name="app_name" translatable="false">Wallpaper</string>
+
+    <string name="english" translatable="false">Inglês</string>
+    <string name="vietnamese" translatable="false">Vietnamita</string>
+    <string name="hindi" translatable="false">Hindi</string>
+    <string name="spanish" translatable="false">Espanhol</string>
+    <string name="french" translatable="false">Francês</string>
+    <string name="portuguese" translatable="false">Português</string>
+    <string name="search">Buscar</string>
+    <string name="language">Idioma</string>
+
+    <string name="toolbar_title_settings">Configurações</string>
+
+    <!-- Onboarding Titles -->
+    <string name="onboard_title_1">Importar Papéis de Parede</string>
+    <string name="onboard_title_2">Papéis de Parede Duplos</string>
+    <string name="onboard_title_3">Visualizar e Definir Papel de Parede</string>
+
+    <!-- Onboarding Descriptions -->
+    <string name="onboard_desc_1">Escolha seu papel de parede favorito</string>
+    <string name="onboard_desc_2">Papéis de parede exclusivos para tela inicial e tela de bloqueio</string>
+    <string name="onboard_desc_3">Visualize e defina seu papel de parede favorito</string>
+
+
+    <string name="onboard_btn_next">Próximo</string>
+    <string name="onboard_btn_start">Começar</string>
+
+    <string name="setting_language">Idioma</string>
+    <string name="setting_ratingus">Avalie-nos</string>
+    <string name="setting_privacy">Configuração de Privacidade</string>
+    <string name="setting_shareapp">Compartilhar App</string>
+    <string name="setting_terms">Termos de Serviço</string>
+
+    <string name="hello_blank_fragment">Olá, fragmento em branco</string>
+
+    <string name="dialog_setas">Definir como:</string>
+    <string name="dialog_home">Tela Inicial</string>
+    <string name="dialog_lock">Tela de Bloqueio</string>
+    <string name="dialog_both">Tela Inicial e Tela de Bloqueio</string>
+
+    <string name="apply">Aplicar</string>
+    <string name="preview">Pré-visualizar</string>
+    <string name="setas">Definir como</string>
+
+    <string name="importwall">Importar Papéis de Parede</string>
+    <string name="importlive">Importar Papéis de Parede Animados</string>
+
+    <string name="thanks_for_rating">Obrigado por sua avaliação! Apreciamos seu feedback.</string>
+    <string name="choose_one">Escolha um</string>
+    <string name="dialog_rating_title">Adoraríamos que você nos avaliasse.</string>
+
+    <string name="dialog_title_video_too_large">Arquivo de Vídeo Muito Grande</string>
+    <string name="dialog_description_video_too_large">O vídeo selecionado excede o tamanho máximo permitido. Escolha um vídeo menor.</string>
+    <string name="dialog_button_cancel">Cancelar</string>
+    <string name="dialog_button_go_setting">Ir para Configurações</string>
+
+    <string name="path_empty">O caminho do vídeo está vazio</string>
+    <string name="wallpaper_description">Pré-visualização personalizada</string>
+
+    <string name="dialog_title_permission_denied">Permissão Negada</string>
+    <string name="dialog_description_permission_denied">O aplicativo precisa desta permissão para funcionar corretamente. Por favor, conceda-a nas configurações.</string>
+    <string name="dialog_title_permission_rationale">Permissão Necessária</string>
+    <string name="dialog_description_permission_rationale">Esta permissão é necessária para o funcionamento correto do aplicativo. Deseja permitir?</string>
+
+    <string name="tv_done">Concluído</string>
+
+</resources>

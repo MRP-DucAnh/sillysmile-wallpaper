@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <external-files-path name="images" path="images/" />
+
+    <!-- Thêm đường dẫn mới dành riêng cho việc chia sẻ -->
+    <cache-path name="shared_images" path="." />
+</paths>
