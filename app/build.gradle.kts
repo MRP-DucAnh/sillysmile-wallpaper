@@ -274,6 +274,8 @@ dependencies {
 //    implementation("com.google.ads.mediation:pangle:6.5.0.8.0") //Pangle
 //    implementation("com.google.ads.mediation:mintegral:16.9.61.0")
 
+    implementation ("com.arthenica:ffmpeg-kit-full:6.0")
+
 }
 
 // Allow references to generated code

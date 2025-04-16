@@ -16,6 +16,7 @@ import androidx.core.view.isVisible
 import com.afica.wallpaper.BuildConfig
 import com.afica.wallpaper.R
 import com.afica.wallpaper.base.activity.BaseActivity
+import com.afica.wallpaper.component.main.ui.animationsetting.AnimationSettingActivity
 import com.afica.wallpaper.component.main.ui.settings.SettingsActivity
 import com.afica.wallpaper.component.main.ui.showlivewallpaper.ShowLiveWallpaperActivity
 import com.afica.wallpaper.component.main.ui.showwallpaper.ShowWallpaperActivity
@@ -77,7 +78,7 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>()
         // Đăng ký listener cho permission request
 //        permissionRequest.addListener(this)
 
-
+        startAnimationSettingActivity()
 
         // Xóa ảnh đã chọn trước đó
         FileManager.deleteAllImages(this)
@@ -210,6 +211,10 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>()
         viewBinding.toolBar.btnRight.setOnClickListener {
             startActivity(Intent(this@HomeActivity, SettingsActivity::class.java))
         }
+    }
+
+    private fun startAnimationSettingActivity() {
+        startActivity(Intent(this@HomeActivity, AnimationSettingActivity::class.java))
     }
 
     private fun startShowWallpaperActivity() {

@@ -14,7 +14,7 @@
 
     <string name="loading_ads" translatable="false">Loading ads…</string>
 
-<!--system-->
+    <!--system-->
     <string name="network_error_message" translatable="false">No network connection, please try again!</string>
     <string name="network_error" translatable="false">Network error</string>
     <string name="try_again" translatable="false">Try again</string>
@@ -86,7 +86,7 @@
     <string name="dialog_title_permission_rationale">Permission Required</string>
     <string name="dialog_description_permission_rationale">This permission is necessary for the app to work correctly. Do you want to allow it?</string>
 
-<!--    language activity-->
+    <!--    language activity-->
     <string name="tv_done">Done</string>
 
 </resources>

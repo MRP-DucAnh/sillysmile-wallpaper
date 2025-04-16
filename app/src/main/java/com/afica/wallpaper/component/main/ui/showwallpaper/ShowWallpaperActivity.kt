@@ -145,27 +145,7 @@ class ShowWallpaperActivity : BaseActivity<ActivityShowWallpaperBinding>() {
     }
 
 
-    //hàm này đang truyền một đường dẫn của file ảnh nằm trong external storage
-    private fun openSystemWallpaperPreview(imagePath: String) {
 
-        val file = File(imagePath)
-        val uri = FileProvider.getUriForFile(this, "$packageName.provider", file)
-
-        val intent = Intent(WallpaperManager.ACTION_CROP_AND_SET_WALLPAPER).apply {
-            setDataAndType(uri, "image/*")
-            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION) // Cấp quyền đọc file
-        }
-
-        try {
-            startActivity(intent)
-        } catch (e: Exception) {
-            Toast.makeText(
-                this,
-                "Wallpaper preview is not supported on this device.",
-                Toast.LENGTH_SHORT
-            ).show()
-        }
-    }
 
     //truyền đường dẫn trực tiếp file ảnh trong gallery
     private fun openSystemWallpaperPreviewGallerySource(imagePath: String) {
