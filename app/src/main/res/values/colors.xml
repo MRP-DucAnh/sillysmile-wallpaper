@@ -28,4 +28,6 @@
 
     <color name="color_main">#797AFE</color>
 
+    <color name="unselected_color">#908D8D</color>
+
 </resources>

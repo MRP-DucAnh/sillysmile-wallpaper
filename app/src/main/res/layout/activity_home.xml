@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".component.main.ui.home.HomeActivity"
-    android:background="@color/background_color"
+
     >
 
     <include
@@ -79,27 +79,35 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         app:defaultNavHost="true"
-        app:layout_constraintBottom_toTopOf="@+id/bottomBar"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:navGraph="@navigation/app_nav" />
 
     <me.ibrahimsn.lib.SmoothBottomBar
         android:id="@+id/bottomBar"
         android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:elevation="12dp"
-        app:menu="@menu/bottom_menu"
-        app:backgroundColor="#0D0A0B"
-        app:labelVisibilityMode="labeled"
-        app:itemIconTint="@color/bottom_nav_color_selector"
+        android:layout_height="66dp"
 
-        app:indicatorRadius="8dp"
+        app:menu="@menu/bottom_menu"
+        app:backgroundColor="@color/transparent"
+
+        app:itemIconTint="@color/bottom_nav_color_selector"
+        app:elevation="12dp"
+        android:background="@drawable/background_bottombar"
+        app:cornerRadius="20dp"
+        app:indicatorRadius="28dp"
+        app:indicatorColor="#EA436C"
         app:textSize="14sp"
-        app:iconMargin="8dp"
+        app:iconMargin="4dp"
+        app:iconTintActive="@color/white"
+        app:iconTint="@color/unselected_color"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:iconSize="24dp"/>
+        app:iconSize="20dp"
+        android:layout_marginBottom="50dp"
+        android:layout_marginHorizontal="40dp"
+        />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>
