@@ -5,9 +5,9 @@
     android:layout_height="wrap_content"
 
     >
-    <LinearLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="@dimen/size48"
+        android:layout_height="wrap_content"
         android:layout_marginTop="20dp"
         >
         <androidx.appcompat.widget.AppCompatImageButton
@@ -19,15 +19,18 @@
             android:background="@drawable/background_circle_button_selector"
             android:src="@drawable/ic_back"
             android:tint="@color/white"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
             />
 
         <TextView
             android:id="@+id/tvTitle"
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:layout_marginHorizontal="@dimen/size5"
+            android:layout_marginHorizontal="@dimen/size90"
             android:layout_weight="1"
-            android:gravity="center_vertical"
+            android:gravity="center"
             android:text="@string/app_name"
             android:textColor="@color/white"
             android:textSize="@dimen/size20"
@@ -35,16 +38,27 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            android:layout_marginStart="16dp"
-            />
-        <View
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
+            android:textAlignment="center"
+            app:layout_constraintBottom_toBottomOf="parent"
             />
 
-        <androidx.appcompat.widget.AppCompatImageButton
+
+        <ImageView
             android:id="@+id/btnRight"
+            android:layout_width="@dimen/size40"
+            android:layout_height="@dimen/size40"
+            android:layout_gravity="center_vertical"
+            android:layout_marginEnd="@dimen/size5"
+
+            android:src="@drawable/ic_done"
+            android:visibility="invisible"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            />
+
+        <ImageView
+            android:id="@+id/btnRight2"
             android:layout_width="@dimen/size40"
             android:layout_height="@dimen/size40"
             android:layout_gravity="center_vertical"
@@ -52,9 +66,11 @@
             android:background="@drawable/background_circle_button_selector"
             android:src="@drawable/ic_done"
             android:visibility="invisible"
-
+            app:layout_constraintEnd_toStartOf="@+id/btnRight"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
             />
-    </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
 </LinearLayout>
 

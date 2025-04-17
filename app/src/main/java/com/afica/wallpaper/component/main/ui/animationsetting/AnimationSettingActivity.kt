@@ -2,7 +2,9 @@ package com.afica.wallpaper.component.main.ui.animationsetting
 
 import android.content.Context
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.graphics.SurfaceTexture
+import android.graphics.Typeface
 import android.net.Uri
 import android.os.Bundle
 import android.view.Surface
@@ -14,6 +16,8 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.afica.wallpaper.R
 import com.afica.wallpaper.base.activity.BaseActivity
+import com.afica.wallpaper.component.main.ui.home.HomeActivity
+import com.afica.wallpaper.component.main.ui.settings.SettingsActivity
 import com.afica.wallpaper.component.main.ui.videopreview.VideoPreviewActivity
 import com.afica.wallpaper.databinding.ActivityAnimationSettingBinding
 import com.afica.wallpaper.utils.video.VideoRenderer
@@ -50,13 +54,7 @@ class AnimationSettingActivity : BaseActivity<ActivityAnimationSettingBinding>()
         }
         viewBinding.exportButton.setOnClickListener { exportAdjustedVideo() }
 
-        viewBinding.previewButton.setOnClickListener {
-            val intent = Intent(this, VideoPreviewActivity::class.java)
-            intent.putExtra("VIDEO_PATH", videoPath)
-            intent.putExtra("SIZE_PROGRESS", viewBinding.sizeSeekBar.progress)
-            intent.putExtra("POSITION_PROGRESS", viewBinding.positionSeekBar.progress)
-            startActivity(intent)
-        }
+        setUpToolBarView()
     }
 
     private fun setupPlayer() {
@@ -177,6 +175,28 @@ class AnimationSettingActivity : BaseActivity<ActivityAnimationSettingBinding>()
             }
         } catch (e: IOException) {
             e.printStackTrace()
+        }
+    }
+
+    private fun setUpToolBarView() {
+        viewBinding.apply {
+            toolBar.tvTitle.text = getString(R.string.animationsetting)
+            toolBar.btnRight.visibility = View.VISIBLE
+            toolBar.btnLeft.visibility = View.VISIBLE
+            toolBar.btnRight.setImageResource(R.drawable.preview_btn)
+//            toolBar.tvTitle.setTextColor(resources.getColor(R.color.purple, theme))
+//            toolBar.btnRight.setImageTintList(ColorStateList.valueOf(resources.getColor(R.color.white, theme)))
+            toolBar.tvTitle.typeface = Typeface.createFromAsset(assets, "fonts/belanosima.ttf")
+            toolBar.tvTitle.textSize = 20f
+        }
+
+        // Xử lý click vào nút Settings
+        viewBinding.toolBar.btnRight.setOnClickListener {
+            val intent = Intent(this, VideoPreviewActivity::class.java)
+            intent.putExtra("VIDEO_PATH", videoPath)
+            intent.putExtra("SIZE_PROGRESS", viewBinding.sizeSeekBar.progress)
+            intent.putExtra("POSITION_PROGRESS", viewBinding.positionSeekBar.progress)
+            startActivity(intent)
         }
     }
 

@@ -7,6 +7,7 @@
     android:layout_height="match_parent"
     tools:context=".component.main.ui.animationsetting.AnimationSettingActivity"
     android:orientation="vertical"
+    android:background="@drawable/background"
     >
 
 
@@ -19,7 +20,7 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="60dp"
+        android:layout_marginTop="80dp"
         >
 
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -67,42 +68,85 @@
 <LinearLayout
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    app:layout_constraintTop_toBottomOf="@+id/phone"
+   app:layout_constraintBottom_toBottomOf="parent"
     android:orientation="vertical"
-    android:layout_marginTop="10dp"
+    android:layout_marginBottom="50dp"
+    android:gravity="center"
     >
-    <SeekBar
-        android:id="@+id/sizeSeekBar"
-        android:layout_width="250dp"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="20dp" />
+        android:orientation="vertical"
+        android:background="@drawable/background_card_transparent"
+        android:layout_marginHorizontal="16dp"
+        android:paddingVertical="20dp"
+        >
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/size"
+            android:textColor="@color/text_color"
+            android:layout_marginStart="16dp"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            />
 
-    <SeekBar
-        android:id="@+id/positionSeekBar"
-        android:layout_width="250dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp" />
+        <SeekBar
+            android:id="@+id/sizeSeekBar"
+            android:layout_width="match_parent"
+            android:layout_height="21dp"
+            android:thumb="@drawable/thumb_icon2"
+            android:progressDrawable="@drawable/background_proccess"
+            android:max="200"
+            android:progress="50"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:layout_marginTop="10dp"
+            />
 
-    <Button
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/size"
+            android:textColor="@color/text_color"
+            android:layout_marginStart="16dp"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:layout_marginTop="20dp"
+            />
+
+        <SeekBar
+            android:id="@+id/positionSeekBar"
+            android:layout_width="match_parent"
+            android:layout_height="21dp"
+            android:thumb="@drawable/thumb_icon2"
+            android:progressDrawable="@drawable/background_proccess"
+            android:progress="50"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:layout_marginTop="10dp"
+            />
+
+    </LinearLayout>
+
+
+
+    <ImageView
         android:id="@+id/exportButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
         android:text="Xuất video"
         android:layout_marginTop="20dp"
         android:backgroundTint="@color/red"
+        android:layout_marginBottom="20dp"
+        android:src="@drawable/export_btn"
         android:textColor="#FFF" />
 </LinearLayout>
 
-    <Button
-        android:id="@+id/previewButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Xem trước"
-        android:layout_marginTop="10dp"
-        android:backgroundTint="@color/red"
-        android:textColor="#FFF"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        />
+
+
+    <include
+        android:id="@+id/toolBar"
+        layout="@layout/tool_bar" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,21 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Background của progress (phần chưa chạy) -->
+    <item android:id="@android:id/background">
+        <shape android:shape="rectangle">
+            <solid android:color="#D4D1D2"/> <!-- Màu nền -->
+            <size android:height="3dp"/> <!-- Điều chỉnh chiều cao -->
+            <corners android:radius="10dp"/>
+        </shape>
+    </item>
+
+    <!-- Thanh tiến trình đã chạy -->
+    <item android:id="@android:id/progress">
+        <clip>
+            <shape android:shape="rectangle">
+                <solid android:color="#FB4F78"/> <!-- Màu tiến trình -->
+                <size android:height="3dp"/> <!-- Điều chỉnh chiều cao -->
+                <corners android:radius="10dp"/>
+            </shape>
+        </clip>
+    </item>
+</layer-list>

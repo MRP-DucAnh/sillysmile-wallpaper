@@ -88,5 +88,7 @@
 
     <!--    language activity-->
     <string name="tv_done">Done</string>
+    <string name="size">Size</string>
+    <string name="animationsetting">Animation Setting</string>
 
 </resources>

@@ -24,7 +24,7 @@
             android:text="@string/tv_done"
             app:layout_constraintBottom_toBottomOf="@+id/toolBar"
             app:layout_constraintEnd_toEndOf="parent"
-            android:background="@drawable/background_btn_blueviolet"
+            android:background="@drawable/background_card_transparent"
             android:paddingHorizontal="14dp"
             android:paddingVertical="10dp"
             android:layout_marginEnd="16dp"
