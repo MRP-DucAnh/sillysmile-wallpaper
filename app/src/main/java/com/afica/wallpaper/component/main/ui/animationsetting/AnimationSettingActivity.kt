@@ -19,6 +19,7 @@ import com.afica.wallpaper.base.activity.BaseActivity
 import com.afica.wallpaper.component.main.ui.home.HomeActivity
 import com.afica.wallpaper.component.main.ui.settings.SettingsActivity
 import com.afica.wallpaper.component.main.ui.videopreview.VideoPreviewActivity
+import com.afica.wallpaper.data.database.AppMemmory
 import com.afica.wallpaper.databinding.ActivityAnimationSettingBinding
 import com.afica.wallpaper.utils.video.VideoRenderer
 import com.arthenica.ffmpegkit.FFmpegKit
@@ -42,7 +43,7 @@ class AnimationSettingActivity : BaseActivity<ActivityAnimationSettingBinding>()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        videoPath = copyAssetToCache(this, "video/2.mp4")
+        videoPath = copyAssetToCache(this, AppMemmory.currentVideoPath)
 
         setupPlayer()
         setupSeekBars()
