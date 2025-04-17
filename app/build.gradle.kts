@@ -276,6 +276,8 @@ dependencies {
 
     implementation ("com.arthenica:ffmpeg-kit-full:6.0")
 
+    //smooth bottom bar
+    implementation ("com.github.ibrahimsn98:SmoothBottomBar:1.7.9")
 }
 
 // Allow references to generated code

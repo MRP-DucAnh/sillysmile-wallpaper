@@ -11,8 +11,10 @@ import android.os.Bundle
 import android.provider.Settings
 import android.util.Log
 import android.view.View
+import android.widget.PopupMenu
 import android.widget.Toast
 import androidx.core.view.isVisible
+import androidx.navigation.fragment.findNavController
 import com.afica.wallpaper.BuildConfig
 import com.afica.wallpaper.R
 import com.afica.wallpaper.base.activity.BaseActivity
@@ -74,11 +76,16 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>()
 
     override fun initViews() {
         super.initViews()
+        val navHomeFragment = supportFragmentManager.findFragmentById(R.id.fragmentContainerView)
+        val navController = navHomeFragment!!.findNavController()
+        val popupMenu = PopupMenu(this, null)
+        popupMenu.inflate(R.menu.bottom_menu)
+        viewBinding.bottomBar.setupWithNavController(popupMenu.menu, navController)
 
         // Đăng ký listener cho permission request
 //        permissionRequest.addListener(this)
 
-        startAnimationSettingActivity()
+//        startAnimationSettingActivity()
 
         // Xóa ảnh đã chọn trước đó
         FileManager.deleteAllImages(this)

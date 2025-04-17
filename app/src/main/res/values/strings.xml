@@ -90,5 +90,8 @@
     <string name="tv_done">Done</string>
     <string name="size">Size</string>
     <string name="animationsetting">Animation Setting</string>
+    <string name="home">Home</string>
+    <string name="favorite">Favorite</string>
+    <string name="history">History</string>
 
 </resources>
