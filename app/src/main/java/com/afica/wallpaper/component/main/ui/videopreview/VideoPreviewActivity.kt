@@ -1,102 +1,94 @@
 package com.afica.wallpaper.component.main.ui.videopreview
 
-import android.content.Context
+import android.content.Intent
+import android.graphics.SurfaceTexture
 import android.net.Uri
 import android.os.Bundle
-import android.widget.Toast
+import android.view.Surface
+import android.view.TextureView
 import androidx.appcompat.app.AppCompatActivity
+import com.afica.wallpaper.R
+import com.afica.wallpaper.base.activity.BaseActivity
 import com.afica.wallpaper.databinding.ActivityVideoPreviewBinding
+
 import com.google.android.exoplayer2.ExoPlayer
 import com.google.android.exoplayer2.MediaItem
 import com.google.android.exoplayer2.Player
-import java.io.File
 
-class VideoPreviewActivity : AppCompatActivity() {
+class VideoPreviewActivity : BaseActivity<ActivityVideoPreviewBinding>() {
 
-    private lateinit var binding: ActivityVideoPreviewBinding
-    private var player: ExoPlayer? = null
+
+    private lateinit var player: ExoPlayer
+    private var videoPath: String = ""
+    private var sizeProgress: Int = 100 // Mặc định 100
+    private var positionProgress: Int = 100 // Mặc định 100
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = ActivityVideoPreviewBinding.inflate(layoutInflater)
-        setContentView(binding.root)
 
-        // Lấy video path từ 2 nguồn:
-        // 1. Từ intent (khi preview trước khi lưu)
-        // 2. Từ file lưu trong bộ nhớ trong (khi mở lại sau khi lưu)
-        val videoPath = intent.getStringExtra("VIDEO_PATH") ?: getSavedVideoPath()
 
-        if (videoPath != null && File(videoPath).exists()) {
-            initializePlayer(videoPath)
-        } else {
-            Toast.makeText(this, "Không tìm thấy video hoặc file video bị hỏng", Toast.LENGTH_SHORT).show()
-            finish()
-        }
+        // Nhận dữ liệu từ Intent
+        videoPath = intent.getStringExtra("VIDEO_PATH") ?: ""
+        sizeProgress = intent.getIntExtra("SIZE_PROGRESS", 100)
+        positionProgress = intent.getIntExtra("POSITION_PROGRESS", 100)
+
+        setupPlayer()
     }
 
-    private fun getSavedVideoPath(): String? {
-        return try {
-            val path = openFileInput("URL").bufferedReader().use { it.readText() }
-            if (File(path).exists()) path else null
-        } catch (e: Exception) {
-            null
-        }
+    override fun provideViewBinding(): ActivityVideoPreviewBinding {
+        return ActivityVideoPreviewBinding.inflate(layoutInflater)
     }
 
-    private fun initializePlayer(videoPath: String) {
-        try {
-            player = ExoPlayer.Builder(this).build().apply {
-                val mediaItem = MediaItem.fromUri(Uri.parse(videoPath))
-                setMediaItem(mediaItem)
-                repeatMode = Player.REPEAT_MODE_ALL
-                playWhenReady = true
-                addListener(object : Player.Listener {
-                    override fun onPlayerError(error: com.google.android.exoplayer2.PlaybackException) {
-                        super.onPlayerError(error)
-                        runOnUiThread {
-                            Toast.makeText(
-                                this@VideoPreviewActivity,
-                                "Lỗi phát video: ${error.message}",
-                                Toast.LENGTH_LONG
-                            ).show()
-                        }
-                        finish()
-                    }
+    private fun setupPlayer() {
+        player = ExoPlayer.Builder(this).build().apply {
+            val mediaItem = MediaItem.fromUri(Uri.parse(videoPath))
+            setMediaItem(mediaItem)
+            repeatMode = Player.REPEAT_MODE_ALL
+            prepare()
+        }
 
-                    override fun onPlayerStateChanged(playWhenReady: Boolean, playbackState: Int) {
-                        if (playbackState == Player.STATE_IDLE || playbackState == Player.STATE_ENDED) {
-                            runOnUiThread {
-                                Toast.makeText(
-                                    this@VideoPreviewActivity,
-                                    "Không thể phát video",
-                                    Toast.LENGTH_LONG
-                                ).show()
-                            }
-                        }
-                    }
-                })
-                prepare()
+        viewBinding.textureView.surfaceTextureListener = object : TextureView.SurfaceTextureListener {
+            override fun onSurfaceTextureAvailable(surface: SurfaceTexture, width: Int, height: Int) {
+                player.setVideoSurface(Surface(surface))
+                player.playWhenReady = true
+
+                // Đặt vị trí và scale sau khi surface đã sẵn sàng
+                viewBinding.backgroundView.post {
+                    adjustTextureView()
+                }
             }
-            binding.videoView.player = player
-        } catch (e: Exception) {
-            Toast.makeText(this, "Lỗi khởi tạo trình phát video: ${e.message}", Toast.LENGTH_LONG).show()
-            finish()
+
+            override fun onSurfaceTextureSizeChanged(surface: SurfaceTexture, width: Int, height: Int) {}
+            override fun onSurfaceTextureDestroyed(surface: SurfaceTexture): Boolean {
+                player.setVideoSurface(null)
+                return true
+            }
+            override fun onSurfaceTextureUpdated(surface: SurfaceTexture) {}
         }
     }
 
-    override fun onPause() {
-        super.onPause()
-        player?.pause()
-    }
+    private fun adjustTextureView() {
+        // Tính toán scale từ sizeProgress (giống AnimationSettingActivity)
+        val scale = sizeProgress / 100f
+        viewBinding.textureView.scaleX = scale
+        viewBinding.textureView.scaleY = scale
 
-    override fun onResume() {
-        super.onResume()
-        player?.play()
+        // Tính toán vị trí từ positionProgress (giống AnimationSettingActivity)
+        val backgroundHeight = viewBinding.backgroundView.height.toFloat()
+        val textureHeight = viewBinding.textureView.height * viewBinding.textureView.scaleY
+
+        // Tính toán giống như trong AnimationSettingActivity
+        val minY = textureHeight / 2
+        val maxY = backgroundHeight - textureHeight / 2
+        val range = maxY - minY
+        val newY = minY + (range * positionProgress / 100f)
+
+
+        viewBinding.textureView.y = newY - textureHeight / 2
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        player?.release()
-        player = null
+        player.release()
     }
 }

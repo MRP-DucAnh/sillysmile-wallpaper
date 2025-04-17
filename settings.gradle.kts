@@ -26,7 +26,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Silly Smile"
+rootProject.name = "SillySmile"
 include(":app")
 //include(":ads")
  
