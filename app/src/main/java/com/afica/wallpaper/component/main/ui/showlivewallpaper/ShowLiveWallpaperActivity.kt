@@ -14,7 +14,7 @@ import com.afica.wallpaper.R
 import com.afica.wallpaper.base.activity.BaseActivity
 import com.afica.wallpaper.component.main.ui.settings.SettingsActivity
 import com.afica.wallpaper.component.main.ui.showlivewallpaper.preview.LiveWallpaperPreviewActivity
-import com.afica.wallpaper.data.database.AppMemmory
+import com.afica.wallpaper.data.AppMemmory
 import com.afica.wallpaper.databinding.ActivityShowLiveWallpaperBinding
 import com.afica.wallpaper.utils.handledoubleclick.setSafeOnClickListener
 import com.afica.wallpaper.utils.wallpaperhelper.VideoLiveWallpaperService

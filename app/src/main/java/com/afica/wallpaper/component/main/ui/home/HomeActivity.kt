@@ -24,7 +24,7 @@ import com.afica.wallpaper.component.main.ui.animationsetting.AnimationSettingAc
 import com.afica.wallpaper.component.main.ui.settings.SettingsActivity
 import com.afica.wallpaper.component.main.ui.showlivewallpaper.ShowLiveWallpaperActivity
 import com.afica.wallpaper.component.main.ui.showwallpaper.ShowWallpaperActivity
-import com.afica.wallpaper.data.database.AppMemmory
+import com.afica.wallpaper.data.AppMemmory
 import com.afica.wallpaper.databinding.ActivityHomeBinding
 import com.afica.wallpaper.di.HomeAdInter
 import com.afica.wallpaper.utils.FileManager

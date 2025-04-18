@@ -11,7 +11,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import com.afica.wallpaper.base.viewmodel.BaseViewModel
-import com.afica.wallpaper.data.database.AppMemmory
+import com.afica.wallpaper.data.AppMemmory
 import com.google.android.exoplayer2.ExoPlayer
 import com.google.android.exoplayer2.MediaItem
 import dagger.hilt.android.lifecycle.HiltViewModel

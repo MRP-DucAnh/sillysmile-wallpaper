@@ -11,8 +11,8 @@ import androidx.activity.result.contract.ActivityResultContract
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.net.toUri
 import androidx.fragment.app.Fragment
-import com.afica.wallpaper.data.database.AppMemmory
-import com.afica.wallpaper.data.database.AppMemmory.currentImageGalleryPath
+import com.afica.wallpaper.data.AppMemmory
+import com.afica.wallpaper.data.AppMemmory.currentImageGalleryPath
 import com.yalantis.ucrop.UCrop
 import java.io.File
 

@@ -19,7 +19,7 @@ import com.afica.wallpaper.base.activity.BaseActivity
 import com.afica.wallpaper.component.main.ui.home.HomeActivity
 import com.afica.wallpaper.component.main.ui.settings.SettingsActivity
 import com.afica.wallpaper.component.main.ui.videopreview.VideoPreviewActivity
-import com.afica.wallpaper.data.database.AppMemmory
+import com.afica.wallpaper.data.AppMemmory
 import com.afica.wallpaper.databinding.ActivityAnimationSettingBinding
 import com.afica.wallpaper.utils.video.VideoRenderer
 import com.arthenica.ffmpegkit.FFmpegKit

@@ -7,7 +7,7 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
-import com.afica.wallpaper.data.database.AppMemmory
+import com.afica.wallpaper.data.AppMemmory
 import java.io.IOException
 
 

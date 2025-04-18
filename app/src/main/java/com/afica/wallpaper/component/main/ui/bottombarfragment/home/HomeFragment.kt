@@ -1,9 +1,12 @@
 package com.afica.wallpaper.component.main.ui.bottombarfragment.home
 
+import android.content.Intent
+import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.viewModels
 import com.afica.wallpaper.R
 import com.afica.wallpaper.base.fragment.BaseFragment
+import com.afica.wallpaper.component.main.ui.settings.SettingsActivity
 import com.afica.wallpaper.databinding.FragmentHomeBinding
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -75,9 +78,16 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
     }
 
     private fun  setUpToolBar(){
-        viewBinding.toolBar.tvTitle.text = getString(R.string.app_name)
+        viewBinding.toolBar.tvTitle.text = getString(R.string.discoverwallpapers)
+        viewBinding.toolBar.btnRight.visibility = View.VISIBLE
+        viewBinding.toolBar.btnRightImg.setImageResource(R.drawable.icon_settings)
+        viewBinding.toolBar.btnRight.setOnClickListener {
+            startActivity(Intent(requireContext(), SettingsActivity::class.java))
+        }
+
 
     }
+
 
 
 }

@@ -93,5 +93,11 @@
     <string name="home">Home</string>
     <string name="favorite">Favorite</string>
     <string name="history">History</string>
+    <string name="discoverwallpapers">Discover Wallpapers</string>
+    <string name="seemore">See more</string>
+    <string name="sillysmile">Silly Smile</string>
+    <string name="fkwallpaper">4K Wallpaper</string>
+    <string name="doublewallpaper">Double Wallpaper</string>
+    <string name="favoritewallpaper">Favorite Wallpaper</string>
 
 </resources>

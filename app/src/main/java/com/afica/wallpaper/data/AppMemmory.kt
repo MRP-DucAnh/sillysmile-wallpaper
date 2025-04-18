@@ -1,4 +1,4 @@
-package com.afica.wallpaper.data.database
+package com.afica.wallpaper.data
 
 object AppMemmory {
 

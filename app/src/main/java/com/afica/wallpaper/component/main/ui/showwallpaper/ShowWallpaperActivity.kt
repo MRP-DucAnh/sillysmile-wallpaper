@@ -14,7 +14,7 @@ import androidx.lifecycle.lifecycleScope
 
 import com.afica.wallpaper.R
 import com.afica.wallpaper.base.activity.BaseActivity
-import com.afica.wallpaper.data.database.AppMemmory
+import com.afica.wallpaper.data.AppMemmory
 import com.afica.wallpaper.databinding.ActivityShowWallpaperBinding
 import com.afica.wallpaper.utils.shareimg.ImageUtils
 import com.afica.wallpaper.utils.shareimg.ImageUtils.shareImage
