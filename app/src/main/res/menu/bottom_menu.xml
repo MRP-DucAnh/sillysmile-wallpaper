@@ -8,12 +8,12 @@
 
         android:icon="@drawable/bottombar_home"/>
 
-    <item android:id="@+id/messageFragment"
+    <item android:id="@+id/favoriteFragment"
         android:title="@string/favorite"
 
         android:icon="@drawable/bottombar_favorite"/>
 
-    <item android:id="@+id/settingsFragment"
+    <item android:id="@+id/historyFragment"
         android:title="@string/history"
 
         android:icon="@drawable/bottombar_history"/>

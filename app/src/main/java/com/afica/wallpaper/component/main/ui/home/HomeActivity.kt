@@ -14,7 +14,9 @@ import android.view.View
 import android.widget.PopupMenu
 import android.widget.Toast
 import androidx.core.view.isVisible
+import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.fragment.findNavController
+import androidx.navigation.ui.setupWithNavController
 import com.afica.wallpaper.BuildConfig
 import com.afica.wallpaper.R
 import com.afica.wallpaper.base.activity.BaseActivity
@@ -28,6 +30,7 @@ import com.afica.wallpaper.di.HomeAdInter
 import com.afica.wallpaper.utils.FileManager
 import com.afica.wallpaper.utils.ImagePicker
 import com.afica.wallpaper.utils.VideoPicker
+import com.google.android.material.bottomnavigation.BottomNavigationView
 
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
@@ -76,11 +79,30 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>()
 
     override fun initViews() {
         super.initViews()
-        val navHomeFragment = supportFragmentManager.findFragmentById(R.id.fragmentContainerView)
-        val navController = navHomeFragment!!.findNavController()
+//        val navHomeFragment = supportFragmentManager.findFragmentById(R.id.fragmentContainerView)
+//        val navController = navHomeFragment!!.findNavController()
+//        val popupMenu = PopupMenu(this, null)
+//        popupMenu.inflate(R.menu.bottom_menu)
+//        viewBinding.bottomBar.setupWithNavController(popupMenu.menu, navController)
+
+
+
+        val navHostFragment = supportFragmentManager.findFragmentById(R.id.fragmentContainerView) as NavHostFragment
+        val navController = navHostFragment.navController
         val popupMenu = PopupMenu(this, null)
         popupMenu.inflate(R.menu.bottom_menu)
-        viewBinding.bottomBar.setupWithNavController(popupMenu.menu, navController)
+        // Dùng đúng extension function từ SmoothBottomBar
+        viewBinding.bottomBar.setupWithNavController(popupMenu.menu,navController)
+
+        // Show/Hide bottom bar tùy destination
+        navController.addOnDestinationChangedListener { _, destination, _ ->
+            when (destination.id) {
+                R.id.homeFragment, R.id.favoriteFragment,R.id.historyFragment -> showBottomNavigationBar(true)
+                else -> showBottomNavigationBar(false)
+            }
+        }
+
+
 
         // Đăng ký listener cho permission request
 //        permissionRequest.addListener(this)
@@ -116,6 +138,19 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>()
 //        }
 
         setUpToolBarView()
+    }
+
+    private fun showBottomNavigationBar(show: Boolean) {
+
+        if (!show) {
+
+            viewBinding.bottomBar.visibility = View.GONE
+
+
+        } else {
+            viewBinding.bottomBar.visibility = View.VISIBLE
+
+        }
     }
 
 //    private fun checkPermissionsAndPickImage() {
