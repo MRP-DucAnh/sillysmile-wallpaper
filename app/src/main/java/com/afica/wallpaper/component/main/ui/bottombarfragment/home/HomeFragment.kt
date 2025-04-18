@@ -4,9 +4,12 @@ import android.content.Intent
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.viewModels
+import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.afica.wallpaper.R
 import com.afica.wallpaper.base.fragment.BaseFragment
 import com.afica.wallpaper.component.main.ui.settings.SettingsActivity
+import com.afica.wallpaper.data.AppMemmory
 import com.afica.wallpaper.databinding.FragmentHomeBinding
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -14,7 +17,9 @@ import dagger.hilt.android.AndroidEntryPoint
 class HomeFragment : BaseFragment<FragmentHomeBinding>() {
 
     private val viewModel: HomeViewModel by viewModels()
-//    private lateinit var homeAdapter: HomeAdapter
+    private lateinit var wallpaperAdapter: WallpaperAdapter
+    private lateinit var sillySmileAdapter: SillySmileAdapter
+    private lateinit var doublewallpaperAdapter: DoubleWallpaperAdapter
 
     override fun provideViewBinding(container: ViewGroup?): FragmentHomeBinding {
         return FragmentHomeBinding.inflate(layoutInflater, container, false)
@@ -33,48 +38,33 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
     }
 
     private fun setupRecyclerView() {
-
-
-//        homeAdapter = HomeAdapter(requireContext())
-//
-//        viewBinding.recyclerView.apply {
-//            layoutManager = GridLayoutManager(context, 2)
-//            adapter = homeAdapter
-//            addItemDecoration(object : RecyclerView.ItemDecoration() {
-//                override fun getItemOffsets(outRect: Rect, view: View, parent: RecyclerView, state: RecyclerView.State) {
-//                    val spacing = 16
-//                    outRect.left = spacing / 2
-//                    outRect.right = spacing / 2
-//                    outRect.bottom = spacing / 2
-//                }
-//            })
-//        }
+        wallpaperAdapter = WallpaperAdapter(requireContext())
+        viewBinding.recyclerView2.apply {
+            adapter = wallpaperAdapter
+            layoutManager = LinearLayoutManager(
+                requireContext(),
+                LinearLayoutManager.HORIZONTAL,  // Thay đổi từ VERTICAL sang HORIZONTAL
+                false
+            )
+        }
     }
 
     private fun observeViewModel() {
-//        lifecycleScope.launch {
-//            viewModel.screenThemes.collect { themes ->
-//                homeAdapter.setData(ArrayList(themes))
-//
-//
-//            }
-//
-//
-//        }
+        viewModel.wallpapers.observe(viewLifecycleOwner) { wallpaperList ->
+            wallpaperAdapter.setData(ArrayList(wallpaperList))
+        }
     }
 
     override fun initData() {
         super.initData()
-
+        viewModel.loadImagesFromAssets(requireContext())
     }
 
     private fun setupListeners() {
-//        homeAdapter.onClick = { theme ->
-//            AppMemmory.currentSampleTheme = theme
-//            startActivity(
-//                Intent(requireContext(), HomeActivity::class.java)
-//            )
-//        }
+        wallpaperAdapter.onClick = { wallpaper ->
+            AppMemmory.currentWallpaper = wallpaper
+            findNavController().navigate(R.id.action_homeFragment_to_viewWallpaperFragment)
+        }
     }
 
     private fun  setUpToolBar(){
@@ -84,6 +74,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
         viewBinding.toolBar.btnRight.setOnClickListener {
             startActivity(Intent(requireContext(), SettingsActivity::class.java))
         }
+
 
 
     }

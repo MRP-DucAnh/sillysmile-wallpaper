@@ -1,5 +1,7 @@
 package com.afica.wallpaper.data
 
+import com.afica.wallpaper.data.domain.WallpaperModel
+
 object AppMemmory {
 
     //truyền vị trí của wallpaper đã chọn từ mà home tới màn show
@@ -12,4 +14,6 @@ object AppMemmory {
     var currentVideoPath: String = ""
 
     var setWhichScreen:String ="HOME"
+
+    var currentWallpaper: WallpaperModel = WallpaperModel()
 }
