@@ -3,6 +3,7 @@ package com.afica.wallpaper.component.main.ui.bottombarfragment.home
 import android.content.Intent
 import android.view.View
 import android.view.ViewGroup
+import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -16,7 +17,7 @@ import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint
 class HomeFragment : BaseFragment<FragmentHomeBinding>() {
 
-    private val viewModel: HomeViewModel by viewModels()
+    private val viewModel: HomeViewModel by activityViewModels()
     private lateinit var wallpaperAdapter: WallpaperAdapter
     private lateinit var sillySmileAdapter: SillySmileAdapter
     private lateinit var doublewallpaperAdapter: DoubleWallpaperAdapter
@@ -64,6 +65,8 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
         wallpaperAdapter.onClick = { wallpaper ->
             AppMemmory.currentWallpaper = wallpaper
             findNavController().navigate(R.id.action_homeFragment_to_viewWallpaperFragment)
+
+            AppMemmory.currentWallpapersPos = wallpaperAdapter.getItemPosition(wallpaper)
         }
     }
 
