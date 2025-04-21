@@ -48,7 +48,7 @@
             android:textColor="#FFF" />
 
         <ImageView
-            android:id="@+id/exportButton"
+            android:id="@+id/setWallpaperButton"
             android:layout_width="50dp"
             android:layout_height="50dp"
             android:text="Xuất video"

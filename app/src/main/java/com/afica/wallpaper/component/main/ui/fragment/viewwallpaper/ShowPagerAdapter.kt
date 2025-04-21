@@ -27,4 +27,10 @@ class ShowPagerAdapter(
 
         viewBinding.tvStyle.text = item.style
     }
+
+    fun getItemPath(position: Int): String? {
+        return if (position in dataSet.indices) dataSet[position].path else null
+    }
+
+
 }

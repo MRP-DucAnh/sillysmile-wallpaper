@@ -22,7 +22,14 @@ object ImageUtils {
     // Download Bitmap từ URL
     suspend fun downloadBitmap(context: Context, urlString: String): Bitmap? = withContext(Dispatchers.IO) {
         try {
-            return@withContext if (urlString.startsWith("file://") || urlString.startsWith("/storage/")) {
+            return@withContext  if (urlString.startsWith("file:///android_asset/")) {
+                // Đọc file từ thư mục assets
+                val assetPath = urlString.removePrefix("file:///android_asset/")
+                val assetManager = context.assets
+                assetManager.open(assetPath).use { inputStream ->
+                    BitmapFactory.decodeStream(inputStream)
+                }
+            } else if (urlString.startsWith("file://") || urlString.startsWith("/storage/")) {
                 // Đọc file từ hệ thống file nội bộ
                 val filePath = if (urlString.startsWith("file://")) {
                     urlString.removePrefix("file://")
@@ -30,13 +37,6 @@ object ImageUtils {
                     urlString
                 }
                 BitmapFactory.decodeFile(filePath)
-            } else if (urlString.startsWith("file:///android_asset/")) {
-                // Đọc file từ thư mục assets
-                val assetPath = urlString.removePrefix("file:///android_asset/")
-                val assetManager = context.assets
-                assetManager.open(assetPath).use { inputStream ->
-                    BitmapFactory.decodeStream(inputStream)
-                }
             } else {
                 // Tải ảnh từ URL (nếu không phải đường dẫn file)
                 val url = URL(urlString)

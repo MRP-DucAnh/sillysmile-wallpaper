@@ -31,6 +31,8 @@
     <color name="unselected_color">#908D8D</color>
 
     <color name="stroke_color">#2F2B2C</color>
+    <color name="stroke_color_red">#461823</color>
+
     <color name="text_pink_color">#FB4F78</color>
 
 </resources>

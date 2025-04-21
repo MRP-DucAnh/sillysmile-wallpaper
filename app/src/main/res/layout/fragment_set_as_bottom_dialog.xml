@@ -12,30 +12,22 @@
        android:layout_width="match_parent"
        android:layout_height="wrap_content"
        android:background="@drawable/background_dialog"
-
        android:paddingTop="20dp"
        android:orientation="vertical"
        android:paddingBottom="20dp"
        >
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Set As:"
-            android:textColor="@color/text_color"
-            android:textStyle="bold"
-            android:textSize="20sp"
-            android:paddingHorizontal="16dp"
-            />
+
 
        <LinearLayout
            android:id="@+id/btnSetHomeScreen"
            android:layout_width="match_parent"
            android:layout_height="wrap_content"
            android:paddingVertical="5dp"
+           android:layout_marginStart="9dp"
            >
            <ImageView
-               android:layout_width="50dp"
-               android:layout_height="50dp"
+               android:layout_width="40dp"
+               android:layout_height="40dp"
                android:layout_marginEnd="10dp"
                android:background="@drawable/background_circle_button_selector"
                android:src="@drawable/dialog_icon_homescreen"
@@ -47,8 +39,22 @@
                android:layout_gravity="center"
                 android:textColor="@color/text_color"
                android:textSize="18sp"
-
+                android:layout_weight="1"
                />
+
+           <androidx.appcompat.widget.AppCompatRadioButton
+               android:id="@+id/selectHomeScreen"
+               android:layout_width="@dimen/size30"
+               android:layout_height="@dimen/size30"
+               android:layout_marginEnd="@dimen/size10"
+               android:checked="false"
+               android:clickable="false"
+               android:layout_gravity="center"
+               android:visibility="visible"
+               android:buttonTint="@color/radio_button_tint"
+               app:layout_constraintBottom_toBottomOf="@+id/tv_title_language"
+               app:layout_constraintEnd_toEndOf="parent"
+               app:layout_constraintTop_toTopOf="@+id/tv_title_language" />
        </LinearLayout>
 
        <LinearLayout
@@ -56,10 +62,12 @@
            android:layout_width="match_parent"
            android:layout_height="wrap_content"
            android:paddingVertical="5dp"
+           android:layout_marginStart="9dp"
+           android:layout_marginTop="10dp"
            >
            <ImageView
-               android:layout_width="50dp"
-               android:layout_height="50dp"
+               android:layout_width="40dp"
+               android:layout_height="40dp"
                android:layout_marginEnd="10dp"
                android:background="@drawable/background_circle_button_selector"
                android:src="@drawable/dialog_icon_lockscreen"
@@ -71,8 +79,22 @@
                android:layout_gravity="center"
                android:textColor="@color/text_color"
                android:textSize="18sp"
-
+                android:layout_weight="1"
                />
+
+           <androidx.appcompat.widget.AppCompatRadioButton
+               android:id="@+id/selectLockScreen"
+               android:layout_width="@dimen/size30"
+               android:layout_height="@dimen/size30"
+               android:layout_marginEnd="@dimen/size10"
+               android:checked="false"
+               android:clickable="false"
+               android:layout_gravity="center"
+               android:visibility="visible"
+               android:buttonTint="@color/radio_button_tint"
+               app:layout_constraintBottom_toBottomOf="@+id/tv_title_language"
+               app:layout_constraintEnd_toEndOf="parent"
+               app:layout_constraintTop_toTopOf="@+id/tv_title_language" />
        </LinearLayout>
 
        <LinearLayout
@@ -80,11 +102,13 @@
            android:layout_width="match_parent"
            android:layout_height="wrap_content"
            android:paddingVertical="5dp"
+           android:layout_marginStart="9dp"
+           android:layout_marginTop="10dp"
 
            >
            <ImageView
-               android:layout_width="50dp"
-               android:layout_height="50dp"
+               android:layout_width="40dp"
+               android:layout_height="40dp"
                android:layout_marginEnd="10dp"
                android:background="@drawable/background_circle_button_selector"
                android:src="@drawable/dialog_icon_both"
@@ -96,15 +120,57 @@
                android:layout_gravity="center"
                android:textColor="@color/text_color"
                android:textSize="18sp"
-
+                android:layout_weight="1"
                />
+
+           <androidx.appcompat.widget.AppCompatRadioButton
+               android:id="@+id/selectBoth"
+               android:layout_width="@dimen/size30"
+               android:layout_height="@dimen/size30"
+               android:layout_marginEnd="@dimen/size10"
+               android:checked="false"
+               android:clickable="false"
+                android:layout_gravity="center"
+               android:visibility="visible"
+               android:buttonTint="@color/radio_button_tint"
+               app:layout_constraintBottom_toBottomOf="@+id/tv_title_language"
+               app:layout_constraintEnd_toEndOf="parent"
+               app:layout_constraintTop_toTopOf="@+id/tv_title_language" />
        </LinearLayout>
 
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="20dp"
+       <TextView
+           android:id="@+id/applyBtn"
+           android:layout_width="match_parent"
+           android:layout_height="wrap_content"
+           android:layout_marginHorizontal="16dp"
+           android:layout_marginTop="10dp"
+            android:text="@string/apply"
+           android:paddingVertical="12dp"
+           android:textAlignment="center"
+           android:background="@drawable/background_btn_pink"
+           android:textColor="@color/text_color"
+           android:textStyle="bold"
+           android:fontFamily="@font/readexpro_bold"
+           />
 
-            />
+       <TextView
+           android:id="@+id/cancelBtn"
+           android:layout_width="match_parent"
+           android:layout_height="wrap_content"
+           android:layout_marginHorizontal="16dp"
+           android:layout_marginTop="10dp"
+           android:text="@string/dialog_button_cancel"
+           android:paddingVertical="12dp"
+           android:textAlignment="center"
+           android:textColor="@color/text_color"
+           android:fontFamily="@font/readexpro_bold"
+           />
+
+<!--        <View-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="20dp"-->
+
+<!--            />-->
 
    </LinearLayout>
 

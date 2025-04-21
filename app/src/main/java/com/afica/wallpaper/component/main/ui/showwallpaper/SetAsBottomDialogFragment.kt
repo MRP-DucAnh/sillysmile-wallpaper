@@ -13,7 +13,9 @@ import androidx.core.view.WindowInsetsControllerCompat
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import com.afica.wallpaper.R
+import com.afica.wallpaper.component.main.ui.bottombarfragment.home.HomeViewModel
 import com.afica.wallpaper.databinding.FragmentSetAsBottomDialogBinding
+import com.afica.wallpaper.utils.handledoubleclick.setSafeOnClickListener
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import dagger.hilt.android.AndroidEntryPoint
@@ -24,7 +26,9 @@ class SetAsBottomDialogFragment : BottomSheetDialogFragment() {
 
     private var _binding: FragmentSetAsBottomDialogBinding? = null
     private val binding get() = _binding!!
-    private val viewModel: WallpaperViewModel by viewModels({ requireActivity() }) // Dùng chung ViewModel với Activity
+    private val viewModel: HomeViewModel by viewModels({ requireActivity() }) // Dùng chung ViewModel với Activity
+    private var selectedOption: Int? = null
+
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         return super.onCreateDialog(savedInstanceState).apply {
             window?.setDimAmount(0.4f) // Độ tối của màn trước đó
@@ -71,20 +75,39 @@ class SetAsBottomDialogFragment : BottomSheetDialogFragment() {
         super.onViewCreated(view, savedInstanceState)
 
         binding.btnSetHomeScreen.setOnClickListener {
-            lifecycleScope.launch { viewModel.setWallpaper(WallpaperViewModel.HOME_SCREEN) }
-            dismiss()
+            selectedOption = HomeViewModel.HOME_SCREEN
+            updateSelection()
         }
 
         binding.btnSetLockScreen.setOnClickListener {
-            lifecycleScope.launch { viewModel.setWallpaper(WallpaperViewModel.LOCK_SCREEN) }
-            dismiss()
+            selectedOption = HomeViewModel.LOCK_SCREEN
+            updateSelection()
         }
 
         binding.btnSetBoth.setOnClickListener {
-            lifecycleScope.launch { viewModel.setWallpaper(WallpaperViewModel.BOTH) }
+            selectedOption = HomeViewModel.BOTH
+            updateSelection()
+        }
+
+        binding.applyBtn.setOnClickListener {
+            selectedOption?.let { option ->
+                lifecycleScope.launch {
+                    viewModel.setWallpaper(option)
+                    dismiss()
+                }
+            } ?: Toast.makeText(requireContext(), "Hãy chọn vị trí cần đặt hình nền!", Toast.LENGTH_SHORT).show()
+        }
+
+        binding.cancelBtn.setSafeOnClickListener {
             dismiss()
         }
     }
+    private fun updateSelection() {
+        binding.selectHomeScreen.isChecked = selectedOption == WallpaperViewModel.HOME_SCREEN
+        binding.selectLockScreen.isChecked = selectedOption == WallpaperViewModel.LOCK_SCREEN
+        binding.selectBoth.isChecked = selectedOption == WallpaperViewModel.BOTH
+    }
+
 
     override fun onDestroyView() {
         super.onDestroyView()
