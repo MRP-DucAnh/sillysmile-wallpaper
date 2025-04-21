@@ -31,7 +31,7 @@
             />
 
 
-        <androidx.constraintlayout.widget.ConstraintLayout
+        <FrameLayout
             android:id="@+id/btnRight"
             android:layout_width="45dp"
             android:layout_height="45dp"
@@ -42,17 +42,13 @@
             >
             <ImageView
                 android:id="@+id/btnRightImg"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:layout_gravity="center_vertical"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_gravity="center"
                 android:src="@drawable/setting_ic"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintBottom_toBottomOf="parent"
-
                 />
 
-        </androidx.constraintlayout.widget.ConstraintLayout>
+        </FrameLayout>
 
 
 

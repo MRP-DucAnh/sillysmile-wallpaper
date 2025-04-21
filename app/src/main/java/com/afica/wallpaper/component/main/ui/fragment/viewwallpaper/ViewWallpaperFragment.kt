@@ -84,16 +84,16 @@ class ViewWallpaperFragment : BaseFragment<FragmentViewWallpaperBinding>() {
     }
 
     private fun  setUpToolBar(){
-        viewBinding.toolBar.tvTitle.text = getString(R.string.discoverwallpapers)
+        viewBinding.toolBar.tvTitle.text = getString(R.string.viewwallpaper)
         viewBinding.toolBar.btnRight.visibility = View.VISIBLE
         viewBinding.toolBar.btnLeft.setSafeOnClickListener {
             findNavController().navigateUp()
         }
         viewBinding.toolBar.btnRight.setOnClickListener {
-
+            shareAssetImg()
         }
 
-
+        viewBinding.toolBar.btnRightImg.setImageResource(R.drawable.ic_share)
     }
 
     override fun initObserver() {
@@ -149,6 +149,10 @@ class ViewWallpaperFragment : BaseFragment<FragmentViewWallpaperBinding>() {
 
     //truyền đường dẫn trực tiếp file ảnh trong gallery
     private fun goToPreview(){
+
+    }
+
+    private fun shareAssetImg(){
 
     }
 
