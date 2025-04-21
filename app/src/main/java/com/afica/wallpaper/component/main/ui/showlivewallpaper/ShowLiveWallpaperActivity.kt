@@ -86,9 +86,9 @@ class ShowLiveWallpaperActivity : BaseActivity<ActivityShowLiveWallpaperBinding>
             toolBar.tvTitle.text = getString(R.string.app_name)
             toolBar.btnRight.visibility = View.VISIBLE
             toolBar.btnLeft.visibility = View.VISIBLE
-            toolBar.btnRight.setImageResource(R.drawable.show_share_icon)
+            toolBar.btnRightImg.setImageResource(R.drawable.show_share_icon)
             toolBar.tvTitle.visibility = View.GONE
-            toolBar.btnRight.setImageTintList(ColorStateList.valueOf(resources.getColor(R.color.white, theme)))
+            toolBar.btnRightImg.setImageTintList(ColorStateList.valueOf(resources.getColor(R.color.white, theme)))
 
 
             toolBar.btnLeft.setOnClickListener { finish() }

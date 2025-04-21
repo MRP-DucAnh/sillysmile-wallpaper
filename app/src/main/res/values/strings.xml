@@ -100,5 +100,7 @@
     <string name="doublewallpaper">Double Wallpaper</string>
     <string name="favoritewallpaper">Favorite Wallpaper</string>
     <string name="lockscreen">Lock Screen</string>
+    <string name="viewdoublewallpaper">View Double Wallpaper</string>
+    <string name="homescreen">Home Screen</string>
 
 </resources>

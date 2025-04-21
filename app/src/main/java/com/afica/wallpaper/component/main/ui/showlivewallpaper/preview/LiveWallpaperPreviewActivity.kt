@@ -79,7 +79,7 @@ class LiveWallpaperPreviewActivity : BaseActivity<ActivityLiveWallpaperPreviewBi
 
     private fun setUpToolBarView() {
         viewBinding.toolBar.tvTitle.text = getString(R.string.app_name)
-        viewBinding.toolBar.btnRight.setImageResource(R.drawable.show_share_icon)
+        viewBinding.toolBar.btnRightImg.setImageResource(R.drawable.show_share_icon)
         viewBinding.toolBar.tvTitle.visibility = View.GONE
         viewBinding.toolBar.btnLeft.setOnClickListener { finish() }
         viewBinding.btnSetAs.visibility = View.GONE

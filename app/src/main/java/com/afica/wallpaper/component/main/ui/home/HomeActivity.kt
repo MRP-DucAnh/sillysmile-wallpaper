@@ -242,9 +242,9 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>()
             toolBar.tvTitle.text = getString(R.string.app_name)
             toolBar.btnRight.visibility = View.VISIBLE
             toolBar.btnLeft.visibility = View.GONE
-            toolBar.btnRight.setImageResource(R.drawable.icon_settings)
+            toolBar.btnRightImg.setImageResource(R.drawable.icon_settings)
             toolBar.tvTitle.setTextColor(resources.getColor(R.color.purple, theme))
-            toolBar.btnRight.setImageTintList(ColorStateList.valueOf(resources.getColor(R.color.white, theme)))
+            toolBar.btnRightImg.setImageTintList(ColorStateList.valueOf(resources.getColor(R.color.white, theme)))
             toolBar.tvTitle.typeface = Typeface.createFromAsset(assets, "fonts/belanosima.ttf")
             toolBar.tvTitle.textSize = 28f
         }

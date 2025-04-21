@@ -59,10 +59,10 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
             toolBar.tvTitle.text = getString(R.string.app_name)
             //change text color ?
             toolBar.btnRight.visibility = View.VISIBLE
-            toolBar.btnRight.setImageResource(R.drawable.icon_settings)
+            toolBar.btnRightImg.setImageResource(R.drawable.icon_settings)
 
             toolBar.tvTitle.setTextColor(resources.getColor(R.color.purple, theme))
-            toolBar.btnRight.setImageTintList(ColorStateList.valueOf(resources.getColor(R.color.white, theme)))
+            toolBar.btnRightImg.setImageTintList(ColorStateList.valueOf(resources.getColor(R.color.white, theme)))
         }
 
         //set Onclick

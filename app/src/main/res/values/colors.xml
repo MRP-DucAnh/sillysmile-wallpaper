@@ -35,6 +35,8 @@
     <color name="stroke_color_pink">#F74C75</color>
 
 
+    <color name="stroke_color_unselected">#2F2B2C</color>
+
 
     <color name="text_pink_color">#FB4F78</color>
     <color name="background_card_dark_color_2">#120E0F</color>

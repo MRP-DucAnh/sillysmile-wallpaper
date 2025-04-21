@@ -43,6 +43,8 @@ class ViewWallpaperFragment : BaseFragment<FragmentViewWallpaperBinding>() {
 
     lateinit var dialog: SetAsBottomDialogFragment
     private lateinit var showPagerAdapter: ShowPagerAdapter
+
+
     override fun provideViewBinding(container: ViewGroup?): FragmentViewWallpaperBinding {
         return FragmentViewWallpaperBinding.inflate(layoutInflater, container, false)
     }

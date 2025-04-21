@@ -126,7 +126,7 @@ class SettingsActivity : BaseActivity<ActivitySettingsBinding>(){
             //change text color ?
             toolBar.btnRight.visibility = View.GONE
             toolBar.tvTitle.setTextColor(resources.getColor(R.color.text_color, theme))
-            toolBar.btnRight.setImageTintList(ColorStateList.valueOf(resources.getColor(R.color.white, theme)))
+            toolBar.btnRightImg.setImageTintList(ColorStateList.valueOf(resources.getColor(R.color.white, theme)))
 
         }
 

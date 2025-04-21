@@ -184,7 +184,7 @@ class AnimationSettingActivity : BaseActivity<ActivityAnimationSettingBinding>()
             toolBar.tvTitle.text = getString(R.string.animationsetting)
             toolBar.btnRight.visibility = View.VISIBLE
             toolBar.btnLeft.visibility = View.VISIBLE
-            toolBar.btnRight.setImageResource(R.drawable.preview_btn)
+            toolBar.btnRightImg.setImageResource(R.drawable.preview_btn)
 //            toolBar.tvTitle.setTextColor(resources.getColor(R.color.purple, theme))
 //            toolBar.btnRight.setImageTintList(ColorStateList.valueOf(resources.getColor(R.color.white, theme)))
             toolBar.tvTitle.typeface = Typeface.createFromAsset(assets, "fonts/belanosima.ttf")
