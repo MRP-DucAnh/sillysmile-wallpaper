@@ -36,16 +36,28 @@
         android:orientation="horizontal"
         android:gravity="center"
         >
-        <ImageView
-            android:id="@+id/favoriteButton"
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/likeButton"
             android:layout_width="45dp"
             android:layout_height="45dp"
-            android:text="Xuất video"
-            android:layout_marginTop="20dp"
-            android:backgroundTint="@color/red"
-            android:layout_marginBottom="20dp"
-            android:src="@drawable/export_btn"
-            android:textColor="#FFF" />
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            android:background="@drawable/bg_dark_btn"
+            >
+            <ImageView
+                android:id="@+id/heartImg"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_gravity="center_vertical"
+                android:src="@drawable/ic_heart"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
         <ImageView
             android:id="@+id/setWallpaperButton"
@@ -60,16 +72,31 @@
             android:layout_marginHorizontal="40dp"
             />
 
-        <ImageView
+
+
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/previewButton"
             android:layout_width="45dp"
             android:layout_height="45dp"
-            android:text="Xuất video"
-            android:layout_marginTop="20dp"
-            android:backgroundTint="@color/red"
-            android:layout_marginBottom="20dp"
-            android:src="@drawable/export_btn"
-            android:textColor="#FFF" />
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            android:background="@drawable/bg_dark_btn"
+            >
+            <ImageView
+                android:id="@+id/previewImg"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_gravity="center_vertical"
+                android:src="@drawable/ic_preview"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+
+                />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
     </LinearLayout>
 

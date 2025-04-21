@@ -9,7 +9,6 @@ class DoubleWallpaperModel (
     var lockScreenPath:String = "",
     var homeScreenPath:String ="",
     var liked:Boolean = false,
-    var isUsed:Boolean = false,
-    var style: String = ""
+    var isUsed:Boolean = false
 ){
 }

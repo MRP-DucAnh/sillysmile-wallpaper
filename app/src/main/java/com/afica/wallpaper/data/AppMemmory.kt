@@ -1,5 +1,6 @@
 package com.afica.wallpaper.data
 
+import com.afica.wallpaper.data.domain.DoubleWallpaperModel
 import com.afica.wallpaper.data.domain.WallpaperModel
 
 object AppMemmory {
@@ -16,4 +17,6 @@ object AppMemmory {
     var setWhichScreen:String ="HOME"
 
     var currentWallpaper: WallpaperModel = WallpaperModel()
+
+    var currentDoubleWallpaper: DoubleWallpaperModel = DoubleWallpaperModel()
 }

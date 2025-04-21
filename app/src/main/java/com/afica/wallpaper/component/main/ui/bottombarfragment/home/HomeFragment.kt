@@ -11,6 +11,7 @@ import com.afica.wallpaper.R
 import com.afica.wallpaper.base.fragment.BaseFragment
 import com.afica.wallpaper.component.main.ui.settings.SettingsActivity
 import com.afica.wallpaper.data.AppMemmory
+import com.afica.wallpaper.data.domain.DoubleWallpaperModel
 import com.afica.wallpaper.databinding.FragmentHomeBinding
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -20,7 +21,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
     private val viewModel: HomeViewModel by activityViewModels()
     private lateinit var wallpaperAdapter: WallpaperAdapter
     private lateinit var sillySmileAdapter: SillySmileAdapter
-    private lateinit var doublewallpaperAdapter: DoubleWallpaperAdapter
+    private lateinit var doubleWallpaperAdapter: DoubleWallpaperAdapter
 
     override fun provideViewBinding(container: ViewGroup?): FragmentHomeBinding {
         return FragmentHomeBinding.inflate(layoutInflater, container, false)
@@ -48,17 +49,32 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
                 false
             )
         }
+
+        doubleWallpaperAdapter = DoubleWallpaperAdapter(requireContext())
+        viewBinding.recyclerView3.apply {
+            adapter = doubleWallpaperAdapter
+            layoutManager = LinearLayoutManager(
+                requireContext(),
+                LinearLayoutManager.HORIZONTAL,  // Thay đổi từ VERTICAL sang HORIZONTAL
+                false
+            )
+        }
     }
 
     private fun observeViewModel() {
         viewModel.wallpapers.observe(viewLifecycleOwner) { wallpaperList ->
             wallpaperAdapter.setData(ArrayList(wallpaperList))
         }
+
+        viewModel.doubleWallpapers.observe(viewLifecycleOwner) { wallpaperList ->
+            doubleWallpaperAdapter.setData(ArrayList(wallpaperList))
+        }
     }
 
     override fun initData() {
         super.initData()
         viewModel.loadImagesFromAssets(requireContext())
+        viewModel.loadDoubleWallpaperFromAssets(requireContext(), 5, true)
     }
 
     private fun setupListeners() {
@@ -67,6 +83,12 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
             findNavController().navigate(R.id.action_homeFragment_to_viewWallpaperFragment)
 
             AppMemmory.currentWallpapersPos = wallpaperAdapter.getItemPosition(wallpaper)
+        }
+
+
+        doubleWallpaperAdapter.onClick = { wallpaper ->
+            AppMemmory.currentDoubleWallpaper = wallpaper
+            findNavController().navigate(R.id.action_homeFragment_to_viewDoubleWallpaperFragment)
         }
     }
 
