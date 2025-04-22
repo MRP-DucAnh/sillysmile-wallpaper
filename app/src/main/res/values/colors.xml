@@ -23,7 +23,7 @@
     <color name="text_black_color">#1B1B1B</color>
 
     <color name="background_card_dark_color">#232323</color>
-    <color name="dialog_background">#F2F2F2</color>
+    <color name="dialog_background">#85080405</color>
     <color name="line_color">#363C3C43</color>
 
     <color name="color_main">#797AFE</color>
@@ -33,12 +33,14 @@
     <color name="stroke_color">#2F2B2C</color>
     <color name="stroke_color_red">#461823</color>
     <color name="stroke_color_pink">#F74C75</color>
-
+    <color name="bg_red">#F13748</color>
 
     <color name="stroke_color_unselected">#2F2B2C</color>
 
 
     <color name="text_pink_color">#FB4F78</color>
+    <color name="text_red_color">#EE404C</color>
+
     <color name="background_card_dark_color_2">#120E0F</color>
 
 </resources>

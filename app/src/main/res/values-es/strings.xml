@@ -50,8 +50,6 @@
     <string name="choose_one">Elige uno</string>
     <string name="dialog_rating_title">Nos encantaría que nos calificaras.</string>
 
-    <string name="dialog_title_video_too_large">Archivo de Video Demasiado Grande</string>
-    <string name="dialog_description_video_too_large">El video seleccionado excede el tamaño permitido. Por favor, elige un video más pequeño.</string>
     <string name="dialog_button_cancel">Cancelar</string>
     <string name="dialog_button_go_setting">Ir a configuración</string>
 

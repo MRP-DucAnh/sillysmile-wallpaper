@@ -71,8 +71,7 @@
 
 
     <!-- Dialog Warning -->
-    <string name="dialog_title_video_too_large">Video File Too Large</string>
-    <string name="dialog_description_video_too_large">The video you selected exceeds the allowed file size limit. Please choose a smaller video to proceed.</string>
+
     <string name="dialog_button_cancel">Cancel</string>
     <string name="dialog_button_go_setting">Go to setting</string>
 
@@ -103,5 +102,17 @@
     <string name="viewdoublewallpaper">View Double Wallpaper</string>
     <string name="homescreen">Home Screen</string>
     <string name="viewwallpaper">View Wallpaper</string>
+
+    <string name="set_home_wallpaper_success">Home screen wallpaper applied successfully.</string>
+    <string name="set_home_wallpaper_failed">Failed to apply home screen wallpaper.</string>
+    <string name="set_lock_wallpaper_success">Lock screen wallpaper applied successfully.</string>
+    <string name="set_lock_wallpaper_failed">Failed to apply lock screen wallpaper.</string>
+    <string name="areusure">Are you sure?</string>
+    <string name="removeorno">Are you sure you want remove wallpaper in this category ?</string>
+    <string name="ok">Ok</string>
+    <string name="applysuccess">Apply Successfully</string>
+    <string name="share">Share</string>
+
+
 
 </resources>

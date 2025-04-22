@@ -50,9 +50,7 @@
     <string name="choose_one">一つ選択</string>
     <string name="dialog_rating_title">評価していただけると嬉しいです。</string>
 
-    <string name="dialog_title_video_too_large">動画ファイルが大きすぎます</string>
-    <string name="dialog_description_video_too_large">選択した動画のサイズが許容範囲を超えています。小さい動画を選択してください。</string>
-    <string name="dialog_button_cancel">キャンセル</string>
+   <string name="dialog_button_cancel">キャンセル</string>
     <string name="dialog_button_go_setting">設定へ移動</string>
 
     <string name="path_empty">動画のパスが空です</string>

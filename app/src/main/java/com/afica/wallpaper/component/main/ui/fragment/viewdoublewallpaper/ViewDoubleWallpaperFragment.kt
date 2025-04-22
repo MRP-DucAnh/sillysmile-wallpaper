@@ -1,5 +1,6 @@
 package com.afica.wallpaper.component.main.ui.fragment.viewdoublewallpaper
 
+import android.app.Dialog
 import android.app.WallpaperManager
 import android.graphics.Bitmap
 import android.os.Bundle
@@ -19,20 +20,23 @@ import com.afica.wallpaper.base.fragment.BaseFragment
 import com.afica.wallpaper.data.AppMemmory
 import com.afica.wallpaper.databinding.FragmentViewDoubleWallpaperBinding
 import com.afica.wallpaper.databinding.FragmentViewWallpaperBinding
+import com.afica.wallpaper.utils.dialog.DialogManager
 import com.afica.wallpaper.utils.handledoubleclick.setSafeOnClickListener
 import com.afica.wallpaper.utils.shareimg.ImageUtils
 import com.afica.wallpaper.utils.wallpaperhelper.WallpaperHelper
 import com.bumptech.glide.Glide
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-
+@AndroidEntryPoint
 class ViewDoubleWallpaperFragment : BaseFragment<FragmentViewDoubleWallpaperBinding>() {
 
     private val viewModel: ViewDoubleWallpaperViewModel by viewModels()
 
-
+    private var loadingDialog: Dialog? = null
+    private var successDialog: Dialog? = null
 
         override fun provideViewBinding(container: ViewGroup?): FragmentViewDoubleWallpaperBinding {
         return FragmentViewDoubleWallpaperBinding.inflate(layoutInflater, container, false)
@@ -52,11 +56,16 @@ class ViewDoubleWallpaperFragment : BaseFragment<FragmentViewDoubleWallpaperBind
             val isSetHomeScreen = viewModel.isSetHomeScreenLiveData.value
             val isSetLockScreen = viewModel.isSetLockScreenLiveData.value
             if ( isSetLockScreen == true) {
-                applyWallpaper(WallpaperManager.FLAG_LOCK, currentDoubleWallpaper.lockScreenPath)
+                applyWallpaper(WallpaperManager.FLAG_LOCK, currentDoubleWallpaper.lockScreenPath){
+
+                }
             }
             if(isSetHomeScreen == true ){
-                applyWallpaper(WallpaperManager.FLAG_SYSTEM, currentDoubleWallpaper.homeScreenPath)
+                applyWallpaper(WallpaperManager.FLAG_SYSTEM, currentDoubleWallpaper.homeScreenPath){
+
+                }
             }
+
         }
         setUpToolBar()
     }
@@ -64,6 +73,26 @@ class ViewDoubleWallpaperFragment : BaseFragment<FragmentViewDoubleWallpaperBind
     override fun initObserver() {
         super.initObserver()
         setupWallpaperOptionStates()
+
+        viewModel.wallpaperApplyStatus.observe(viewLifecycleOwner) { status ->
+            val (lockSuccess, homeSuccess) = status
+            val setLock = viewModel.isSetLockScreenLiveData.value == true
+            val setHome = viewModel.isSetHomeScreenLiveData.value == true
+
+            val shouldShowSuccessDialog =
+                if (setLock && !setHome) (setLock && lockSuccess)
+                else if (!setLock && setHome) (setHome && homeSuccess)
+                else
+                (setLock && lockSuccess) && (setHome && homeSuccess)
+
+            if (shouldShowSuccessDialog) {
+                hideLoading1()
+                showDialogSuccess()
+                // Reset trạng thái sau khi hiển thị dialog để tránh hiển thị lại nếu LiveData cập nhật lại
+                viewModel.updateWallpaperStatus(false, false)
+            }
+        }
+
     }
 
     private fun setUpToolBar(){
@@ -137,27 +166,92 @@ class ViewDoubleWallpaperFragment : BaseFragment<FragmentViewDoubleWallpaperBind
 
     }
 
-    private fun applyWallpaper(type: Int, imagePath:String) {
-        showLoading()
-        if (!imagePath.isNullOrEmpty()) {
-            lifecycleScope.launch {
+//    private fun CheckAndApplyWallpaper(){
+//        val currentDoubleWallpaper = AppMemmory.currentDoubleWallpaper
+//            val isSetHomeScreen = viewModel.isSetHomeScreenLiveData.value == true
+//            val isSetLockScreen = viewModel.isSetLockScreenLiveData.value == true
+//            var lockSuccess = false
+//            var homeSuccess = false
+//            if ( isSetLockScreen == true) {
+//                applyWallpaper(WallpaperManager.FLAG_LOCK, currentDoubleWallpaper.lockScreenPath,
+//                    applySuccess = {
+//                        it->lockSuccess = it
+//                    }
+//                    )
+//            }
+//            if(isSetHomeScreen == true ){
+//                applyWallpaper(WallpaperManager.FLAG_SYSTEM, currentDoubleWallpaper.homeScreenPath,
+//                    applySuccess = {
+//                            it->lockSuccess = it
+//                    })
+//            }
+//
+//
+//        if (isSetLockScreen && isSetLockScreen && lockSuccess && homeSuccess ){
+//            showDialogSuccess()
+//        } else if((isSetLockScreen && lockSuccess) || (isSetHomeScreen && homeSuccess)){
+//            showDialogSuccess()
+//        }
+//
+//    }
+
+    private fun showDialogSuccess(){
+        DialogManager.showSuccessDialog(context = requireContext(),
+            onLeftClicked = {
+
+            },
+            onRightClicked = {
+
+            },
+            title = getString(R.string.applysuccess)
+        )
+    }
+
+    private fun applyWallpaper(
+        type: Int,
+        imagePath: String,
+        applySuccess: (Boolean) -> Unit
+    ) {
+        showLoading1()
+        if (imagePath.isNotEmpty()) {
+            lifecycleScope.launch(Dispatchers.Main) {
                 val bitmap = loadBitmap(imagePath)
                 if (bitmap != null) {
-                    WallpaperHelper.applyWallpaper(requireContext(), bitmap, type)
+                    WallpaperHelper.applyWallpaper(requireContext(), bitmap, type,
+                        object : WallpaperHelper.WallpaperCallback {
+                            override fun onSuccess() {
+                                if (type == WallpaperManager.FLAG_LOCK) {
+//                                    showToast(getString(R.string.set_lock_wallpaper_success))
+                                    viewModel.updateWallpaperStatus(lockSuccess = true, homeSuccess = viewModel.wallpaperApplyStatus.value?.second == true)
+                                } else {
+//                                    showToast(getString(R.string.set_home_wallpaper_success))
+                                    viewModel.updateWallpaperStatus(lockSuccess = viewModel.wallpaperApplyStatus.value?.first == true, homeSuccess = true)
+                                }
+                                applySuccess.invoke(true)
+                            }
+
+                            override fun onFailure(e: Exception?) {
+                                hideLoading1()
+                                if (type == WallpaperManager.FLAG_LOCK) {
+                                    showToast(getString(R.string.set_lock_wallpaper_failed))
+                                    viewModel.updateWallpaperStatus(lockSuccess = false, homeSuccess = viewModel.wallpaperApplyStatus.value?.second == true)
+                                } else {
+                                    showToast(getString(R.string.set_home_wallpaper_failed))
+                                    viewModel.updateWallpaperStatus(lockSuccess = viewModel.wallpaperApplyStatus.value?.first == true, homeSuccess = false)
+                                }
+                            }
+                        }
+                    )
                 } else {
-                    Toast.makeText(
-                        requireContext(),
-                        "Failed to load image",
-                        Toast.LENGTH_SHORT
-                    ).show()
-                    hideLoading()
+                    hideLoading1()
+                    Toast.makeText(requireContext(), "Failed to load image", Toast.LENGTH_SHORT).show()
                 }
             }
-        } else {
-            hideLoading()
-            Toast.makeText(requireContext(), "No image selected", Toast.LENGTH_SHORT).show()
         }
     }
+
+
+
 
     private suspend fun loadBitmap(imagePath: String): Bitmap? {
         Log.d("ViewWallPaperFragment", "loadBitmap: $imagePath")
@@ -165,4 +259,17 @@ class ViewDoubleWallpaperFragment : BaseFragment<FragmentViewDoubleWallpaperBind
             ImageUtils.downloadBitmap(requireContext(), imagePath)
         }
     }
+
+
+
+    private fun showLoading1() {
+        if (loadingDialog?.isShowing == true) return
+        loadingDialog = DialogManager.loadingDialog(requireContext(), delayMillis = 5000)
+    }
+
+    private fun hideLoading1() {
+        loadingDialog?.dismiss()
+        loadingDialog = null
+    }
+
 }

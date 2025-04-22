@@ -4,4 +4,7 @@
     <solid android:color="@color/dialog_background"/>
     <corners android:bottomLeftRadius="20dp"
         android:bottomRightRadius="20dp"/>
+    <stroke android:color="@color/stroke_color_red"
+            android:width="0.8dp"
+        />
 </shape>

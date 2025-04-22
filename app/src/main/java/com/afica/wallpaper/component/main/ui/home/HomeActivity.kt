@@ -107,7 +107,7 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>()
         // Đăng ký listener cho permission request
 //        permissionRequest.addListener(this)
 
-        startAnimationSettingActivity()
+//        startAnimationSettingActivity()
 
         // Xóa ảnh đã chọn trước đó
         FileManager.deleteAllImages(this)

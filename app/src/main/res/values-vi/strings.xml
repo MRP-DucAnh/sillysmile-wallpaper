@@ -50,8 +50,6 @@
     <string name="choose_one">Chọn một</string>
     <string name="dialog_rating_title">Chúng tôi rất mong bạn có thể đánh giá ứng dụng.</string>
 
-    <string name="dialog_title_video_too_large">Tệp video quá lớn</string>
-    <string name="dialog_description_video_too_large">Video bạn đã chọn vượt quá giới hạn kích thước tệp cho phép. Vui lòng chọn video nhỏ hơn để tiếp tục.</string>
     <string name="dialog_button_cancel">Hủy</string>
     <string name="dialog_button_go_setting">Đi tới cài đặt</string>
 

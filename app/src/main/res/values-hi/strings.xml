@@ -50,8 +50,6 @@
     <string name="choose_one">एक चुनें</string>
     <string name="dialog_rating_title">हम आपकी रेटिंग की बहुत सराहना करेंगे।</string>
 
-    <string name="dialog_title_video_too_large">वीडियो फ़ाइल बहुत बड़ी है</string>
-    <string name="dialog_description_video_too_large">आपके द्वारा चुनी गई वीडियो अनुमत फ़ाइल आकार सीमा से अधिक है। कृपया एक छोटी वीडियो चुनें।</string>
     <string name="dialog_button_cancel">रद्द करें</string>
     <string name="dialog_button_go_setting">सेटिंग में जाएं</string>
 
