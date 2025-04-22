@@ -21,7 +21,7 @@ import com.afica.wallpaper.component.main.ui.settings.SettingsActivity
 import com.afica.wallpaper.component.main.ui.videopreview.VideoPreviewActivity
 import com.afica.wallpaper.data.AppMemmory
 import com.afica.wallpaper.databinding.ActivityAnimationSettingBinding
-import com.afica.wallpaper.utils.video.VideoRenderer
+import com.afica.wallpaper.utils.video.ViewToVideoRecorder
 import com.arthenica.ffmpegkit.FFmpegKit
 import com.arthenica.ffmpegkit.ReturnCode
 import com.google.android.exoplayer2.ExoPlayer
@@ -53,7 +53,9 @@ class AnimationSettingActivity : BaseActivity<ActivityAnimationSettingBinding>()
             val textureHeight = viewBinding.textureView.height * viewBinding.textureView.scaleY
             viewBinding.textureView.y = (backgroundHeight - textureHeight) / 2
         }
-        viewBinding.exportButton.setOnClickListener { exportAdjustedVideo() }
+        viewBinding.exportButton.setOnClickListener {
+                startRecording()
+        }
 
         setUpToolBarView()
     }
@@ -130,54 +132,7 @@ class AnimationSettingActivity : BaseActivity<ActivityAnimationSettingBinding>()
         return outFile.absolutePath
     }
 
-    private fun exportAdjustedVideo() {
-        val renderer = VideoRenderer(this)
-        val outputPath = File(getExternalFilesDir(null), "output.mp4").absolutePath
 
-        renderer.renderViewToVideo(
-            backgroundView = viewBinding.backgroundView,
-            textureView = viewBinding.textureView,
-            videoSourcePath = videoPath,
-            outputPath = outputPath,
-            durationMs = 5000L
-        ) { success ->
-            runOnUiThread {
-                if (success) {
-                    saveVideoToInternalStorage(outputPath)
-                    Toast.makeText(this, "Xuất video thành công", Toast.LENGTH_LONG).show()
-                } else {
-                    Toast.makeText(this, "Xuất video thất bại", Toast.LENGTH_LONG).show()
-                }
-            }
-        }
-    }
-
-    private fun saveVideoToInternalStorage(sourcePath: String) {
-        try {
-            val outputFile = File(filesDir, "live_wallpaper_video.mp4")
-            File(sourcePath).inputStream().use { input ->
-                FileOutputStream(outputFile).use { output ->
-                    input.copyTo(output)
-                }
-            }
-            saveVideoPath(outputFile.absolutePath)
-        } catch (e: Exception) {
-            e.printStackTrace()
-            runOnUiThread {
-                Toast.makeText(this, "Lỗi khi lưu video: ${e.message}", Toast.LENGTH_SHORT).show()
-            }
-        }
-    }
-
-    private fun saveVideoPath(videoPath: String) {
-        try {
-            openFileOutput("URL", Context.MODE_PRIVATE).use {
-                it.write(videoPath.toByteArray())
-            }
-        } catch (e: IOException) {
-            e.printStackTrace()
-        }
-    }
 
     private fun setUpToolBarView() {
         viewBinding.apply {
@@ -198,6 +153,19 @@ class AnimationSettingActivity : BaseActivity<ActivityAnimationSettingBinding>()
             intent.putExtra("SIZE_PROGRESS", viewBinding.sizeSeekBar.progress)
             intent.putExtra("POSITION_PROGRESS", viewBinding.positionSeekBar.progress)
             startActivity(intent)
+        }
+    }
+
+    private fun startRecording(){
+        val recorder = ViewToVideoRecorder(
+            activity = this,
+            view = findViewById(R.id.backgroundView), // includes the TextureView
+            durationMs = 5000L,
+            fps = 30
+        )
+
+        recorder.startRecording { file ->
+            Toast.makeText(this, "Saved to: ${file.absolutePath}", Toast.LENGTH_LONG).show()
         }
     }
 
