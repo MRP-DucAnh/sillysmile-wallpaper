@@ -52,7 +52,7 @@ class SeeMoreWallpaperViewModel @Inject constructor(): BaseViewModel() {
                 stylesSet.add(styleName)
 
                 for (fileName in imageFiles) {
-                    if (fileName.endsWith(".webp", true)) {
+//                    if (fileName.endsWith(".webp", true)) {
                         val path = "file:///android_asset/wallpaper/$folder/$fileName"
                         wallpaperList.add(
                             WallpaperModel(
@@ -61,7 +61,7 @@ class SeeMoreWallpaperViewModel @Inject constructor(): BaseViewModel() {
                                 style = styleName
                             )
                         )
-                    }
+//                    }
                 }
             }
 
