@@ -16,7 +16,7 @@
         app:cardBackgroundColor="@color/dialog_background"
         app:cardCornerRadius="20dp"
         app:strokeColor="@color/stroke_color_red"
-        android:elevation="0dp"
+        app:cardElevation="0dp"
         app:strokeWidth="1dp"
         >
         <LinearLayout
