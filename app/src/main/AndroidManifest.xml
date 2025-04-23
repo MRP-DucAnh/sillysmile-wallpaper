@@ -19,6 +19,9 @@
         android:usesCleartextTraffic="true"
         tools:targetApi="31">
         <activity
+            android:name=".component.main.ui.viewdoblewallpaper.ViewDoubleWallpaperActivity"
+            android:exported="false" />
+        <activity
             android:name=".component.main.ui.videopreview.VideoPreviewActivity"
             android:exported="false" />
         <activity

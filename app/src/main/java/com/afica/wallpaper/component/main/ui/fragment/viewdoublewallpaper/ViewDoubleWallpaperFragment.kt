@@ -17,11 +17,16 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.afica.wallpaper.R
 import com.afica.wallpaper.base.fragment.BaseFragment
+import com.afica.wallpaper.component.language.LanguageActivity
+import com.afica.wallpaper.component.main.ui.home.HomeActivity
+import com.afica.wallpaper.component.main.ui.viewdoblewallpaper.ViewDoubleWallpaperViewModel
 import com.afica.wallpaper.data.AppMemmory
 import com.afica.wallpaper.databinding.FragmentViewDoubleWallpaperBinding
 import com.afica.wallpaper.databinding.FragmentViewWallpaperBinding
 import com.afica.wallpaper.utils.dialog.DialogManager
+import com.afica.wallpaper.utils.dialog.SuccessDialogFragment
 import com.afica.wallpaper.utils.handledoubleclick.setSafeOnClickListener
+import com.afica.wallpaper.utils.observeAndApply
 import com.afica.wallpaper.utils.shareimg.ImageUtils
 import com.afica.wallpaper.utils.wallpaperhelper.WallpaperHelper
 import com.bumptech.glide.Glide
@@ -36,7 +41,7 @@ class ViewDoubleWallpaperFragment : BaseFragment<FragmentViewDoubleWallpaperBind
     private val viewModel: ViewDoubleWallpaperViewModel by viewModels()
 
     private var loadingDialog: Dialog? = null
-    private var successDialog: Dialog? = null
+
 
         override fun provideViewBinding(container: ViewGroup?): FragmentViewDoubleWallpaperBinding {
         return FragmentViewDoubleWallpaperBinding.inflate(layoutInflater, container, false)
@@ -74,7 +79,7 @@ class ViewDoubleWallpaperFragment : BaseFragment<FragmentViewDoubleWallpaperBind
         super.initObserver()
         setupWallpaperOptionStates()
 
-        viewModel.wallpaperApplyStatus.observe(viewLifecycleOwner) { status ->
+        viewModel.wallpaperApplyStatus.observeAndApply(viewLifecycleOwner) { status ->
             val (lockSuccess, homeSuccess) = status
             val setLock = viewModel.isSetLockScreenLiveData.value == true
             val setHome = viewModel.isSetHomeScreenLiveData.value == true
@@ -87,6 +92,7 @@ class ViewDoubleWallpaperFragment : BaseFragment<FragmentViewDoubleWallpaperBind
 
             if (shouldShowSuccessDialog) {
                 hideLoading1()
+
                 showDialogSuccess()
                 // Reset trạng thái sau khi hiển thị dialog để tránh hiển thị lại nếu LiveData cập nhật lại
                 viewModel.updateWallpaperStatus(false, false)
@@ -195,16 +201,40 @@ class ViewDoubleWallpaperFragment : BaseFragment<FragmentViewDoubleWallpaperBind
 //
 //    }
 
-    private fun showDialogSuccess(){
-        DialogManager.showSuccessDialog(context = requireContext(),
-            onLeftClicked = {
+//    private fun showDialogSuccess(){
+//        if (successDialog?.isShowing == true) return
+//        successDialog = DialogManager.showSuccessDialog(
+//            context = requireContext(),
+//            onLeftClicked = {
+//                successDialog?.dismiss()
+//                successDialog = null
+//            },
+//            onRightClicked = {
+//                successDialog?.dismiss()
+//                successDialog = null
+//            },
+//            title = getString(R.string.applysuccess)
+//        )
+//    }
 
-            },
-            onRightClicked = {
-
-            },
-            title = getString(R.string.applysuccess)
-        )
+    private fun showDialogSuccess() {
+//        val fragment = SuccessDialogFragment.newInstance(getString(R.string.applysuccess))
+//        fragment.setClickListeners(
+//            onLeftClicked = { HomeActivity.startNewTask(requireActivity()) },
+//            onRightClicked = { /* your action */ }
+//        )
+//        fragment.show(childFragmentManager, "SuccessDialog")
+        val dialog = SuccessDialogFragment.newInstance(getString(R.string.applysuccess))
+//        dialog.setSuccessDialogListener(object : SuccessDialogListener {
+//            override fun onLeftClicked() {
+//                // Xử lý nút trái
+//            }
+//
+//            override fun onRightClicked() {
+//                // Xử lý nút phải
+//            }
+//        })
+        dialog.show(childFragmentManager, "SuccessDialog")
     }
 
     private fun applyWallpaper(
@@ -214,7 +244,7 @@ class ViewDoubleWallpaperFragment : BaseFragment<FragmentViewDoubleWallpaperBind
     ) {
         showLoading1()
         if (imagePath.isNotEmpty()) {
-            lifecycleScope.launch(Dispatchers.Main) {
+            lifecycleScope.launch(Dispatchers.IO) {
                 val bitmap = loadBitmap(imagePath)
                 if (bitmap != null) {
                     WallpaperHelper.applyWallpaper(requireContext(), bitmap, type,

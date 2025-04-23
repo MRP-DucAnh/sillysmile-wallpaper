@@ -112,7 +112,7 @@
     <string name="ok">Ok</string>
     <string name="applysuccess">Apply Successfully</string>
     <string name="share">Share</string>
-
+    <string name="share_app">Share App\n</string>
 
 
 </resources>

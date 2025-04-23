@@ -20,11 +20,16 @@ import com.afica.wallpaper.R
 import com.afica.wallpaper.base.fragment.BaseFragment
 import com.afica.wallpaper.component.main.ui.bottombarfragment.history.HistoryViewModel
 import com.afica.wallpaper.component.main.ui.bottombarfragment.home.HomeViewModel
+import com.afica.wallpaper.component.main.ui.home.HomeActivity
 import com.afica.wallpaper.component.main.ui.showwallpaper.SetAsBottomDialogFragment
 import com.afica.wallpaper.component.main.ui.showwallpaper.ShowWallpaperActivity
+import com.afica.wallpaper.component.main.ui.viewdoblewallpaper.ViewDoubleWallpaperActivity
 import com.afica.wallpaper.data.AppMemmory
 import com.afica.wallpaper.databinding.FragmentHistoryBinding
 import com.afica.wallpaper.databinding.FragmentViewWallpaperBinding
+import com.afica.wallpaper.utils.dialog.DialogManager
+import com.afica.wallpaper.utils.dialog.SuccessDialogFragment
+
 import com.afica.wallpaper.utils.handledoubleclick.setSafeOnClickListener
 import com.afica.wallpaper.utils.shareimg.ImageUtils
 import com.afica.wallpaper.utils.wallpaperhelper.WallpaperHelper
@@ -69,7 +74,7 @@ class ViewWallpaperFragment : BaseFragment<FragmentViewWallpaperBinding>() {
             goToPreview()
         }
 
-
+        dialogSuccessListener()
         setUpToolBar()
     }
 
@@ -130,7 +135,19 @@ class ViewWallpaperFragment : BaseFragment<FragmentViewWallpaperBinding>() {
             lifecycleScope.launch {
                 val bitmap = loadBitmap(imagePath)
                 if (bitmap != null) {
-                    WallpaperHelper.applyWallpaper(requireContext(), bitmap, type)
+                    WallpaperHelper.applyWallpaper(requireContext(), bitmap, type,
+                        object : WallpaperHelper.WallpaperCallback {
+                            override fun onSuccess() {
+                                showDialogSuccess()
+                            }
+
+                            override fun onFailure(e: Exception?) {
+
+                            }
+                        }
+
+
+                    )
                 } else {
                     Toast.makeText(
                         requireContext(),
@@ -144,7 +161,41 @@ class ViewWallpaperFragment : BaseFragment<FragmentViewWallpaperBinding>() {
         }
     }
 
+    private fun dialogSuccessListener(){
+        //lắng nghe sự kiện người dùng nhấn quay về home
+        parentFragmentManager.setFragmentResultListener("success_dialog_result",  viewLifecycleOwner) { _, result ->
+            when {
+                result.getBoolean("go_home", false) -> {
+                    HomeActivity.startNewTask(requireActivity())
+                }
 
+                result.getBoolean("is_share", false) -> {
+                    shareApp()
+                }
+            }
+        }
+
+    }
+
+    private fun shareApp(){
+        try {
+            val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                type = "text/plain"
+                putExtra(
+                    Intent.EXTRA_TEXT,
+                    "Check out this awesome wallpaper app: https://play.google.com/store/apps/details?id=${context?.packageName}"
+                )
+            }
+            startActivity(Intent.createChooser(shareIntent, getString(R.string.share_app)))
+        } catch (e: Exception) {
+            Log.e("ViewDoubleWallpaperActivity", "Failed to share app", e)
+
+        }
+    }
+    private fun showDialogSuccess() {
+        val dialog = SuccessDialogFragment.newInstance(getString(R.string.applysuccess))
+        dialog.show(parentFragmentManager, "SuccessDialog")
+    }
 
 
     //truyền đường dẫn trực tiếp file ảnh trong gallery

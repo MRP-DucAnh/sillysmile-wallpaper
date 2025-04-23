@@ -10,6 +10,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.afica.wallpaper.R
 import com.afica.wallpaper.base.fragment.BaseFragment
 import com.afica.wallpaper.component.main.ui.settings.SettingsActivity
+import com.afica.wallpaper.component.main.ui.viewdoblewallpaper.ViewDoubleWallpaperActivity
 import com.afica.wallpaper.data.AppMemmory
 import com.afica.wallpaper.data.domain.DoubleWallpaperModel
 import com.afica.wallpaper.databinding.FragmentHomeBinding
@@ -88,7 +89,10 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
 
         doubleWallpaperAdapter.onClick = { wallpaper ->
             AppMemmory.currentDoubleWallpaper = wallpaper
-            findNavController().navigate(R.id.action_homeFragment_to_viewDoubleWallpaperFragment)
+//            findNavController().navigate(R.id.action_homeFragment_to_viewDoubleWallpaperFragment)
+            startActivity(
+                Intent(requireContext(), ViewDoubleWallpaperActivity::class.java)
+            )
         }
     }
 

@@ -18,6 +18,8 @@ android:layout_marginHorizontal="16dp"
         app:strokeWidth="1dp"
         app:strokeColor="@color/stroke_color_red"
         app:cardBackgroundColor="@color/dialog_background"
+        app:cardElevation="0dp"
+
         >
 
         <LinearLayout

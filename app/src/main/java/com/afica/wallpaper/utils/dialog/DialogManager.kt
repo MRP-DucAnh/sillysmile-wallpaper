@@ -6,6 +6,7 @@ import android.app.Dialog
 import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
+import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.view.Gravity
@@ -16,6 +17,7 @@ import android.view.WindowManager
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
+import androidx.fragment.app.DialogFragment
 import com.afica.wallpaper.R
 import com.afica.wallpaper.databinding.DialogRatingBinding
 import com.afica.wallpaper.databinding.DialogWarningBinding
@@ -250,14 +252,14 @@ class DialogManager {
             onLeftClicked: () -> Unit,
             onRightClicked: () -> Unit,
             title: String = context.getString(R.string.applysuccess),
-        ) {
+        ): Dialog {
 //            if (context !is Activity || context.isFinishing || context.isDestroyed) return
             val dialog = Dialog(context)
             dialog.setContentView(R.layout.dialog_success)
 
             val window = dialog.window
             if (window == null) {
-                return
+                return dialog
             }
             dialog.window?.setLayout(
                 ViewGroup.LayoutParams.MATCH_PARENT,
@@ -274,7 +276,7 @@ class DialogManager {
             dialog.setCancelable(gravity == Gravity.CENTER)
 
             val titleTextView = dialog.findViewById<TextView>(R.id.tvTitleRemove)
-            val descriptionTextView = dialog.findViewById<TextView>(R.id.tvDescriptRemove)
+
 
             // Set the text values
             titleTextView.text = title
@@ -294,6 +296,11 @@ class DialogManager {
             }
 
             dialog.show()
+            return dialog
         }
+
+
+
+
     }
 }
