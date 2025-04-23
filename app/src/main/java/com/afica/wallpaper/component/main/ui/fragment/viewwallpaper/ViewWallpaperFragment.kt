@@ -1,44 +1,31 @@
 package com.afica.wallpaper.component.main.ui.fragment.viewwallpaper
 
-import android.app.WallpaperManager
 import android.content.Intent
 import android.graphics.Bitmap
-import android.os.Bundle
 import android.util.Log
-import androidx.fragment.app.Fragment
-import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
-import androidx.core.content.FileProvider
 import androidx.fragment.app.activityViewModels
-import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.viewpager2.widget.ViewPager2
 import com.afica.wallpaper.R
 import com.afica.wallpaper.base.fragment.BaseFragment
-import com.afica.wallpaper.component.main.ui.bottombarfragment.history.HistoryViewModel
 import com.afica.wallpaper.component.main.ui.bottombarfragment.home.HomeViewModel
 import com.afica.wallpaper.component.main.ui.home.HomeActivity
-import com.afica.wallpaper.component.main.ui.showwallpaper.SetAsBottomDialogFragment
-import com.afica.wallpaper.component.main.ui.showwallpaper.ShowWallpaperActivity
-import com.afica.wallpaper.component.main.ui.viewdoblewallpaper.ViewDoubleWallpaperActivity
+import com.afica.wallpaper.component.main.ui.viewwallpaperactivity.SetAsBottomDialogFragment
 import com.afica.wallpaper.data.AppMemmory
-import com.afica.wallpaper.databinding.FragmentHistoryBinding
 import com.afica.wallpaper.databinding.FragmentViewWallpaperBinding
-import com.afica.wallpaper.utils.dialog.DialogManager
 import com.afica.wallpaper.utils.dialog.SuccessDialogFragment
 
 import com.afica.wallpaper.utils.handledoubleclick.setSafeOnClickListener
 import com.afica.wallpaper.utils.shareimg.ImageUtils
 import com.afica.wallpaper.utils.wallpaperhelper.WallpaperHelper
-import com.arthenica.smartexception.AbstractExceptions.packageName
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.io.File
 import kotlin.getValue
 
 @AndroidEntryPoint

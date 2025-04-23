@@ -1,39 +1,25 @@
 package com.afica.wallpaper.component.main.ui.home
 
-import android.Manifest
 import android.app.Activity
 import android.content.Intent
 import android.content.res.ColorStateList
 import android.graphics.Typeface
-import android.net.Uri
-import android.os.Build
-import android.os.Bundle
-import android.provider.Settings
-import android.util.Log
 import android.view.View
 import android.widget.PopupMenu
-import android.widget.Toast
-import androidx.core.view.isVisible
 import androidx.navigation.fragment.NavHostFragment
-import androidx.navigation.fragment.findNavController
-import androidx.navigation.ui.setupWithNavController
-import com.afica.wallpaper.BuildConfig
 import com.afica.wallpaper.R
 import com.afica.wallpaper.base.activity.BaseActivity
 import com.afica.wallpaper.component.main.ui.animationsetting.AnimationSettingActivity
 import com.afica.wallpaper.component.main.ui.settings.SettingsActivity
 import com.afica.wallpaper.component.main.ui.showlivewallpaper.ShowLiveWallpaperActivity
-import com.afica.wallpaper.component.main.ui.showwallpaper.ShowWallpaperActivity
+import com.afica.wallpaper.component.main.ui.viewwallpaperactivity.ShowWallpaperActivity
 import com.afica.wallpaper.data.AppMemmory
 import com.afica.wallpaper.databinding.ActivityHomeBinding
-import com.afica.wallpaper.di.HomeAdInter
 import com.afica.wallpaper.utils.FileManager
 import com.afica.wallpaper.utils.ImagePicker
 import com.afica.wallpaper.utils.VideoPicker
-import com.google.android.material.bottomnavigation.BottomNavigationView
 
 import dagger.hilt.android.AndroidEntryPoint
-import javax.inject.Inject
 
 @AndroidEntryPoint
 class HomeActivity : BaseActivity<ActivityHomeBinding>()

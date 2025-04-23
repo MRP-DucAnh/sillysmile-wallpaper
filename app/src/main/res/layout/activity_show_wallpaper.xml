@@ -5,63 +5,102 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".component.main.ui.showwallpaper.ShowWallpaperActivity"
-    android:background="@color/background_color"
-    >
-
+    tools:context=".component.main.ui.viewwallpaperactivity.ShowWallpaperActivity"
+    android:background="@drawable/background">
     <include
         android:id="@+id/toolBar"
         layout="@layout/tool_bar" />
 
-
-
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/wallpaperframe"
-        android:layout_width="0dp"
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/viewPager"
+        android:layout_width="match_parent"
         android:layout_height="0dp"
-
-        app:cardCornerRadius="20dp"
+        android:clipToPadding="false"
+        android:clipChildren="false"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:overScrollMode="never"
         app:layout_constraintTop_toBottomOf="@+id/toolBar"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginHorizontal="36dp"
-        android:layout_marginTop="15dp"
-        android:layout_marginBottom="15dp"
-        app:layout_constraintBottom_toTopOf="@+id/btnSetAs"
-        >
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
-        <ImageView
-            android:id="@+id/imgWallpaper"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:scaleType="fitXY"
-
-            android:background="@drawable/background_card_dark"
-            app:layout_constraintTop_toTopOf="parent"
-            />
-        </androidx.constraintlayout.widget.ConstraintLayout>
-    </com.google.android.material.card.MaterialCardView>
-
-    <TextView
-        android:id="@+id/btnSetAs"
-        android:layout_width="wrap_content"
-        android:layout_height="0dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:paddingHorizontal="66dp"
-        android:text="@string/setas"
-        android:gravity="center"
-        android:background="@drawable/background_btn_purple"
-        android:paddingVertical="16dp"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        android:textColor="@color/text_color"
-        app:layout_constraintBottom_toBottomOf="parent"
-        android:layout_marginBottom="65dp"
+        app:layout_constraintBottom_toTopOf="@+id/bottomBtn"
+        android:layout_marginStart="20dp"
+        android:layout_marginBottom="100dp"
+        android:layout_marginTop="10dp"
         />
 
+    <LinearLayout
+        android:id="@+id/bottomBtn"
+        android:layout_width="wrap_content"
+        android:layout_height="100dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_marginBottom="10dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:orientation="horizontal"
+        android:gravity="center"
+        >
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/likeButton"
+            android:layout_width="45dp"
+            android:layout_height="45dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            android:background="@drawable/bg_dark_btn"
+            >
+            <ImageView
+                android:id="@+id/heartImg"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_gravity="center_vertical"
+                android:src="@drawable/ic_heart"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <ImageView
+            android:id="@+id/setWallpaperButton"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:text="Xuất video"
+            android:layout_marginTop="20dp"
+            android:backgroundTint="@color/red"
+            android:layout_marginBottom="20dp"
+            android:src="@drawable/export_btn"
+            android:textColor="#FFF"
+            android:layout_marginHorizontal="40dp"
+            />
+
+
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/previewButton"
+            android:layout_width="45dp"
+            android:layout_height="45dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            android:background="@drawable/bg_dark_btn"
+            >
+            <ImageView
+                android:id="@+id/previewImg"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_gravity="center_vertical"
+                android:src="@drawable/ic_preview"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+
+                />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </LinearLayout>
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -17,7 +17,10 @@ import com.afica.wallpaper.base.fragment.BaseFragment
 import com.afica.wallpaper.component.main.ui.bottombarfragment.home.DoubleWallpaperAdapter
 import com.afica.wallpaper.component.main.ui.bottombarfragment.home.WallpaperAdapter
 import com.afica.wallpaper.component.main.ui.settings.SettingsActivity
+import com.afica.wallpaper.component.main.ui.viewdoblewallpaper.ViewDoubleWallpaperActivity
 import com.afica.wallpaper.component.main.ui.viewdoblewallpaper.ViewDoubleWallpaperViewModel
+import com.afica.wallpaper.component.main.ui.viewwallpaperactivity.ShowWallpaperActivity
+import com.afica.wallpaper.data.AppMemmory
 import com.afica.wallpaper.databinding.FragmentSeeMoreWallpaperBinding
 import com.afica.wallpaper.databinding.FragmentViewDoubleWallpaperBinding
 import com.afica.wallpaper.utils.dpToPx
@@ -48,6 +51,12 @@ class SeeMoreWallpaperFragment : BaseFragment<FragmentSeeMoreWallpaperBinding>()
     override fun initObserver() {
         super.initObserver()
         observeViewModel()
+
+
+        wallpaperAdapter.onClick = { wallpaper ->
+            AppMemmory.currentWallpaper = wallpaper
+            startActivity(Intent(requireContext(), ShowWallpaperActivity::class.java))
+        }
     }
 
     override fun initData() {

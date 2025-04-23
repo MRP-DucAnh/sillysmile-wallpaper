@@ -2,22 +2,12 @@ package com.afica.wallpaper.component.main.ui.showlivewallpaper.preview
 
 
 
-import android.app.Activity
-import android.app.WallpaperManager
-import android.content.ComponentName
-import android.content.Intent
-import android.os.Build
 import android.view.View
 import android.widget.Toast
-import androidx.activity.result.ActivityResultLauncher
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.lifecycle.lifecycleScope
 import com.afica.wallpaper.R
 import com.afica.wallpaper.base.activity.BaseActivity
-import com.afica.wallpaper.component.main.ui.showwallpaper.WallpaperViewModel.Companion.BOTH
-import com.afica.wallpaper.component.main.ui.showwallpaper.WallpaperViewModel.Companion.HOME_SCREEN
-import com.afica.wallpaper.component.main.ui.showwallpaper.WallpaperViewModel.Companion.LOCK_SCREEN
 import com.afica.wallpaper.databinding.ActivityLiveWallpaperPreviewBinding
 import com.afica.wallpaper.utils.handledoubleclick.setSafeOnClickListener
 

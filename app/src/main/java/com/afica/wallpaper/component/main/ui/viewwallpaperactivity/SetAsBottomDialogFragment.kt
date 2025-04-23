@@ -1,4 +1,4 @@
-package com.afica.wallpaper.component.main.ui.showwallpaper
+package com.afica.wallpaper.component.main.ui.viewwallpaperactivity
 
 import android.app.Dialog
 import android.os.Build
@@ -12,7 +12,6 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
-import com.afica.wallpaper.R
 import com.afica.wallpaper.component.main.ui.bottombarfragment.home.HomeViewModel
 import com.afica.wallpaper.databinding.FragmentSetAsBottomDialogBinding
 import com.afica.wallpaper.utils.handledoubleclick.setSafeOnClickListener

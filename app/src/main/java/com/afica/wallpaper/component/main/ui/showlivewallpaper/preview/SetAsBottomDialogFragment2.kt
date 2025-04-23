@@ -1,7 +1,5 @@
 package com.afica.wallpaper.component.main.ui.showlivewallpaper.preview
 
-import com.afica.wallpaper.component.main.ui.showwallpaper.WallpaperViewModel
-
 
 import android.app.Dialog
 import android.os.Build
@@ -10,14 +8,11 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
-import android.widget.Toast
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
-import com.afica.wallpaper.R
 import com.afica.wallpaper.databinding.FragmentSetAsBottomDialog2Binding
-import com.afica.wallpaper.databinding.FragmentSetAsBottomDialogBinding
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import dagger.hilt.android.AndroidEntryPoint
