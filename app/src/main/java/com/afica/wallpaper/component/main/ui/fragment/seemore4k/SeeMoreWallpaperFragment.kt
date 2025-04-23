@@ -2,6 +2,7 @@ package com.afica.wallpaper.component.main.ui.fragment.seemore4k
 
 import android.app.Dialog
 import android.content.Intent
+import android.content.res.Resources
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
@@ -19,6 +20,7 @@ import com.afica.wallpaper.component.main.ui.settings.SettingsActivity
 import com.afica.wallpaper.component.main.ui.viewdoblewallpaper.ViewDoubleWallpaperViewModel
 import com.afica.wallpaper.databinding.FragmentSeeMoreWallpaperBinding
 import com.afica.wallpaper.databinding.FragmentViewDoubleWallpaperBinding
+import com.afica.wallpaper.utils.dpToPx
 import com.afica.wallpaper.utils.handledoubleclick.setSafeOnClickListener
 import com.google.android.material.tabs.TabLayout
 import kotlin.getValue
@@ -113,9 +115,23 @@ class SeeMoreWallpaperFragment : BaseFragment<FragmentSeeMoreWallpaperBinding>()
                 tabLayout.addTab(tabLayout.newTab().setText(styleName))
             }
 
+            tabLayout.post {
+                val tabStrip = tabLayout.getChildAt(0) as ViewGroup
+                for (i in 0 until tabStrip.childCount) {
+                    val tabView = tabStrip.getChildAt(i) as ViewGroup
+                    val layoutParams = tabView.layoutParams as ViewGroup.MarginLayoutParams
+                    layoutParams.marginEnd = 12.dpToPx()
+                    layoutParams.marginStart = if (i == 0) 12.dpToPx() else 0 // thêm margin trái cho tab đầu
+                    tabView.layoutParams = layoutParams
+                    tabView.requestLayout()
+                }
+            }
+
             // Select first tab by default to trigger initial data load
             tabLayout.getTabAt(0)?.select()
         }
+
+
 
         tabLayout.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
             override fun onTabSelected(tab: TabLayout.Tab?) {

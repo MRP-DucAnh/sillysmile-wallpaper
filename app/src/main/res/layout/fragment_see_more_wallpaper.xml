@@ -14,21 +14,25 @@
     <com.google.android.material.tabs.TabLayout
         android:id="@+id/tabLayout"
         android:layout_width="match_parent"
-        android:layout_height="60dp"
+        android:layout_height="40dp"
         android:layout_marginHorizontal="16dp"
         app:layout_constraintTop_toTopOf="parent"
         android:layout_marginTop="100dp"
         android:background="@drawable/background_card_transparent"
-        app:tabIndicator="@drawable/tab_indicator_corner_bg"
+        app:tabIndicator="@drawable/background_btn_pink"
         app:tabIndicatorColor="@color/transparent"
-        app:tabIndicatorHeight="60dp"
+        app:tabIndicatorHeight="40dp"
+        app:tabGravity="center"
+
         app:tabRippleColor="@null"
-        app:tabMode="fixed"
+        app:tabMode="scrollable"
         app:tabIndicatorAnimationMode="linear"
         app:tabSelectedTextColor="@color/tabSelectedTxtColor"
+        app:tabBackground="@drawable/background_btn_pink_stroke"
         app:tabTextColor="@color/tabTxtColor"
         app:tabTextAppearance="@style/TabTextStyleSmall"
         app:tabSelectedTextAppearance="@style/TabTextStyleSmall"
+
         />
 
     <androidx.recyclerview.widget.RecyclerView
