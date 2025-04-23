@@ -14,6 +14,7 @@ import com.afica.wallpaper.component.main.ui.viewdoblewallpaper.ViewDoubleWallpa
 import com.afica.wallpaper.data.AppMemmory
 import com.afica.wallpaper.data.domain.DoubleWallpaperModel
 import com.afica.wallpaper.databinding.FragmentHomeBinding
+import com.afica.wallpaper.utils.handledoubleclick.setSafeOnClickListener
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -32,6 +33,16 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
         super.initViews()
         setupRecyclerView()
         setUpToolBar()
+
+        viewBinding.apply {
+            btnSeemore1.setSafeOnClickListener {
+                findNavController().navigate(R.id.action_homeFragment_to_seeMoreWallpaperFragment)
+            }
+            btnSeemore2.setSafeOnClickListener {
+                findNavController().navigate(R.id.action_homeFragment_to_seeMoreWallpaperFragment)
+            }
+        }
+
     }
 
     override fun initObserver() {

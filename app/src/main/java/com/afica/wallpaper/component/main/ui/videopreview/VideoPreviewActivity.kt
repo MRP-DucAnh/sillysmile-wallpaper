@@ -53,7 +53,7 @@ class VideoPreviewActivity : BaseActivity<ActivityVideoPreviewBinding>() {
                 player.playWhenReady = true
 
                 // Đặt vị trí và scale sau khi surface đã sẵn sàng
-                viewBinding.backgroundView.post {
+                viewBinding.backgroundView2.post {
                     adjustTextureView()
                 }
             }
@@ -74,7 +74,7 @@ class VideoPreviewActivity : BaseActivity<ActivityVideoPreviewBinding>() {
         viewBinding.textureView.scaleY = scale
 
         // Tính toán vị trí từ positionProgress (giống AnimationSettingActivity)
-        val backgroundHeight = viewBinding.backgroundView.height.toFloat()
+        val backgroundHeight = viewBinding.backgroundView2.height.toFloat()
         val textureHeight = viewBinding.textureView.height * viewBinding.textureView.scaleY
 
         // Tính toán giống như trong AnimationSettingActivity

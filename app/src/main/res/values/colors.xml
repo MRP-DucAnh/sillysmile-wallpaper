@@ -41,6 +41,8 @@
     <color name="text_pink_color">#FB4F78</color>
     <color name="text_red_color">#EE404C</color>
 
+    <color name="tabSelectedTxtColor">#FFFFFF</color>
+    <color name="tabTxtColor">#FB4F78</color>
     <color name="background_card_dark_color_2">#120E0F</color>
 
 </resources>

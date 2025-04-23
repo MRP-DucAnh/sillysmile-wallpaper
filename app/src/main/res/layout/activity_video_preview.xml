@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     tools:context=".component.main.ui.videopreview.VideoPreviewActivity">
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/backgroundView"
+        android:id="@+id/backgroundView2"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@color/red"

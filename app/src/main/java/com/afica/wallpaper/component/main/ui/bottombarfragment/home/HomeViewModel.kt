@@ -55,6 +55,7 @@ class HomeViewModel  @Inject constructor(): BaseViewModel() {
                         val style = folder.replaceFirstChar { it.uppercaseChar() }
                         wallpaperList.add(
                             WallpaperModel(
+                                id = fileName,
                                 path = path,
                                 style = style
                             )

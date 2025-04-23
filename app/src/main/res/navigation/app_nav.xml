@@ -16,6 +16,9 @@
         <action
             android:id="@+id/action_homeFragment_to_viewDoubleWallpaperFragment"
             app:destination="@id/viewDoubleWallpaperFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_seeMoreWallpaperFragment"
+            app:destination="@id/seeMoreWallpaperFragment" />
     </fragment>
     <fragment
         android:id="@+id/favoriteFragment"
@@ -37,4 +40,9 @@
         android:name="com.afica.wallpaper.component.main.ui.fragment.viewdoublewallpaper.ViewDoubleWallpaperFragment"
         android:label="fragment_view_double_wallpaper"
         tools:layout="@layout/fragment_view_double_wallpaper" />
+    <fragment
+        android:id="@+id/seeMoreWallpaperFragment"
+        android:name="com.afica.wallpaper.component.main.ui.fragment.seemore4k.SeeMoreWallpaperFragment"
+        android:label="fragment_see_more_wallpaper"
+        tools:layout="@layout/fragment_see_more_wallpaper" />
 </navigation>
