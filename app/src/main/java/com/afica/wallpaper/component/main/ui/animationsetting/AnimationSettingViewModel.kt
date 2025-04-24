@@ -31,7 +31,8 @@ class AnimationSettingViewModel @Inject constructor(@ApplicationContext private 
      val _videoPath = MutableLiveData<String>()
     val videoPath: LiveData<String> get() = _videoPath
 
-
+    val _exportedLiveWallpaperPath = MutableLiveData<String>()
+    val exportedLiveWallpaperPath: LiveData<String> get() = _exportedLiveWallpaperPath
     init {
         loadVideoPath(context, AppMemmory.currentVideoPath)
     }

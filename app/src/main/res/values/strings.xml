@@ -113,6 +113,7 @@
     <string name="applysuccess">Apply Successfully</string>
     <string name="share">Share</string>
     <string name="share_app">Share App\n</string>
+    <string name="exporting">Exporting video...</string>
 
 
 </resources>

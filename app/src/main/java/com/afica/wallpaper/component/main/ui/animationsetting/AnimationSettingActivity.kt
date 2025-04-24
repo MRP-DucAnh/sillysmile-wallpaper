@@ -10,25 +10,17 @@ import android.os.Bundle
 import android.view.Surface
 import android.view.TextureView
 import android.view.View
-import android.widget.Button
 import android.widget.SeekBar
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
-import androidx.appcompat.app.AppCompatActivity
 import com.afica.wallpaper.R
 import com.afica.wallpaper.base.activity.BaseActivity
-import com.afica.wallpaper.component.main.ui.home.HomeActivity
-import com.afica.wallpaper.component.main.ui.settings.SettingsActivity
-import com.afica.wallpaper.component.main.ui.showlivewallpaper.ShowLiveWallpaperViewModel
 import com.afica.wallpaper.component.main.ui.videopreview.VideoPreviewActivity
 import com.afica.wallpaper.data.AppMemmory
 import com.afica.wallpaper.databinding.ActivityAnimationSettingBinding
 import com.afica.wallpaper.utils.video.ViewToVideoRecorder
-import com.arthenica.ffmpegkit.FFmpegKit
-import com.arthenica.ffmpegkit.ReturnCode
-import com.google.android.exoplayer2.ExoPlayer
-import com.google.android.exoplayer2.MediaItem
+import com.afica.wallpaper.utils.wallpaperhelper.VideoLiveWallpaperService
 import com.google.android.exoplayer2.Player
 import dagger.hilt.android.AndroidEntryPoint
 import java.io.File
@@ -40,7 +32,7 @@ import kotlin.getValue
 class AnimationSettingActivity : BaseActivity<ActivityAnimationSettingBinding>() {
     private val viewModel: AnimationSettingViewModel by viewModels()
     private lateinit var videoPath: String
-
+    private var isExporting = false
     private val wallpaperLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             if (result.resultCode == RESULT_OK) {
@@ -70,10 +62,19 @@ class AnimationSettingActivity : BaseActivity<ActivityAnimationSettingBinding>()
             viewBinding.textureView.y = (backgroundHeight - textureHeight) / 2
         }
         viewBinding.exportButton.setOnClickListener {
-                startRecording()
+            if (!isExporting) startRecording()
         }
 
         setUpToolBarView()
+    }
+
+    override fun initViews() {
+        super.initViews()
+        viewBinding.includeLoading.cancelExportButton.setOnClickListener {
+            isExporting = false
+            viewBinding.includeLoading.root.visibility = View.GONE
+            // Nếu bạn muốn cancel luôn tiến trình ghi thì cần cập nhật ViewToVideoRecorder để hỗ trợ cancel.
+        }
     }
 
     override fun initObserver() {
@@ -97,18 +98,30 @@ class AnimationSettingActivity : BaseActivity<ActivityAnimationSettingBinding>()
 
     private fun setupPlayer() {
         viewModel.player.observe(this) { player ->
-            viewBinding.textureView.surfaceTextureListener = object : TextureView.SurfaceTextureListener {
-                override fun onSurfaceTextureAvailable(surface: SurfaceTexture, width: Int, height: Int) {
-                    player?.setVideoSurface(Surface(surface))
-                    player?.playWhenReady = true
+            viewBinding.textureView.surfaceTextureListener =
+                object : TextureView.SurfaceTextureListener {
+                    override fun onSurfaceTextureAvailable(surface: SurfaceTexture, width: Int, height: Int) {
+                        player?.setVideoSurface(Surface(surface))
+                        if (player?.playbackState == Player.STATE_IDLE) {
+                            player.prepare()
+                        }
+                        player?.playWhenReady = true
+                    }
+
+                    override fun onSurfaceTextureSizeChanged(
+                        surface: SurfaceTexture,
+                        width: Int,
+                        height: Int
+                    ) {
+                    }
+
+                    override fun onSurfaceTextureDestroyed(surface: SurfaceTexture): Boolean {
+                        player?.setVideoSurface(null)
+                        return true
+                    }
+
+                    override fun onSurfaceTextureUpdated(surface: SurfaceTexture) {}
                 }
-                override fun onSurfaceTextureSizeChanged(surface: SurfaceTexture, width: Int, height: Int) {}
-                override fun onSurfaceTextureDestroyed(surface: SurfaceTexture): Boolean {
-                    player?.setVideoSurface(null)
-                    return true
-                }
-                override fun onSurfaceTextureUpdated(surface: SurfaceTexture) {}
-            }
         }
 
     }
@@ -118,11 +131,16 @@ class AnimationSettingActivity : BaseActivity<ActivityAnimationSettingBinding>()
             max = 200
             progress = 100
             setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-                override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
+                override fun onProgressChanged(
+                    seekBar: SeekBar?,
+                    progress: Int,
+                    fromUser: Boolean
+                ) {
                     val scale = progress / 100f
                     viewBinding.textureView.scaleX = scale
                     viewBinding.textureView.scaleY = scale
                 }
+
                 override fun onStartTrackingTouch(seekBar: SeekBar?) {}
                 override fun onStopTrackingTouch(seekBar: SeekBar?) {}
             })
@@ -132,13 +150,19 @@ class AnimationSettingActivity : BaseActivity<ActivityAnimationSettingBinding>()
             max = 130 // Giới hạn từ 0-100%
             progress = 50 // Bắt đầu ở giữa (50%)
             setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-                override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
+                override fun onProgressChanged(
+                    seekBar: SeekBar?,
+                    progress: Int,
+                    fromUser: Boolean
+                ) {
                     // Tính toán phạm vi di chuyển cho textureView
                     val backgroundHeight = viewBinding.backgroundView.height.toFloat()
-                    val textureHeight = viewBinding.textureView.height * viewBinding.textureView.scaleY
+                    val textureHeight =
+                        viewBinding.textureView.height * viewBinding.textureView.scaleY
 
                     // Tính toán vị trí Y mới (từ 0% đến 100% của background)
-                    val minY = textureHeight / 2 // Giới hạn dưới (không để textureView vượt quá đáy)
+                    val minY =
+                        textureHeight / 2 // Giới hạn dưới (không để textureView vượt quá đáy)
                     val maxY = backgroundHeight - textureHeight / 2 // Giới hạn trên
                     val range = maxY - minY
 
@@ -148,6 +172,7 @@ class AnimationSettingActivity : BaseActivity<ActivityAnimationSettingBinding>()
                     // Đặt vị trí Y cho textureView (tính từ top của backgroundView)
                     viewBinding.textureView.y = newY - textureHeight / 2
                 }
+
                 override fun onStartTrackingTouch(seekBar: SeekBar?) {}
                 override fun onStopTrackingTouch(seekBar: SeekBar?) {}
             })
@@ -162,7 +187,6 @@ class AnimationSettingActivity : BaseActivity<ActivityAnimationSettingBinding>()
         }
         return outFile.absolutePath
     }
-
 
 
     private fun setUpToolBarView() {
@@ -187,10 +211,13 @@ class AnimationSettingActivity : BaseActivity<ActivityAnimationSettingBinding>()
         }
     }
 
-    private fun startRecording(){
+    private fun startRecording() {
+        isExporting = true
+        viewBinding.includeLoading.root.visibility = View.VISIBLE
         val retriever = android.media.MediaMetadataRetriever()
         retriever.setDataSource(videoPath)
-        val durationStr = retriever.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_DURATION)
+        val durationStr =
+            retriever.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_DURATION)
         val durationMs = durationStr?.toLongOrNull() ?: 5000L // fallback nếu có lỗi
 
         val frameRateStr = retriever.extractMetadata(
@@ -213,7 +240,28 @@ class AnimationSettingActivity : BaseActivity<ActivityAnimationSettingBinding>()
         )
 
         recorder.startRecording { file ->
-            Toast.makeText(this, "Saved to: ${file.absolutePath}", Toast.LENGTH_LONG).show()
+            runOnUiThread {
+                isExporting = false
+                viewBinding.includeLoading.root.visibility = View.GONE
+
+                if (file != null) {
+                    Toast.makeText(this, "Saved to: ${file.absolutePath}", Toast.LENGTH_LONG).show()
+                    viewModel._exportedLiveWallpaperPath.value = file.absolutePath
+
+                    // Ghi đường dẫn video vào file "URL" trước khi gọi Service
+                    try {
+                        openFileOutput("URL", Context.MODE_PRIVATE).use {
+                            it.write(file.absolutePath.toByteArray())
+                        }
+                        VideoLiveWallpaperService.setToWallPaper(this, wallpaperLauncher)
+                    } catch (e: IOException) {
+                        Toast.makeText(this, "Failed to set wallpaper: ${e.message}", Toast.LENGTH_SHORT).show()
+                        e.printStackTrace()
+                    }
+                } else {
+                    Toast.makeText(this, "Failed to export video.", Toast.LENGTH_SHORT).show()
+                }
+            }
         }
     }
 
