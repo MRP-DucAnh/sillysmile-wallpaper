@@ -88,9 +88,7 @@ class AnimationSettingActivity : BaseActivity<ActivityAnimationSettingBinding>()
             }
         }
 
-        viewModel.player.observe(this) { player ->
 
-        }
 
 
     }

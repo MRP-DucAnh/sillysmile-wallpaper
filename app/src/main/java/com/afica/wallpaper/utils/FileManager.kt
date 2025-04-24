@@ -120,29 +120,22 @@ class FileManager {
             }
         }
 
-        fun renameImageFile(context: Context, originalFilePath: String, prefix: String = "collection_"): File? {
-            // Tạo đối tượng File từ đường dẫn của file ban đầu
-            val originalFile = File(originalFilePath)
+        fun deleteAllExportedVideos(context: Context) {
+            try {
+                val directory = context.getExternalFilesDir(null)
+                val videoFiles = directory?.listFiles { file ->
+                    file.isFile && file.name.startsWith("recorded_background_") && file.name.endsWith(".mp4")
+                } ?: emptyArray()
 
-            // Kiểm tra nếu file ban đầu tồn tại
-            if (!originalFile.exists()) {
-                Log.e("FileManager", "Original file does not exist: $originalFilePath")
-                return null
-            }
-
-            // Tạo tên file mới với tiền tố (prefix)
-            val newFileName = "$prefix${originalFile.name}"
-            val newFile = File(originalFile.parent, newFileName)
-            AppMemmory.currentImagePath = "${newFile.absolutePath}"
-            Log.d("Image","Current Image Path: ${AppMemmory.currentImagePath}")
-
-            // Đổi tên file
-            return if (originalFile.renameTo(newFile)) {
-                Log.d("FileManager", "File renamed to: ${newFile.absolutePath}")
-                newFile
-            } else {
-                Log.e("FileManager", "File rename failed")
-                null
+                videoFiles.forEach { file ->
+                    if (file.delete()) {
+                        Log.d("FileManager", "Deleted exported video: ${file.name}")
+                    } else {
+                        Log.e("FileManager", "Failed to delete exported video: ${file.name}")
+                    }
+                }
+            } catch (e: Exception) {
+                Log.e("FileManager", "Error deleting exported videos: ${e.message}")
             }
         }
 

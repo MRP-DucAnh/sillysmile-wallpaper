@@ -71,7 +71,7 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>()
 //        popupMenu.inflate(R.menu.bottom_menu)
 //        viewBinding.bottomBar.setupWithNavController(popupMenu.menu, navController)
 
-
+        FileManager.deleteAllExportedVideos(this)
 
         val navHostFragment = supportFragmentManager.findFragmentById(R.id.fragmentContainerView) as NavHostFragment
         val navController = navHostFragment.navController
