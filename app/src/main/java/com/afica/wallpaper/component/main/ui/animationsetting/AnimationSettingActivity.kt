@@ -169,6 +169,7 @@ class AnimationSettingActivity : BaseActivity<ActivityAnimationSettingBinding>()
         }
     }
 
+
     override fun onDestroy() {
         super.onDestroy()
         player.release()

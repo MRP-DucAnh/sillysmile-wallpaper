@@ -1,19 +1,27 @@
 package com.afica.wallpaper.component.main.ui.videopreview
 
+import android.content.Context
 import android.content.Intent
 import android.graphics.SurfaceTexture
+import android.graphics.Typeface
 import android.net.Uri
 import android.os.Bundle
 import android.view.Surface
 import android.view.TextureView
+import android.view.View
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.afica.wallpaper.R
 import com.afica.wallpaper.base.activity.BaseActivity
+import com.afica.wallpaper.data.AppMemmory
 import com.afica.wallpaper.databinding.ActivityVideoPreviewBinding
+import com.afica.wallpaper.utils.video.ViewToVideoRecorder
 
 import com.google.android.exoplayer2.ExoPlayer
 import com.google.android.exoplayer2.MediaItem
 import com.google.android.exoplayer2.Player
+import java.io.File
+import java.io.FileOutputStream
 
 class VideoPreviewActivity : BaseActivity<ActivityVideoPreviewBinding>() {
 
@@ -28,7 +36,8 @@ class VideoPreviewActivity : BaseActivity<ActivityVideoPreviewBinding>() {
 
 
         // Nhận dữ liệu từ Intent
-        videoPath = intent.getStringExtra("VIDEO_PATH") ?: ""
+//        videoPath = intent.getStringExtra("VIDEO_PATH") ?: ""
+        videoPath = copyAssetToCache(this, AppMemmory.currentVideoPath)
         sizeProgress = intent.getIntExtra("SIZE_PROGRESS", 100)
         positionProgress = intent.getIntExtra("POSITION_PROGRESS", 100)
 
@@ -37,6 +46,11 @@ class VideoPreviewActivity : BaseActivity<ActivityVideoPreviewBinding>() {
 
     override fun provideViewBinding(): ActivityVideoPreviewBinding {
         return ActivityVideoPreviewBinding.inflate(layoutInflater)
+    }
+
+    override fun initViews() {
+        super.initViews()
+        setUpToolBarView()
     }
 
     private fun setupPlayer() {
@@ -90,5 +104,41 @@ class VideoPreviewActivity : BaseActivity<ActivityVideoPreviewBinding>() {
     override fun onDestroy() {
         super.onDestroy()
         player.release()
+    }
+
+    private fun startRecording(){
+        val recorder = ViewToVideoRecorder(
+            activity = this,
+            view = findViewById(R.id.backgroundView2), // includes the TextureView
+            durationMs = 5000L,
+            fps = 30
+        )
+
+        recorder.startRecording { file ->
+            Toast.makeText(this, "Saved to: ${file.absolutePath}", Toast.LENGTH_LONG).show()
+        }
+    }
+
+    private fun setUpToolBarView() {
+        viewBinding.apply {
+            toolBar.tvTitle.visibility = View.GONE
+            toolBar.btnRight.visibility = View.VISIBLE
+            toolBar.btnLeft.visibility = View.VISIBLE
+            toolBar.btnRightImg.setImageResource(R.drawable.export_btn)
+        }
+
+        // Xử lý click vào nút Settings
+        viewBinding.toolBar.btnRight.setOnClickListener {
+            startRecording()
+        }
+    }
+
+    private fun copyAssetToCache(context: Context, assetPath: String): String {
+        val inputStream = context.assets.open(assetPath)
+        val outFile = File(context.cacheDir, "temp_input2.mp4")
+        inputStream.use { input ->
+            FileOutputStream(outFile).use { output -> input.copyTo(output) }
+        }
+        return outFile.absolutePath
     }
 }

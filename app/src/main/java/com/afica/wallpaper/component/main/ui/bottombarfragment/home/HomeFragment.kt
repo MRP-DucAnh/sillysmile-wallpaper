@@ -9,6 +9,8 @@ import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.afica.wallpaper.R
 import com.afica.wallpaper.base.fragment.BaseFragment
+import com.afica.wallpaper.component.main.ui.animationsetting.AnimationSettingActivity
+import com.afica.wallpaper.component.main.ui.home.HomeActivity
 import com.afica.wallpaper.component.main.ui.settings.SettingsActivity
 import com.afica.wallpaper.component.main.ui.viewdoblewallpaper.ViewDoubleWallpaperActivity
 import com.afica.wallpaper.data.AppMemmory
@@ -36,12 +38,15 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
 
         viewBinding.apply {
             btnSeemore1.setSafeOnClickListener {
-                findNavController().navigate(R.id.action_homeFragment_to_seeMoreWallpaperFragment)
+                startAnimationSettingActivity()
+
             }
             btnSeemore2.setSafeOnClickListener {
                 findNavController().navigate(R.id.action_homeFragment_to_seeMoreWallpaperFragment)
             }
         }
+
+
 
     }
 
@@ -119,6 +124,9 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
 
     }
 
-
+    private fun startAnimationSettingActivity() {
+        AppMemmory.currentVideoPath = "video/1.mp4"
+        startActivity(Intent(requireContext(), AnimationSettingActivity::class.java))
+    }
 
 }

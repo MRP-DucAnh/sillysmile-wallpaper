@@ -5,6 +5,7 @@ import android.media.MediaCodec
 import android.media.MediaCodecInfo
 import android.media.MediaFormat
 import android.media.MediaMuxer
+import android.util.Log
 import java.io.File
 import java.nio.ByteBuffer
 
@@ -14,8 +15,13 @@ class SurfaceVideoEncoder(
     private val fps: Int,
     private val outputFile: File
 ) {
+    companion object {
+        private const val TIMEOUT_USEC = 10000L
+    }
+
     private val mimeType = "video/avc"
     private val bitRate = 4_000_000
+    private val iFrameInterval = 1 // seconds between key frames
 
     private lateinit var mediaCodec: MediaCodec
     private lateinit var mediaMuxer: MediaMuxer
@@ -23,125 +29,156 @@ class SurfaceVideoEncoder(
     private var muxerStarted = false
     private var presentationTimeUs = 0L
 
+    @Synchronized
     fun start() {
-        val format = MediaFormat.createVideoFormat(mimeType, width, height).apply {
-            setInteger(MediaFormat.KEY_COLOR_FORMAT, MediaCodecInfo.CodecCapabilities.COLOR_FormatYUV420Flexible)
-            setInteger(MediaFormat.KEY_BIT_RATE, bitRate)
-            setInteger(MediaFormat.KEY_FRAME_RATE, fps)
-            setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, 1)
-        }
+        try {
+            val format = MediaFormat.createVideoFormat(mimeType, width, height).apply {
+                setInteger(MediaFormat.KEY_COLOR_FORMAT, MediaCodecInfo.CodecCapabilities.COLOR_FormatYUV420Flexible)
+                setInteger(MediaFormat.KEY_BIT_RATE, bitRate)
+                setInteger(MediaFormat.KEY_FRAME_RATE, fps)
+                setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, iFrameInterval)
+                setInteger(MediaFormat.KEY_PROFILE, MediaCodecInfo.CodecProfileLevel.AVCProfileBaseline)
+                setInteger(MediaFormat.KEY_LEVEL, MediaCodecInfo.CodecProfileLevel.AVCLevel31)
+            }
 
-        mediaCodec = MediaCodec.createEncoderByType(mimeType).apply {
-            configure(format, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
-            start()
-        }
+            mediaCodec = MediaCodec.createEncoderByType(mimeType).apply {
+                configure(format, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
+                start()
+            }
 
-        mediaMuxer = MediaMuxer(outputFile.absolutePath, MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4)
+            mediaMuxer = MediaMuxer(outputFile.absolutePath, MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4)
+        } catch (e: Exception) {
+            throw RuntimeException("Failed to initialize encoder: ${e.message}", e)
+        }
     }
 
+    @Synchronized
     fun encodeFrame(bitmap: Bitmap) {
-        val inputBufferIndex = mediaCodec.dequeueInputBuffer(10000)
-        if (inputBufferIndex >= 0) {
-            val inputBuffer: ByteBuffer? = mediaCodec.getInputBuffer(inputBufferIndex)
-            inputBuffer?.clear()
+        try {
+            val inputBufferIndex = mediaCodec.dequeueInputBuffer(TIMEOUT_USEC)
+            if (inputBufferIndex >= 0) {
+                val inputBuffer = mediaCodec.getInputBuffer(inputBufferIndex) ?: return
+                inputBuffer.clear()
 
-            val yuvData = convertBitmapToYUV420(bitmap)
-            inputBuffer?.put(yuvData)
+                val yuvData = convertBitmapToNV21(bitmap)
+                inputBuffer.put(yuvData)
 
-            mediaCodec.queueInputBuffer(
-                inputBufferIndex,
-                0,
-                yuvData.size,
-                presentationTimeUs,
-                0
-            )
-            presentationTimeUs += 1_000_000 / fps
-        }
-
-        val bufferInfo = MediaCodec.BufferInfo()
-        var outputBufferIndex = mediaCodec.dequeueOutputBuffer(bufferInfo, 0)
-        while (outputBufferIndex >= 0) {
-            val outputBuffer = mediaCodec.getOutputBuffer(outputBufferIndex) ?: break
-            if (!muxerStarted) {
-                val format = mediaCodec.outputFormat
-                trackIndex = mediaMuxer.addTrack(format)
-                mediaMuxer.start()
-                muxerStarted = true
+                mediaCodec.queueInputBuffer(
+                    inputBufferIndex,
+                    0,
+                    yuvData.size,
+                    presentationTimeUs,
+                    0
+                )
+                presentationTimeUs += 1_000_000 / fps
             }
-            if (muxerStarted) {
-                mediaMuxer.writeSampleData(trackIndex, outputBuffer, bufferInfo)
-            }
-            mediaCodec.releaseOutputBuffer(outputBufferIndex, false)
-            outputBufferIndex = mediaCodec.dequeueOutputBuffer(bufferInfo, 0)
+
+            drainEncoder(false)
+        } catch (e: Exception) {
+            Log.e("SurfaceVideoEncoder", "Error encoding frame: ${e.message}")
         }
     }
 
+    @Synchronized
     fun stop(onStopped: () -> Unit) {
-        // ❌ XÓA dòng này vì nó chỉ dành cho Surface input
-        // mediaCodec.signalEndOfInputStream()
-
-        // ✅ Gửi một frame rỗng để báo end-of-stream đúng cách cho input buffer
-        val inputBufferIndex = mediaCodec.dequeueInputBuffer(10000)
-        if (inputBufferIndex >= 0) {
-            mediaCodec.queueInputBuffer(
-                inputBufferIndex,
-                0,
-                0,
-                presentationTimeUs,
-                MediaCodec.BUFFER_FLAG_END_OF_STREAM
-            )
-        }
-
-        // Đợi ghi hết output còn lại
-        val bufferInfo = MediaCodec.BufferInfo()
-        var outputBufferIndex = mediaCodec.dequeueOutputBuffer(bufferInfo, 0)
-        while (outputBufferIndex >= 0) {
-            val outputBuffer = mediaCodec.getOutputBuffer(outputBufferIndex)
-            if (bufferInfo.size > 0 && muxerStarted) {
-                mediaMuxer.writeSampleData(trackIndex, outputBuffer!!, bufferInfo)
+        try {
+            // Signal end of stream
+            val inputBufferIndex = mediaCodec.dequeueInputBuffer(TIMEOUT_USEC)
+            if (inputBufferIndex >= 0) {
+                mediaCodec.queueInputBuffer(
+                    inputBufferIndex,
+                    0,
+                    0,
+                    presentationTimeUs,
+                    MediaCodec.BUFFER_FLAG_END_OF_STREAM
+                )
             }
-            mediaCodec.releaseOutputBuffer(outputBufferIndex, false)
-            outputBufferIndex = mediaCodec.dequeueOutputBuffer(bufferInfo, 0)
-        }
 
-        mediaCodec.stop()
-        mediaCodec.release()
-        mediaMuxer.stop()
-        mediaMuxer.release()
-        onStopped()
+            // Drain remaining output
+            drainEncoder(true)
+
+            // Release resources
+            if (muxerStarted) {
+                mediaMuxer.stop()
+                mediaMuxer.release()
+            }
+            mediaCodec.stop()
+            mediaCodec.release()
+
+            onStopped()
+        } catch (e: Exception) {
+            Log.e("SurfaceVideoEncoder", "Error stopping encoder: ${e.message}")
+            onStopped()
+        }
     }
 
+    private fun drainEncoder(endOfStream: Boolean) {
+        val bufferInfo = MediaCodec.BufferInfo()
+        while (true) {
+            val outputBufferIndex = mediaCodec.dequeueOutputBuffer(bufferInfo, TIMEOUT_USEC)
+            when {
+                outputBufferIndex == MediaCodec.INFO_TRY_AGAIN_LATER -> {
+                    if (!endOfStream) break
+                }
+                outputBufferIndex == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED -> {
+                    if (muxerStarted) {
+                        throw RuntimeException("format changed twice")
+                    }
+                    val newFormat = mediaCodec.outputFormat
+                    trackIndex = mediaMuxer.addTrack(newFormat)
+                    mediaMuxer.start()
+                    muxerStarted = true
+                }
+                outputBufferIndex >= 0 -> {
+                    val outputBuffer = mediaCodec.getOutputBuffer(outputBufferIndex) ?: break
 
-    private fun convertBitmapToYUV420(bitmap: Bitmap): ByteArray {
-        val argb = IntArray(width * height)
-        bitmap.getPixels(argb, 0, width, 0, 0, width, height)
-        val yuv = ByteArray(width * height * 3 / 2)
+                    if (bufferInfo.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG != 0) {
+                        bufferInfo.size = 0
+                    }
 
-        var yIndex = 0
-        var uIndex = width * height
-        var vIndex = uIndex + (width * height) / 4
+                    if (bufferInfo.size > 0 && muxerStarted) {
+                        outputBuffer.position(bufferInfo.offset)
+                        outputBuffer.limit(bufferInfo.offset + bufferInfo.size)
+                        mediaMuxer.writeSampleData(trackIndex, outputBuffer, bufferInfo)
+                    }
 
-        for (j in 0 until height) {
-            for (i in 0 until width) {
-                val rgb = argb[j * width + i]
+                    mediaCodec.releaseOutputBuffer(outputBufferIndex, false)
 
-                val r = (rgb shr 16) and 0xFF
-                val g = (rgb shr 8) and 0xFF
-                val b = rgb and 0xFF
-
-                val y = ((66 * r + 129 * g + 25 * b + 128) shr 8) + 16
-                val u = ((-38 * r - 74 * g + 112 * b + 128) shr 8) + 128
-                val v = ((112 * r - 94 * g - 18 * b + 128) shr 8) + 128
-
-                yuv[yIndex++] = y.coerceIn(0, 255).toByte()
-
-                if (j % 2 == 0 && i % 2 == 0) {
-                    yuv[uIndex++] = u.coerceIn(0, 255).toByte()
-                    yuv[vIndex++] = v.coerceIn(0, 255).toByte()
+                    if (bufferInfo.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0) {
+                        break
+                    }
                 }
             }
         }
+    }
 
+    private fun convertBitmapToNV21(bitmap: Bitmap): ByteArray {
+        val argb = IntArray(width * height)
+        bitmap.getPixels(argb, 0, width, 0, 0, width, height)
+
+        val yuv = ByteArray(width * height * 3 / 2)
+        val yIndex = 0
+        val uvIndex = width * height
+
+        for (y in 0 until height) {
+            for (x in 0 until width) {
+                val pixel = argb[y * width + x]
+                val r = (pixel shr 16) and 0xff
+                val g = (pixel shr 8) and 0xff
+                val b = pixel and 0xff
+
+                // Convert to YUV
+                val yValue = (66 * r + 129 * g + 25 * b + 128 shr 8) + 16
+                yuv[yIndex + y * width + x] = yValue.toByte()
+
+                if (y % 2 == 0 && x % 2 == 0) {
+                    val u = (-38 * r - 74 * g + 112 * b + 128 shr 8) + 128
+                    val v = (112 * r - 94 * g - 18 * b + 128 shr 8) + 128
+                    yuv[uvIndex + (y / 2) * width + (x and 1.inv())] = u.toByte()
+                    yuv[uvIndex + (y / 2) * width + (x and 1.inv()) + 1] = v.toByte()
+                }
+            }
+        }
         return yuv
     }
 }

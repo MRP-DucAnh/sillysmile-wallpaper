@@ -25,4 +25,8 @@
             />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <include
+        android:id="@+id/toolBar"
+        layout="@layout/tool_bar" />
 </androidx.constraintlayout.widget.ConstraintLayout>

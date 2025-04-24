@@ -241,10 +241,7 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>()
         }
     }
 
-    private fun startAnimationSettingActivity() {
-        AppMemmory.currentVideoPath = "video/1.mp4"
-        startActivity(Intent(this@HomeActivity, AnimationSettingActivity::class.java))
-    }
+
 
     private fun startShowWallpaperActivity() {
         startActivity(Intent(this@HomeActivity, ShowWallpaperActivity::class.java))
