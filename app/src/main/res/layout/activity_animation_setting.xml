@@ -28,24 +28,31 @@
             android:layout_height="match_parent">
 
             <com.google.android.material.card.MaterialCardView
-                android:id="@+id/screen"
+                android:id="@+id/backgroundView"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:layout_marginVertical="10dp"
                 android:layout_marginStart="10dp"
                 android:layout_marginEnd="12dp"
                 app:cardCornerRadius="21dp"
-                app:cardBackgroundColor="@color/background_card_dark_color"
+                app:cardBackgroundColor="@color/black"
                 android:elevation="1dp"
                 >
 
                 <androidx.constraintlayout.widget.ConstraintLayout
-                    android:id="@+id/backgroundView"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:background="@color/text_pink_color"
-                    android:layout_margin="10dp"
+                    android:background="@color/black"
                     >
+
+                    <View
+                        android:id="@+id/screen"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_margin="10dp"
+                        />
+
+
                     <TextureView
                         android:id="@+id/textureView"
                         android:layout_width="0dp"

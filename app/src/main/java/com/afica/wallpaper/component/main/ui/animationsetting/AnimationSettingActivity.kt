@@ -65,6 +65,7 @@ class AnimationSettingActivity : BaseActivity<ActivityAnimationSettingBinding>()
             val mediaItem = MediaItem.fromUri(Uri.parse(videoPath))
             setMediaItem(mediaItem)
             repeatMode = Player.REPEAT_MODE_ALL
+            volume = 0f  // Mute the sound for preview
             prepare()
         }
 
@@ -157,11 +158,28 @@ class AnimationSettingActivity : BaseActivity<ActivityAnimationSettingBinding>()
     }
 
     private fun startRecording(){
+        val retriever = android.media.MediaMetadataRetriever()
+        retriever.setDataSource(videoPath)
+        val durationStr = retriever.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_DURATION)
+        val durationMs = durationStr?.toLongOrNull() ?: 5000L // fallback nếu có lỗi
+
+        val frameRateStr = retriever.extractMetadata(
+            android.media.MediaMetadataRetriever.METADATA_KEY_CAPTURE_FRAMERATE
+        ) ?: retriever.extractMetadata(
+            android.media.MediaMetadataRetriever.METADATA_KEY_VIDEO_FRAME_COUNT
+        )?.let { frameCount ->
+            (frameCount.toFloat() / (durationMs / 1000f)).toInt().toString()
+        }
+
+        val fps = frameRateStr?.toFloatOrNull()?.toInt() ?: 30 // fallback nếu không có
+
+        retriever.release()
+
         val recorder = ViewToVideoRecorder(
             activity = this,
-            view = findViewById(R.id.backgroundView), // includes the TextureView
-            durationMs = 5000L,
-            fps = 30
+            view = findViewById(R.id.screen), // includes the TextureView
+            durationMs = durationMs,
+            fps = fps
         )
 
         recorder.startRecording { file ->

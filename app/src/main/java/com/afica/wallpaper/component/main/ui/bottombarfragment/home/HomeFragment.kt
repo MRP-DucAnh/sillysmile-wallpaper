@@ -125,7 +125,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
     }
 
     private fun startAnimationSettingActivity() {
-        AppMemmory.currentVideoPath = "video/1.mp4"
+        AppMemmory.currentVideoPath = "video/5.mp4"
         startActivity(Intent(requireContext(), AnimationSettingActivity::class.java))
     }
 
