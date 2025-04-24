@@ -13,11 +13,14 @@ import android.view.View
 import android.widget.Button
 import android.widget.SeekBar
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import com.afica.wallpaper.R
 import com.afica.wallpaper.base.activity.BaseActivity
 import com.afica.wallpaper.component.main.ui.home.HomeActivity
 import com.afica.wallpaper.component.main.ui.settings.SettingsActivity
+import com.afica.wallpaper.component.main.ui.showlivewallpaper.ShowLiveWallpaperViewModel
 import com.afica.wallpaper.component.main.ui.videopreview.VideoPreviewActivity
 import com.afica.wallpaper.data.AppMemmory
 import com.afica.wallpaper.databinding.ActivityAnimationSettingBinding
@@ -27,14 +30,27 @@ import com.arthenica.ffmpegkit.ReturnCode
 import com.google.android.exoplayer2.ExoPlayer
 import com.google.android.exoplayer2.MediaItem
 import com.google.android.exoplayer2.Player
+import dagger.hilt.android.AndroidEntryPoint
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
+import kotlin.getValue
 
+@AndroidEntryPoint
 class AnimationSettingActivity : BaseActivity<ActivityAnimationSettingBinding>() {
-
-    private lateinit var player: ExoPlayer
+    private val viewModel: AnimationSettingViewModel by viewModels()
     private lateinit var videoPath: String
+
+    private val wallpaperLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == RESULT_OK) {
+                // Người dùng đã đặt hình nền thành công
+                Toast.makeText(this, "Wallpaper set successfully!", Toast.LENGTH_SHORT).show()
+            } else {
+                // Người dùng không đặt hình nền hoặc có lỗi xảy ra
+                Toast.makeText(this, "Failed to set wallpaper.", Toast.LENGTH_SHORT).show()
+            }
+        }
 
     override fun provideViewBinding(): ActivityAnimationSettingBinding {
         return ActivityAnimationSettingBinding.inflate(layoutInflater)
@@ -60,27 +76,41 @@ class AnimationSettingActivity : BaseActivity<ActivityAnimationSettingBinding>()
         setUpToolBarView()
     }
 
-    private fun setupPlayer() {
-        player = ExoPlayer.Builder(this).build().apply {
-            val mediaItem = MediaItem.fromUri(Uri.parse(videoPath))
-            setMediaItem(mediaItem)
-            repeatMode = Player.REPEAT_MODE_ALL
-            volume = 0f  // Mute the sound for preview
-            prepare()
+    override fun initObserver() {
+        super.initObserver()
+        observeViewModel()
+    }
+    private fun observeViewModel() {
+        viewModel.videoPath.observe(this) { videoPath ->
+            if (!videoPath.isNullOrEmpty()&& viewModel.player.value == null) {
+                viewModel.initializePlayer(application)
+            }
         }
 
-        viewBinding.textureView.surfaceTextureListener = object : TextureView.SurfaceTextureListener {
-            override fun onSurfaceTextureAvailable(surface: SurfaceTexture, width: Int, height: Int) {
-                player.setVideoSurface(Surface(surface))
-                player.playWhenReady = true
-            }
-            override fun onSurfaceTextureSizeChanged(surface: SurfaceTexture, width: Int, height: Int) {}
-            override fun onSurfaceTextureDestroyed(surface: SurfaceTexture): Boolean {
-                player.setVideoSurface(null)
-                return true
-            }
-            override fun onSurfaceTextureUpdated(surface: SurfaceTexture) {}
+        viewModel.player.observe(this) { player ->
+
         }
+
+
+    }
+
+
+    private fun setupPlayer() {
+        viewModel.player.observe(this) { player ->
+            viewBinding.textureView.surfaceTextureListener = object : TextureView.SurfaceTextureListener {
+                override fun onSurfaceTextureAvailable(surface: SurfaceTexture, width: Int, height: Int) {
+                    player?.setVideoSurface(Surface(surface))
+                    player?.playWhenReady = true
+                }
+                override fun onSurfaceTextureSizeChanged(surface: SurfaceTexture, width: Int, height: Int) {}
+                override fun onSurfaceTextureDestroyed(surface: SurfaceTexture): Boolean {
+                    player?.setVideoSurface(null)
+                    return true
+                }
+                override fun onSurfaceTextureUpdated(surface: SurfaceTexture) {}
+            }
+        }
+
     }
 
     private fun setupSeekBars() {
@@ -188,8 +218,20 @@ class AnimationSettingActivity : BaseActivity<ActivityAnimationSettingBinding>()
     }
 
 
+    override fun onStop() {
+        super.onStop()
+        viewModel.player.value?.pause()
+    }
+
     override fun onDestroy() {
         super.onDestroy()
-        player.release()
+        viewModel.releasePlayer()
     }
+
+    override fun onResume() {
+        super.onResume()
+
+        viewModel.player.value?.playWhenReady = true  // Tiếp tục phát khi quay lại
+    }
+
 }
