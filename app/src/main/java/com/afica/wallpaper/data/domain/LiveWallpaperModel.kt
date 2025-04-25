@@ -8,6 +8,7 @@ data class LiveWallpaperModel (
     val createdAt: Date = Date(),
     var path:String = "",
     var thumbnailPath:String ="",
+    var isPlaying: Boolean = false,
     var liked:Boolean = false,
     var isUsed:Boolean = false,
 ){

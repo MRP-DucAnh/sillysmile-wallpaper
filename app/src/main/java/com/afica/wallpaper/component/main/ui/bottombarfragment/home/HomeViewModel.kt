@@ -131,5 +131,34 @@ class HomeViewModel  @Inject constructor(): BaseViewModel() {
     }
 
 
+    fun loadSillySmilesFromAssets(context: Context) {
+        showLoading(true)
+
+        val assetManager = context.assets
+        val videoList = mutableListOf<LiveWallpaperModel>()
+
+        try {
+            val videoFiles = assetManager.list("video") ?: emptyArray()
+            for (fileName in videoFiles) {
+                if (fileName.endsWith(".mp4", ignoreCase = true)) {
+                    val videoPath = "video/$fileName"
+//                    val thumbnailPath = "file:///android_asset/thumbnails/${fileName.replace(".mp4", ".jpg")}" // Nếu bạn có thumbnail JPG tương ứng
+
+                    videoList.add(
+                        LiveWallpaperModel(
+                            path = videoPath,
+//                            thumbnailPath = thumbnailPath
+                        )
+                    )
+                }
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+
+        _sillySmiles.postValue(videoList)
+        showLoading(false)
+    }
+
 
 }

@@ -7,6 +7,7 @@ import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.afica.wallpaper.R
 import com.afica.wallpaper.base.fragment.BaseFragment
 import com.afica.wallpaper.component.main.ui.animationsetting.AnimationSettingActivity
@@ -62,7 +63,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
             adapter = wallpaperAdapter
             layoutManager = LinearLayoutManager(
                 requireContext(),
-                LinearLayoutManager.HORIZONTAL,  // Thay đổi từ VERTICAL sang HORIZONTAL
+                LinearLayoutManager.HORIZONTAL,
                 false
             )
         }
@@ -72,10 +73,21 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
             adapter = doubleWallpaperAdapter
             layoutManager = LinearLayoutManager(
                 requireContext(),
-                LinearLayoutManager.HORIZONTAL,  // Thay đổi từ VERTICAL sang HORIZONTAL
+                LinearLayoutManager.HORIZONTAL,
                 false
             )
         }
+
+        sillySmileAdapter = SillySmileAdapter(requireContext())
+        viewBinding.recyclerView1.apply {
+            adapter = sillySmileAdapter
+            layoutManager = LinearLayoutManager(
+                requireContext(),
+                LinearLayoutManager.HORIZONTAL,
+                false
+            )
+        }
+
     }
 
     private fun observeViewModel() {
@@ -86,12 +98,29 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
         viewModel.doubleWallpapers.observe(viewLifecycleOwner) { wallpaperList ->
             doubleWallpaperAdapter.setData(ArrayList(wallpaperList))
         }
+
+        viewModel.sillySmiles.observe(viewLifecycleOwner) { sillyList ->
+            sillySmileAdapter.setData(ArrayList(sillyList))
+        }
+
+        viewBinding.recyclerView1.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+                super.onScrolled(recyclerView, dx, dy)
+                val layoutManager = recyclerView.layoutManager as LinearLayoutManager
+                val firstVisibleItem = layoutManager.findFirstCompletelyVisibleItemPosition()
+                if (firstVisibleItem != RecyclerView.NO_POSITION) {
+                    sillySmileAdapter.onViewVisible(firstVisibleItem)
+                }
+            }
+        })
+
     }
 
     override fun initData() {
         super.initData()
         viewModel.loadImagesFromAssets(requireContext())
         viewModel.loadDoubleWallpaperFromAssets(requireContext(), 5, true)
+        viewModel.loadSillySmilesFromAssets(requireContext())
     }
 
     private fun setupListeners() {
@@ -110,6 +139,14 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
                 Intent(requireContext(), ViewDoubleWallpaperActivity::class.java)
             )
         }
+
+        sillySmileAdapter.onClick = { wallpaper ->
+            AppMemmory.currentVideoPath = wallpaper.path
+//            findNavController().navigate(R.id.action_homeFragment_to_viewDoubleWallpaperFragment)
+            startActivity(
+                Intent(requireContext(), AnimationSettingActivity::class.java)
+            )
+        }
     }
 
     private fun  setUpToolBar(){
@@ -125,7 +162,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
     }
 
     private fun startAnimationSettingActivity() {
-        AppMemmory.currentVideoPath = "video/1.mp4"
+        AppMemmory.currentVideoPath = "video/3.mp4"
         startActivity(Intent(requireContext(), AnimationSettingActivity::class.java))
     }
 

@@ -14,13 +14,29 @@
         app:strokeColor="@color/stroke_color"
         android:layout_marginStart="10dp"
         >
-
-        <ImageView
-            android:id="@+id/imgWallpaper"
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:scaleType="centerCrop"
-            android:background="@drawable/wallpaper_background_loading"
-            />
+            android:layout_height="match_parent">
+            <ImageView
+                android:id="@+id/imgWallpaper"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:background="@drawable/wallpaper_background_loading"
+                />
+
+            <com.google.android.exoplayer2.ui.PlayerView
+                android:id="@+id/videoView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone"
+                app:resize_mode="fill"
+                android:focusable="false"
+                android:clickable="false"
+                app:use_controller="false"
+                />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
     </com.google.android.material.card.MaterialCardView>
 </androidx.constraintlayout.widget.ConstraintLayout>
