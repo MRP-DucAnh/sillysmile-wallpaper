@@ -19,9 +19,13 @@ import com.afica.wallpaper.base.activity.BaseActivity
 import com.afica.wallpaper.component.main.ui.videopreview.VideoPreviewActivity
 import com.afica.wallpaper.data.AppMemmory
 import com.afica.wallpaper.databinding.ActivityAnimationSettingBinding
+import com.afica.wallpaper.utils.handledoubleclick.setSafeOnClickListener
 import com.afica.wallpaper.utils.video.ViewToVideoRecorder
 import com.afica.wallpaper.utils.wallpaperhelper.VideoLiveWallpaperService
+import com.google.android.exoplayer2.C
+import com.google.android.exoplayer2.ExoPlayer
 import com.google.android.exoplayer2.Player
+import com.google.android.exoplayer2.audio.AudioAttributes
 import dagger.hilt.android.AndroidEntryPoint
 import java.io.File
 import java.io.FileOutputStream
@@ -31,7 +35,6 @@ import kotlin.getValue
 @AndroidEntryPoint
 class AnimationSettingActivity : BaseActivity<ActivityAnimationSettingBinding>() {
     private val viewModel: AnimationSettingViewModel by viewModels()
-    private lateinit var videoPath: String
     private var isExporting = false
     private val wallpaperLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -51,9 +54,14 @@ class AnimationSettingActivity : BaseActivity<ActivityAnimationSettingBinding>()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        videoPath = copyAssetToCache(this, AppMemmory.currentVideoPath)
+    }
 
-        setupPlayer()
+    override fun initViews() {
+        super.initViews()
+
+//        videoPath = copyAssetToCache(this, AppMemmory.currentVideoPath)
+
+//        setupPlayer()
         setupSeekBars()
         viewBinding.backgroundView.post {
             // Đặt vị trí ban đầu ở giữa backgroundView
@@ -62,14 +70,17 @@ class AnimationSettingActivity : BaseActivity<ActivityAnimationSettingBinding>()
             viewBinding.textureView.y = (backgroundHeight - textureHeight) / 2
         }
         viewBinding.exportButton.setOnClickListener {
-            if (!isExporting) startRecording()
+            viewModel.videoPath.value?.let { path ->
+                if (!isExporting) {
+                    startRecording(path)
+                }
+            }
+
         }
 
         setUpToolBarView()
-    }
 
-    override fun initViews() {
-        super.initViews()
+
         viewBinding.includeLoading.cancelExportButton.setOnClickListener {
             isExporting = false
             viewBinding.includeLoading.root.visibility = View.GONE
@@ -81,48 +92,76 @@ class AnimationSettingActivity : BaseActivity<ActivityAnimationSettingBinding>()
         super.initObserver()
         observeViewModel()
     }
+
     private fun observeViewModel() {
         viewModel.videoPath.observe(this) { videoPath ->
-            if (!videoPath.isNullOrEmpty()&& viewModel.player.value == null) {
+            if (!videoPath.isNullOrEmpty() && viewModel.player.value == null) {
                 viewModel.initializePlayer(application)
+
             }
         }
 
 
-
-
-    }
-
-
-    private fun setupPlayer() {
         viewModel.player.observe(this) { player ->
-            viewBinding.textureView.surfaceTextureListener =
-                object : TextureView.SurfaceTextureListener {
-                    override fun onSurfaceTextureAvailable(surface: SurfaceTexture, width: Int, height: Int) {
-                        player?.setVideoSurface(Surface(surface))
-                        if (player?.playbackState == Player.STATE_IDLE) {
-                            player.prepare()
-                        }
-                        player?.playWhenReady = true
-                    }
-
-                    override fun onSurfaceTextureSizeChanged(
-                        surface: SurfaceTexture,
-                        width: Int,
-                        height: Int
-                    ) {
-                    }
-
-                    override fun onSurfaceTextureDestroyed(surface: SurfaceTexture): Boolean {
-                        player?.setVideoSurface(null)
-                        return true
-                    }
-
-                    override fun onSurfaceTextureUpdated(surface: SurfaceTexture) {}
-                }
+            if (player != null) {
+                setupPlayer(player)
+            }
         }
 
     }
+
+
+    private fun setupPlayer(player: ExoPlayer) {
+
+
+        val surfaceTextureListener = object : TextureView.SurfaceTextureListener {
+            override fun onSurfaceTextureAvailable(
+                surface: SurfaceTexture,
+                width: Int,
+                height: Int
+            ) {
+                setSurfaceToPlayer(player, surface)
+                if (player.playbackState != Player.STATE_READY && player.playbackState != Player.STATE_BUFFERING) {
+                    player.prepare()
+                }
+                player.playWhenReady = true
+            }
+
+            override fun onSurfaceTextureSizeChanged(
+                surface: SurfaceTexture,
+                width: Int,
+                height: Int
+            ) {
+                setSurfaceToPlayer(player, surface)
+            }
+
+            override fun onSurfaceTextureDestroyed(surface: SurfaceTexture): Boolean {
+                player.playWhenReady = false // Pause the player first
+                player.setVideoSurface(null)
+                return true
+            }
+
+            override fun onSurfaceTextureUpdated(surface: SurfaceTexture) {
+                // Optional: Handle UI updates if needed
+            }
+        }
+        viewBinding.textureView.surfaceTextureListener = surfaceTextureListener
+
+        // Initial check if surface is already available
+        viewBinding.textureView.surfaceTexture?.let { surfaceTexture ->
+            setSurfaceToPlayer(player, surfaceTexture)
+            if (player.playbackState != Player.STATE_READY && player.playbackState != Player.STATE_BUFFERING) {
+                player.prepare()
+            }
+            player.playWhenReady = true
+        }
+    }
+
+    private fun setSurfaceToPlayer(player: ExoPlayer, surfaceTexture: SurfaceTexture) {
+        val videoSurface = Surface(surfaceTexture)
+        player.setVideoSurface(videoSurface)
+    }
+
 
     private fun setupSeekBars() {
         viewBinding.sizeSeekBar.apply {
@@ -202,18 +241,22 @@ class AnimationSettingActivity : BaseActivity<ActivityAnimationSettingBinding>()
         // Xử lý click vào nút Settings
         viewBinding.toolBar.btnRight.setOnClickListener {
             val intent = Intent(this, VideoPreviewActivity::class.java)
-            intent.putExtra("VIDEO_PATH", videoPath)
+//            intent.putExtra("VIDEO_PATH", videoPath)
             intent.putExtra("SIZE_PROGRESS", viewBinding.sizeSeekBar.progress)
             intent.putExtra("POSITION_PROGRESS", viewBinding.positionSeekBar.progress)
             startActivity(intent)
         }
+
+        viewBinding.toolBar.btnLeft.setSafeOnClickListener {
+            finishAndRemoveTask()
+        }
     }
 
-    private fun startRecording() {
+    private fun startRecording(videoCachePath: String) {
         isExporting = true
         viewBinding.includeLoading.root.visibility = View.VISIBLE
         val retriever = android.media.MediaMetadataRetriever()
-        retriever.setDataSource(videoPath)
+        retriever.setDataSource(videoCachePath)
         val durationStr =
             retriever.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_DURATION)
         val durationMs = durationStr?.toLongOrNull() ?: 5000L // fallback nếu có lỗi
@@ -253,7 +296,11 @@ class AnimationSettingActivity : BaseActivity<ActivityAnimationSettingBinding>()
                         }
                         VideoLiveWallpaperService.setToWallPaper(this, wallpaperLauncher)
                     } catch (e: IOException) {
-                        Toast.makeText(this, "Failed to set wallpaper: ${e.message}", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(
+                            this,
+                            "Failed to set wallpaper: ${e.message}",
+                            Toast.LENGTH_SHORT
+                        ).show()
                         e.printStackTrace()
                     }
                 } else {

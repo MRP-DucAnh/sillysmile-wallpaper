@@ -103,16 +103,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
             sillySmileAdapter.setData(ArrayList(sillyList))
         }
 
-        viewBinding.recyclerView1.addOnScrollListener(object : RecyclerView.OnScrollListener() {
-            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
-                super.onScrolled(recyclerView, dx, dy)
-                val layoutManager = recyclerView.layoutManager as LinearLayoutManager
-                val firstVisibleItem = layoutManager.findFirstCompletelyVisibleItemPosition()
-                if (firstVisibleItem != RecyclerView.NO_POSITION) {
-                    sillySmileAdapter.onViewVisible(firstVisibleItem)
-                }
-            }
-        })
+
 
     }
 
