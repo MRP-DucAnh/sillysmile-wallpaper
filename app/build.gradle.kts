@@ -278,6 +278,9 @@ dependencies {
 
     //smooth bottom bar
     implementation ("com.github.ibrahimsn98:SmoothBottomBar:1.7.9")
+
+    //skeleton load
+    implementation ("com.faltenreich:skeletonlayout:5.0.0")
 }
 
 // Allow references to generated code

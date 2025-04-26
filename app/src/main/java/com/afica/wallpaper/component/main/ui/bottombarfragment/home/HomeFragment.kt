@@ -5,6 +5,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -18,7 +19,10 @@ import com.afica.wallpaper.data.AppMemmory
 import com.afica.wallpaper.data.domain.DoubleWallpaperModel
 import com.afica.wallpaper.databinding.FragmentHomeBinding
 import com.afica.wallpaper.utils.handledoubleclick.setSafeOnClickListener
+import com.faltenreich.skeletonlayout.applySkeleton
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
 class HomeFragment : BaseFragment<FragmentHomeBinding>() {
@@ -47,7 +51,34 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
             }
         }
 
+        viewBinding.recyclerView1.setItemViewCacheSize(5)
+        viewBinding.recyclerView2.setItemViewCacheSize(5)
+        viewBinding.recyclerView3.setItemViewCacheSize(5)
 
+        val state1 = viewBinding.recyclerView1.layoutManager?.onSaveInstanceState()
+        val state2 = viewBinding.recyclerView2.layoutManager?.onSaveInstanceState()
+        val state3 = viewBinding.recyclerView3.layoutManager?.onSaveInstanceState()
+
+        val skeleton1 = viewBinding.recyclerView1.applySkeleton(R.layout.item_live, itemCount = 10)
+        val skeleton2 = viewBinding.recyclerView2.applySkeleton(R.layout.item_wallpaper, itemCount = 10)
+        val skeleton3 = viewBinding.recyclerView3.applySkeleton(R.layout.item_double_wallpaper, itemCount = 10)
+
+        skeleton1.showSkeleton()
+        skeleton2.showSkeleton()
+        skeleton3.showSkeleton()
+
+        lifecycleScope.launch {
+            delay(500)
+            skeleton1.showOriginal()
+            skeleton2.showOriginal()
+            skeleton3.showOriginal()
+
+            // Khôi phục scroll
+            delay(100) // giúp đảm bảo adapter đã gắn dữ liệu xong
+            viewBinding.recyclerView1.layoutManager?.onRestoreInstanceState(state1)
+            viewBinding.recyclerView2.layoutManager?.onRestoreInstanceState(state2)
+            viewBinding.recyclerView3.layoutManager?.onRestoreInstanceState(state3)
+        }
 
     }
 
@@ -109,10 +140,19 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
 
     override fun initData() {
         super.initData()
-        viewModel.loadImagesFromAssets(requireContext())
-        viewModel.loadDoubleWallpaperFromAssets(requireContext(), 5, true)
-        viewModel.loadSillySmilesFromAssets(requireContext())
+        // Kiểm tra xem liệu dữ liệu đã được tải chưa trước khi gọi loadImagesFromAssets
+        if (viewModel.wallpapers.value.isNullOrEmpty()) {
+            viewModel.loadImagesFromAssets(requireContext(), 10)
+        }
+        if (viewModel.doubleWallpapers.value.isNullOrEmpty()) {
+            viewModel.loadDoubleWallpaperFromAssets(requireContext(), 5, true)
+        }
+        // Gọi loadSillySmilesFromAssets nếu cần
+        if (viewModel.sillySmiles.value.isNullOrEmpty()) {
+            viewModel.loadSillySmilesFromAssets(requireContext())
+        }
     }
+
 
     private fun setupListeners() {
         wallpaperAdapter.onClick = { wallpaper ->

@@ -39,7 +39,7 @@ class HomeViewModel  @Inject constructor(): BaseViewModel() {
         const val BOTH = 3
     }
 
-    fun loadImagesFromAssets(context: Context) {
+    fun loadImagesFromAssets(context: Context, maxImages: Int) {
         showLoading(true)
 
         val assetManager: AssetManager = context.assets
@@ -63,13 +63,16 @@ class HomeViewModel  @Inject constructor(): BaseViewModel() {
                     }
                 }
             }
+
+            // Random lấy số lượng ảnh tối đa
+            val randomWallpapers = wallpaperList.shuffled().take(maxImages)
+
+            _wallpapers.postValue(randomWallpapers)
         } catch (e: Exception) {
             e.printStackTrace()
         }
-
-        _wallpapers.postValue(wallpaperList)
-        showLoading(false)
     }
+
 
 
     fun loadDoubleWallpaperFromAssets(context: Context, numberOfItems: Int, isRandom: Boolean) {
