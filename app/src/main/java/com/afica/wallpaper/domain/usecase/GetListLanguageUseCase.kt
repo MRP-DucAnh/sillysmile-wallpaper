@@ -15,6 +15,8 @@ class GetListLanguageUseCase @Inject constructor() :
         LanguageModel("hi", R.drawable.ic_hindi, R.string.hindi),
         LanguageModel("es", R.drawable.ic_spanish, R.string.spanish),
         LanguageModel("fr", R.drawable.ic_france, R.string.french),
-        LanguageModel("pt", R.drawable.ic_portugal, R.string.portuguese)
+        LanguageModel("pt", R.drawable.ic_portugal, R.string.portuguese),
+        LanguageModel("ko", R.drawable.ic_hindi, R.string.korean),
+        LanguageModel("ja", R.drawable.ic_hindi, R.string.japan)
     )
 }

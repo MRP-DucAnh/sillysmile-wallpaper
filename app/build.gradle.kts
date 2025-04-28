@@ -175,7 +175,7 @@ android {
 //    }
 
 
-}
+
 
 dependencies {
 //    implementation(project(mapOf("path" to ":ads")))
@@ -214,11 +214,12 @@ dependencies {
     implementation("com.google.code.gson:gson:2.11.0")
 
     // Room Database
-    val room_version = "2.7.1"
+    val room_version = "2.7.0"
     implementation("androidx.room:room-runtime:$room_version")
     annotationProcessor("androidx.room:room-compiler:$room_version")
     kapt("androidx.room:room-compiler:$room_version")
     implementation("androidx.room:room-ktx:$room_version")
+
 
     //shimmer
     implementation("com.facebook.shimmer:shimmer:0.5.0")
@@ -288,4 +289,4 @@ dependencies {
 // Allow references to generated code
 kapt {
     correctErrorTypes = true
-}
+}}

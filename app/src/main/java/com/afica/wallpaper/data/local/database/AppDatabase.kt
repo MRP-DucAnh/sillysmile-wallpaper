@@ -19,7 +19,7 @@ import com.afica.wallpaper.utils.converters.ListConverter
         LiveWallpaperEntity::class,
         DoubleWallpaperEntity::class
     ],
-    version = 1
+    version = 1, exportSchema = false
 )
 @TypeConverters(
     *[DateConverters::class, HashMapConverter::class, ListConverter::class]

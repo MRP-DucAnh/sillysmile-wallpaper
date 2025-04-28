@@ -59,29 +59,28 @@ class LanguageActivity : BaseActivity<ActivityLanguageBinding>() {
 
 //        viewBinding.toolBar.btnRight.setImageResource(R.drawable.ic_done)
         if(!spManager.hasChosenLanguage()){
-            viewBinding.toolBar.btnLeft.isVisible =false
+            viewBinding.toolBar.btnLeft.isVisible =true
         }
-
-        viewBinding.doneBtn.setOnClickListener {
+        viewBinding.toolBar.btnRight.setOnClickListener {
             if (languageAdapter.dataSet.find { it.selected } != null) {
-            selectLanguageModel?.let { language ->
-                spManager.saveLanguage(language)
-                LocaleHelper.setLocale(
-                    this@LanguageActivity,
-                    language = selectLanguageModel?.languageCode ?: "en"
-                )
-            }
+                selectLanguageModel?.let { language ->
+                    spManager.saveLanguage(language)
+                    LocaleHelper.setLocale(
+                        this@LanguageActivity,
+                        language = selectLanguageModel?.languageCode ?: "en"
+                    )
+                }
 
-            if (!spManager.hasChosenLanguage()) {
-                startActivity(Intent(this, OnboardActivity::class.java))
-            } else {
-                HomeActivity.startNewTask(this@LanguageActivity)
-            }
+                if (!spManager.hasChosenLanguage()) {
+                    startActivity(Intent(this, OnboardActivity::class.java))
+                } else {
+                    MainActivity.startNewTask(this@LanguageActivity)
+                }
             }else{
                 showToast(resources.getString(R.string.select_language_error))
             }
-
         }
+
     }
 
     override fun initObserver() {

@@ -53,6 +53,7 @@
             android:background="@drawable/setting_icon_arrow"
             app:layout_constraintBottom_toBottomOf="@+id/tv_title_setting"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/tv_title_setting" />
+            app:layout_constraintTop_toTopOf="@+id/tv_title_setting"
+            app:tint="#908D8D" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 </LinearLayout>

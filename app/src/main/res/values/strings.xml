@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name" translatable="false">Wallpaper</string>
+    <string name="app_name" translatable="false">Smiley Wallpaper: 4k Wallpaper</string>
     <string name="facebook_app_id" translatable="false">570472572678042</string>
     <string name="facebook_client_token" translatable="false">d9b28254c620cc56bb347970a571cada</string>
 
@@ -9,6 +9,8 @@
     <string name="spanish" translatable="false">Spanish</string>
     <string name="french" translatable="false">French</string>
     <string name="portuguese" translatable="false">Portuguese</string>
+    <string name="korean">Korean</string>
+    <string name="japan">Japan</string>
     <string name="search" translatable="false">Search</string>
     <string name="language" translatable="false">Language</string>
 
@@ -27,14 +29,14 @@
     <string name="toolbar_title_settings">Settings</string>
 
     <!-- Onboarding Titles -->
-    <string name="onboard_title_1">Import Wallpapers</string>
-    <string name="onboard_title_2">Double Wallpapers</string>
-    <string name="onboard_title_3">Preview and Set Wallpaper</string>
+    <string name="onboard_title_1">Silly Smile Wallpaper</string>
+    <string name="onboard_title_2">Diverse Wallpapers</string>
+    <string name="onboard_title_3">Double Wallpaper</string>
 
     <!-- Onboarding Descriptions -->
-    <string name="onboard_desc_1">Choose your favorite Wallpaper</string>
-    <string name="onboard_desc_2">Unique wallpapers for home screen and lock screen</string>
-    <string name="onboard_desc_3">Preview and set your favorite wallpaper</string>
+    <string name="onboard_desc_1">Explore a variety of smiley wallpapers to brighten up your screen!</string>
+    <string name="onboard_desc_2">A variety of categories and styles of wallpapers for you to choose from and use.</string>
+    <string name="onboard_desc_3">Unique double wallpaper for your phone</string>
 
     <!-- Onboarding Button Texts -->
     <string name="onboard_btn_next">Next</string>
