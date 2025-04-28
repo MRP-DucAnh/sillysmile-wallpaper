@@ -36,7 +36,7 @@ class SillySmileAdapter(
         }
     }
 
-    // Giữ nguyên phương thức loadVideoThumbnailFromAssets như bạn yêu cầu
+
     private fun loadVideoThumbnailFromAssets(videoAssetPath: String, imageView: ImageView) {
         try {
             val afd = context.assets.openFd(videoAssetPath)

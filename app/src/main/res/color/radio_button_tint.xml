@@ -1,4 +1,4 @@
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:state_checked="true" android:color="@color/purple" /> <!-- Màu khi được chọn -->
-    <item android:state_checked="false" android:color="#888888" /> <!-- Màu khi không được chọn -->
+    <item android:state_checked="true" android:color="@color/text_pink_color" /> <!-- Màu khi được chọn -->
+    <item android:state_checked="false" android:color="@color/unselected_color" /> <!-- Màu khi không được chọn -->
 </selector>

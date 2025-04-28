@@ -41,12 +41,29 @@
                 app:strokeColor="@color/stroke_color_pink"
                 app:cardCornerRadius="10dp"
                 >
-                <ImageView
-                    android:id="@+id/lockscreenImg"
+                <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:scaleType="centerCrop"
-                    />
+                    android:layout_height="match_parent">
+                    <ImageView
+                        android:id="@+id/lockscreenImg"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:scaleType="centerCrop"
+                        />
+
+                    <ImageView
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="@+id/lockscreenImg"
+                        app:layout_constraintEnd_toEndOf="@id/lockscreenImg"
+                        android:layout_marginBottom="10dp"
+                        android:background="@drawable/ic_lock"
+
+                        />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+
 
             </com.google.android.material.card.MaterialCardView>
 

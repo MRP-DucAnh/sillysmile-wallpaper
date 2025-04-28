@@ -2,27 +2,17 @@ package com.afica.wallpaper.component.main.ui.fragment.seemore4k
 
 import android.app.Dialog
 import android.content.Intent
-import android.content.res.Resources
-import android.os.Bundle
-import androidx.fragment.app.Fragment
-import android.view.LayoutInflater
+
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
-import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.StaggeredGridLayoutManager
 import com.afica.wallpaper.R
 import com.afica.wallpaper.base.fragment.BaseFragment
-import com.afica.wallpaper.component.main.ui.bottombarfragment.home.DoubleWallpaperAdapter
-import com.afica.wallpaper.component.main.ui.bottombarfragment.home.WallpaperAdapter
-import com.afica.wallpaper.component.main.ui.settings.SettingsActivity
-import com.afica.wallpaper.component.main.ui.viewdoblewallpaper.ViewDoubleWallpaperActivity
-import com.afica.wallpaper.component.main.ui.viewdoblewallpaper.ViewDoubleWallpaperViewModel
 import com.afica.wallpaper.component.main.ui.viewwallpaperactivity.ShowWallpaperActivity
 import com.afica.wallpaper.data.AppMemmory
 import com.afica.wallpaper.databinding.FragmentSeeMoreWallpaperBinding
-import com.afica.wallpaper.databinding.FragmentViewDoubleWallpaperBinding
 import com.afica.wallpaper.utils.dpToPx
 import com.afica.wallpaper.utils.handledoubleclick.setSafeOnClickListener
 import com.google.android.material.tabs.TabLayout
@@ -88,9 +78,7 @@ class SeeMoreWallpaperFragment : BaseFragment<FragmentSeeMoreWallpaperBinding>()
         viewBinding.toolBar.tvTitle.text = getString(R.string.discoverwallpapers)
         viewBinding.toolBar.btnRight.visibility = View.VISIBLE
         viewBinding.toolBar.btnRightImg.visibility = View.GONE
-        viewBinding.toolBar.btnRight.setOnClickListener {
-            startActivity(Intent(requireContext(), SettingsActivity::class.java))
-        }
+
         viewBinding.toolBar.btnLeft.setSafeOnClickListener {
             findNavController().navigateUp()
         }

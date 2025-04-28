@@ -19,6 +19,12 @@
         android:usesCleartextTraffic="true"
         tools:targetApi="31">
         <activity
+            android:name=".component.main.ui.seemoresilly.SeeMoreSillyActivity"
+            android:exported="false" />
+        <activity
+            android:name=".component.main.ui.seemoredouble.SeeMoreDoubleActivity"
+            android:exported="false" />
+        <activity
             android:name=".component.main.ui.viewdoblewallpaper.ViewDoubleWallpaperActivity"
             android:exported="false" />
         <activity

@@ -4,19 +4,17 @@ import android.content.Intent
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.activityViewModels
-import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import com.afica.wallpaper.R
 import com.afica.wallpaper.base.fragment.BaseFragment
 import com.afica.wallpaper.component.main.ui.animationsetting.AnimationSettingActivity
-import com.afica.wallpaper.component.main.ui.home.HomeActivity
+import com.afica.wallpaper.component.main.ui.seemoredouble.SeeMoreDoubleActivity
+import com.afica.wallpaper.component.main.ui.seemoresilly.SeeMoreSillyActivity
 import com.afica.wallpaper.component.main.ui.settings.SettingsActivity
 import com.afica.wallpaper.component.main.ui.viewdoblewallpaper.ViewDoubleWallpaperActivity
 import com.afica.wallpaper.data.AppMemmory
-import com.afica.wallpaper.data.domain.DoubleWallpaperModel
 import com.afica.wallpaper.databinding.FragmentHomeBinding
 import com.afica.wallpaper.utils.handledoubleclick.setSafeOnClickListener
 import com.faltenreich.skeletonlayout.applySkeleton
@@ -43,11 +41,15 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
 
         viewBinding.apply {
             btnSeemore1.setSafeOnClickListener {
-                startAnimationSettingActivity()
+                startSeeMoreSillyActivity()
 
             }
             btnSeemore2.setSafeOnClickListener {
                 findNavController().navigate(R.id.action_homeFragment_to_seeMoreWallpaperFragment)
+            }
+
+            btnSeemore3.setSafeOnClickListener {
+                startSeeMoreDoulbeActivity()
             }
         }
 
@@ -192,9 +194,13 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
 
     }
 
-    private fun startAnimationSettingActivity() {
-        AppMemmory.currentVideoPath = "video/3.mp4"
-        startActivity(Intent(requireContext(), AnimationSettingActivity::class.java))
+    private fun startSeeMoreSillyActivity() {
+
+        startActivity(Intent(requireContext(), SeeMoreSillyActivity::class.java))
+    }
+
+    private fun startSeeMoreDoulbeActivity() {
+        startActivity(Intent(requireContext(), SeeMoreDoubleActivity::class.java))
     }
 
 }
