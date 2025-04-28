@@ -17,6 +17,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.afica.wallpaper.BuildConfig
 
 import com.afica.wallpaper.R
 import com.afica.wallpaper.base.activity.BaseActivity
@@ -107,11 +108,11 @@ class SettingsActivity : BaseActivity<ActivitySettingsBinding>(){
     }
 
     private fun openShareApp(){
-//        val intent = Intent(Intent.ACTION_SEND)
-//        intent.setType("text/plain")
-//        intent.putExtra(Intent.EXTRA_SUBJECT, resources.getString(R.string.app_name))
-//        intent.putExtra(Intent.EXTRA_TEXT, "https://play.google.com/store/apps/details?id=${BuildConfig.APPLICATION_ID}")
-//        startActivity(Intent.createChooser(intent, resources.getString(R.string.choose_one)))
+        val intent = Intent(Intent.ACTION_SEND)
+        intent.setType("text/plain")
+        intent.putExtra(Intent.EXTRA_SUBJECT, resources.getString(R.string.app_name))
+        intent.putExtra(Intent.EXTRA_TEXT, "https://play.google.com/store/apps/details?id=${BuildConfig.APPLICATION_ID}")
+        startActivity(Intent.createChooser(intent, resources.getString(R.string.choose_one)))
     }
 
     private fun openUrl(url: String) {

@@ -27,36 +27,28 @@ class DialogManager {
     companion object {
         private var ratingDialog: Dialog? = null // Lưu dialog để có thể gọi dismiss()
         fun showRatingDialog(context: Context, onRatingSelected: (Int) -> Unit) {
-            // Inflate the dialog layout
-
-            // Create the dialog
             val dialog = Dialog(context)
             dialog.setContentView(R.layout.dialog_rating)
             dialog.setCancelable(true)
             dialog.setCanceledOnTouchOutside(true)
 
-            // Set dialog window properties
             val window = dialog.window
-            window?.setLayout(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT
-            )
+            window?.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
             window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
             window?.setGravity(Gravity.CENTER)
 
-            // Find views by ID
+            // Views
             val star1 = dialog.findViewById<ImageView>(R.id.star1)
             val star2 = dialog.findViewById<ImageView>(R.id.star2)
             val star3 = dialog.findViewById<ImageView>(R.id.star3)
             val star4 = dialog.findViewById<ImageView>(R.id.star4)
             val star5 = dialog.findViewById<ImageView>(R.id.star5)
-            val xBtn = dialog.findViewById<ImageView>(R.id.xBtn)
+            val cancelBtn = dialog.findViewById<TextView>(R.id.CancelBtn)
+            val sendBtn = dialog.findViewById<TextView>(R.id.sendBtn)
 
             val starViews = listOf(star1, star2, star3, star4, star5)
-
             var selectedRating = 0
 
-            // Function to update star states
             fun updateStars(rating: Int) {
                 selectedRating = rating
                 for (i in starViews.indices) {
@@ -66,30 +58,30 @@ class DialogManager {
                 }
             }
 
-            val handler = Handler(Looper.getMainLooper())
-
-            // Handle star clicks
+            // Star click
             for (i in starViews.indices) {
                 starViews[i].setOnClickListener {
                     updateStars(i + 1)
-                    Toast.makeText(context, context.getString(R.string.thanks_for_rating), Toast.LENGTH_SHORT).show()
-                    onRatingSelected(selectedRating)
-
-                    handler.postDelayed({
-                        if (dialog.isShowing) {
-                            dialog.dismiss()
-                        }
-                    }, 1000)
                 }
             }
 
-            // Handle close button click
-            xBtn.setOnClickListener {
+            // Cancel button
+            cancelBtn.setOnClickListener {
                 dialog.dismiss()
             }
 
-            ratingDialog = dialog // Lưu tham chiếu
-            // Show the dialog
+            // Send button
+            sendBtn.setOnClickListener {
+                if (selectedRating == 0) {
+                    Toast.makeText(context, context.getString(R.string.please_select_rating), Toast.LENGTH_SHORT).show()
+                } else {
+                    Toast.makeText(context, context.getString(R.string.thanks_for_rating), Toast.LENGTH_SHORT).show()
+                    onRatingSelected(selectedRating)
+                    dialog.dismiss()
+                }
+            }
+
+            ratingDialog = dialog
             dialog.show()
         }
 

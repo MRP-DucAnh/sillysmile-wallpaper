@@ -68,8 +68,9 @@
 
     <!--dialog-->
     <string name="thanks_for_rating">Thanks for your rating! We appreciate your feedback.</string>
+    <string name="please_select_rating">Please select a rating before submitting</string>
     <string name="choose_one">Choose_one</string>
-    <string name="dialog_rating_title">We\'d greatly appreciate if you can rate us.</string>
+    <string name="dialog_rating_title">How Would You Rate Our App Experience ?</string>
 
 
     <!-- Dialog Warning -->
@@ -118,6 +119,8 @@
     <string name="exporting">Exporting video...</string>
     <string name="notheme">No data here</string>
     <string name="doublee">Double</string>
+    <string name="submit">Submit</string>
+    <string name="later">Later</string>
 
 
 </resources>
