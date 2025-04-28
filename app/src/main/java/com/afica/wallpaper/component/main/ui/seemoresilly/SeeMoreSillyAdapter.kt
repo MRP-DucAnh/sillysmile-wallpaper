@@ -37,7 +37,7 @@ class SeeMoreSillyAdapter
             val afd = context.assets.openFd(videoAssetPath)
             val retriever = android.media.MediaMetadataRetriever()
             retriever.setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
-            val bitmap = retriever.getFrameAtTime(1_000_000) // 1s
+            val bitmap = retriever.getFrameAtTime(1_300_000) // 1s
             imageView.setImageBitmap(bitmap)
             retriever.release()
             afd.close()

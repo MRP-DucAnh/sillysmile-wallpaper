@@ -151,7 +151,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
         }
         // Gọi loadSillySmilesFromAssets nếu cần
         if (viewModel.sillySmiles.value.isNullOrEmpty()) {
-            viewModel.loadSillySmilesFromAssets(requireContext())
+            viewModel.loadSillySmilesFromAssets(requireContext(),5,true)
         }
     }
 

@@ -134,7 +134,7 @@ class HomeViewModel  @Inject constructor(): BaseViewModel() {
     }
 
 
-    fun loadSillySmilesFromAssets(context: Context) {
+    fun loadSillySmilesFromAssets(context: Context, numberOfItems: Int, isRandom: Boolean) {
         showLoading(true)
 
         val assetManager = context.assets
@@ -145,22 +145,28 @@ class HomeViewModel  @Inject constructor(): BaseViewModel() {
             for (fileName in videoFiles) {
                 if (fileName.endsWith(".mp4", ignoreCase = true)) {
                     val videoPath = "video/$fileName"
-//                    val thumbnailPath = "file:///android_asset/thumbnails/${fileName.replace(".mp4", ".jpg")}" // Nếu bạn có thumbnail JPG tương ứng
-
                     videoList.add(
                         LiveWallpaperModel(
                             path = videoPath,
-//                            thumbnailPath = thumbnailPath
+                            // thumbnailPath = "file:///android_asset/thumbnails/${fileName.replace(".mp4", ".jpg")}"
                         )
                     )
                 }
             }
+
+            // Xử lý random và số lượng items
+            val finalList = if (isRandom) {
+                videoList.shuffled().take(numberOfItems)
+            } else {
+                videoList.take(numberOfItems)
+            }
+
+            _sillySmiles.postValue(finalList)
         } catch (e: Exception) {
             e.printStackTrace()
+        } finally {
+            showLoading(false)
         }
-
-        _sillySmiles.postValue(videoList)
-        showLoading(false)
     }
 
 

@@ -15,6 +15,7 @@ import com.afica.wallpaper.R
 import com.afica.wallpaper.base.activity.BaseActivity
 import com.afica.wallpaper.data.AppMemmory
 import com.afica.wallpaper.databinding.ActivityVideoPreviewBinding
+import com.afica.wallpaper.utils.handledoubleclick.setSafeOnClickListener
 import com.afica.wallpaper.utils.video.ViewToVideoRecorder
 
 import com.google.android.exoplayer2.ExoPlayer
@@ -125,8 +126,13 @@ class VideoPreviewActivity : BaseActivity<ActivityVideoPreviewBinding>() {
             toolBar.btnRight.visibility = View.VISIBLE
             toolBar.btnLeft.visibility = View.VISIBLE
             toolBar.btnRightImg.setImageResource(R.drawable.export_btn)
+            toolBar.btnRight.visibility = View.GONE
         }
 
+
+        viewBinding.toolBar.btnLeft.setSafeOnClickListener {
+            finish()
+        }
         // Xử lý click vào nút Settings
         viewBinding.toolBar.btnRight.setOnClickListener {
             startRecording()
