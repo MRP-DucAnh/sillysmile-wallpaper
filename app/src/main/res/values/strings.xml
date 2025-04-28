@@ -114,6 +114,9 @@
     <string name="share">Share</string>
     <string name="share_app">Share App\n</string>
     <string name="exporting">Exporting video...</string>
+    <string name="notheme">No data here</string>
+    <string name="doublee">Double</string>
+
 
 
 </resources>

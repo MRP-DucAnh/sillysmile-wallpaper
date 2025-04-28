@@ -50,7 +50,7 @@ class WallpaperViewModel @Inject constructor(): BaseViewModel() {
             for (folder in styleFolders) {
                 val imageFiles = assetManager.list("wallpaper/$folder") ?: continue
                 for (fileName in imageFiles) {
-                    if (fileName.endsWith(".webp", true)) {
+//                    if (fileName.endsWith(".webp", true)) {
                         val path = "file:///android_asset/wallpaper/$folder/$fileName"
                         val style = folder.replaceFirstChar { it.uppercaseChar() }
                         wallpaperList.add(
@@ -60,7 +60,7 @@ class WallpaperViewModel @Inject constructor(): BaseViewModel() {
                                 style = style
                             )
                         )
-                    }
+//                    }
                 }
             }
         } catch (e: Exception) {
@@ -70,6 +70,20 @@ class WallpaperViewModel @Inject constructor(): BaseViewModel() {
         _wallpapers.postValue(wallpaperList)
         showLoading(false)
     }
+
+    fun loadWallpapersHome(context: Context){
+
+    }
+
+    fun loadWallpapersFavorite(context: Context){
+
+    }
+
+    fun loadWallpapersHistory(context: Context){
+
+    }
+
+
 
 
     fun loadDoubleWallpaperFromAssets(context: Context, numberOfItems: Int, isRandom: Boolean) {

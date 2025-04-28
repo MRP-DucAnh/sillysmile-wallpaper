@@ -76,7 +76,18 @@ class ShowWallpaperActivity : BaseActivity<ActivityShowWallpaperBinding>() {
 
     override fun initData() {
         super.initData()
-        viewModel.loadImagesFromAssets(this)
+        when (AppMemmory.sourceWallpaper){
+            "all" -> {
+                viewModel.loadImagesFromAssets(this)
+            }
+            "favorite" -> {
+                viewModel.loadWallpapersFavorite(this)
+            }
+            "history" -> {
+                viewModel.loadWallpapersHistory(this)
+            }
+        }
+
     }
 
     // Class tạo hiệu ứng hiển thị item tiếp theo

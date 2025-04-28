@@ -19,4 +19,6 @@ object AppMemmory {
     var currentWallpaper: WallpaperModel = WallpaperModel()
 
     var currentDoubleWallpaper: DoubleWallpaperModel = DoubleWallpaperModel()
+
+    var sourceWallpaper: String = "all"
 }

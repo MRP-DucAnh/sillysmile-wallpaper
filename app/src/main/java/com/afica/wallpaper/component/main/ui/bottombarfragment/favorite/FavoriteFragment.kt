@@ -9,10 +9,15 @@ import android.view.ViewGroup
 import androidx.fragment.app.viewModels
 import com.afica.wallpaper.R
 import com.afica.wallpaper.base.fragment.BaseFragment
+import com.afica.wallpaper.component.main.ui.favoritepager.ViewPagerAdapter
 import com.afica.wallpaper.component.main.ui.bottombarfragment.home.HomeViewModel
+import com.afica.wallpaper.component.main.ui.favoritepager.FavoriteDoubleTabFragment
+import com.afica.wallpaper.component.main.ui.favoritepager.FavoriteSillySmileTabFragment
+import com.afica.wallpaper.component.main.ui.favoritepager.FavoriteWallpaperTabFragment
 import com.afica.wallpaper.component.main.ui.settings.SettingsActivity
 import com.afica.wallpaper.databinding.FragmentFavoriteBinding
 import com.afica.wallpaper.databinding.FragmentHomeBinding
+import com.google.android.material.tabs.TabLayoutMediator
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -30,6 +35,21 @@ class FavoriteFragment : BaseFragment<FragmentFavoriteBinding>() {
         super.initViews()
         setupRecyclerView()
         setUpToolBar()
+
+        val fragments = listOf(
+            FavoriteSillySmileTabFragment() to getString(R.string.sillysmile),
+            FavoriteWallpaperTabFragment() to getString(R.string.fkwallpaper),
+            FavoriteDoubleTabFragment() to getString(R.string.doublee)
+        )
+
+        // Setup ViewPager2 adapter
+        val adapter = ViewPagerAdapter(requireActivity(), fragments)
+        viewBinding.viewPagerId.adapter = adapter
+
+        // Attach TabLayout with ViewPager2
+        TabLayoutMediator(viewBinding.tabLayoutId, viewBinding.viewPagerId) { tab, position ->
+            tab.text = fragments[position].second
+        }.attach()
     }
 
     private fun  setUpToolBar(){

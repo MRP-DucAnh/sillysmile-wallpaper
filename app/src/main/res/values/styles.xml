@@ -11,8 +11,9 @@
     </style>
 
     <style name="TabTextStyleSmall" parent="TextAppearance.Design.Tab">
-        <item name="android:textSize">16sp</item> <!-- Thay đổi kích thước ở đây -->
+        <item name="android:textSize">14sp</item> <!-- Thay đổi kích thước ở đây -->
         <item name="android:textStyle">normal</item>
         <item name="textAllCaps">false</item>
+        <item name="fontFamily">@font/readexpro_bold</item>
     </style>
 </resources>

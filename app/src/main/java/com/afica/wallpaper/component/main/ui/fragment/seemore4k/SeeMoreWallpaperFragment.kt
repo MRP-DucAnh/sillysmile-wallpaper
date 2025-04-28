@@ -55,6 +55,7 @@ class SeeMoreWallpaperFragment : BaseFragment<FragmentSeeMoreWallpaperBinding>()
 
         wallpaperAdapter.onClick = { wallpaper ->
             AppMemmory.currentWallpaper = wallpaper
+            AppMemmory.sourceWallpaper = "all"
             startActivity(Intent(requireContext(), ShowWallpaperActivity::class.java))
         }
     }
