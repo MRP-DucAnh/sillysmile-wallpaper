@@ -25,6 +25,9 @@ interface DoubleWallpaperDao {
     @Query("SELECT * FROM r_double_wallpapers WHERE liked = 1")
     fun getLikedDoubleWallpapersFlow(): Flow<List<DoubleWallpaperEntity>>
 
+    @Query("SELECT * FROM r_double_wallpapers ")
+    fun getAllDoubleWallpapersFlow(): Flow<List<DoubleWallpaperEntity>>
+
     @Query("SELECT * FROM r_double_wallpapers WHERE isUsed = 1")
     suspend fun getUsedDoubleWallpapers(): List<DoubleWallpaperEntity>
 

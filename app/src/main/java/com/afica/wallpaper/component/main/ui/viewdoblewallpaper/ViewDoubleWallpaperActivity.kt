@@ -23,6 +23,8 @@ import com.afica.wallpaper.base.activity.BaseActivity
 import com.afica.wallpaper.component.language.LanguageActivity
 import com.afica.wallpaper.component.main.ui.home.HomeActivity
 import com.afica.wallpaper.data.AppMemmory
+import com.afica.wallpaper.data.domain.DoubleWallpaperModel
+import com.afica.wallpaper.data.local.entities.DoubleWallpaperEntity
 import com.afica.wallpaper.databinding.ActivityVideoPreviewBinding
 import com.afica.wallpaper.databinding.ActivityViewDoubleWallpaperBinding
 import com.afica.wallpaper.utils.dialog.DialogManager
@@ -33,11 +35,13 @@ import com.afica.wallpaper.utils.observeAndApply
 import com.afica.wallpaper.utils.shareimg.ImageUtils
 import com.afica.wallpaper.utils.wallpaperhelper.WallpaperHelper
 import com.bumptech.glide.Glide
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.getValue
 
+@AndroidEntryPoint
 class ViewDoubleWallpaperActivity : BaseActivity<ActivityViewDoubleWallpaperBinding>() {
 
     private val viewModel: ViewDoubleWallpaperViewModel by viewModels()
@@ -76,8 +80,13 @@ class ViewDoubleWallpaperActivity : BaseActivity<ActivityViewDoubleWallpaperBind
             }
 
         }
-        dialogSuccessListener()
 
+        viewBinding.likeButton.setSafeOnClickListener {
+            AppMemmory.currentDoubleWallpaper.liked.let { it -> AppMemmory.currentDoubleWallpaper.liked = !it }
+            updateLikeButtonView(AppMemmory.currentDoubleWallpaper)
+        }
+        dialogSuccessListener()
+        updateLikeButtonView(AppMemmory.currentDoubleWallpaper)
         setUpToolBar()
     }
 
@@ -307,6 +316,15 @@ class ViewDoubleWallpaperActivity : BaseActivity<ActivityViewDoubleWallpaperBind
         }
     }
 
+    private fun updateLikeButtonView(doubleWallpapers: DoubleWallpaperModel){
+        val isLiked = doubleWallpapers.liked
+        if (isLiked){
+            viewBinding.likeButton.setBackgroundResource(R.drawable.bg_pink_btn)
+        }else{
+            viewBinding.likeButton.setBackgroundResource(R.drawable.bg_dark_btn)
+        }
+        viewModel.toggleLike(doubleWallpapers)
+    }
 
     private suspend fun loadBitmap(imagePath: String): Bitmap? {
         Log.d("ViewWallPaperFragment", "loadBitmap: $imagePath")

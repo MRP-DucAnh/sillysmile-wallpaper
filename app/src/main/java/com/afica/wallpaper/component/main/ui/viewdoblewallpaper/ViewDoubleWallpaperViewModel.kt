@@ -2,12 +2,18 @@ package com.afica.wallpaper.component.main.ui.viewdoblewallpaper
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.viewModelScope
 import com.afica.wallpaper.base.viewmodel.BaseViewModel
+import com.afica.wallpaper.data.domain.DoubleWallpaperModel
+import com.afica.wallpaper.domain.usecase.togglelike.ToggleLikeDoubleWallpaperUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class ViewDoubleWallpaperViewModel  @Inject constructor(): BaseViewModel() {
+class ViewDoubleWallpaperViewModel  @Inject constructor(
+    private val toggleLikeUseCase: ToggleLikeDoubleWallpaperUseCase
+): BaseViewModel() {
     val isSetLockScreenLiveData : MutableLiveData<Boolean> = MutableLiveData(true)
     val isSetHomeScreenLiveData : MutableLiveData<Boolean> = MutableLiveData(true)
 
@@ -27,5 +33,9 @@ class ViewDoubleWallpaperViewModel  @Inject constructor(): BaseViewModel() {
         isSetHomeScreenLiveData.value = !isSetHomeScreenLiveData.value!!
     }
 
-
+    fun toggleLike(model: DoubleWallpaperModel) {
+        viewModelScope.launch {
+            toggleLikeUseCase.execute(model)
+        }
+    }
 }

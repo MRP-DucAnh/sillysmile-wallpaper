@@ -7,13 +7,16 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import com.afica.wallpaper.base.viewmodel.BaseViewModel
 import com.afica.wallpaper.data.domain.WallpaperModel
+import com.afica.wallpaper.domain.usecase.loadall.LoadAllDoubleUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import javax.inject.Inject
 
 @HiltViewModel
-class SeeMoreWallpaperViewModel @Inject constructor(): BaseViewModel() {
+class SeeMoreWallpaperViewModel @Inject constructor(
+    private val loadAllDoubleUseCase: LoadAllDoubleUseCase
+): BaseViewModel() {
 
     private val _wallpapers = MutableLiveData<List<WallpaperModel>>()
     val wallpapers: LiveData<List<WallpaperModel>> get() = _wallpapers

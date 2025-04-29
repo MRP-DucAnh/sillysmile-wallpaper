@@ -7,9 +7,11 @@ import com.afica.wallpaper.base.viewmodel.BaseViewModel
 import com.afica.wallpaper.data.domain.DoubleWallpaperModel
 import com.afica.wallpaper.domain.usecase.UseCaseFlow
 import com.afica.wallpaper.domain.usecase.favorite.LoadFavoriteDoubleUseCase
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+@HiltViewModel
 class FavoriteDoubleTabViewModel @Inject constructor(
     private val loadData: LoadFavoriteDoubleUseCase,
 ): BaseViewModel() {
@@ -21,7 +23,7 @@ class FavoriteDoubleTabViewModel @Inject constructor(
         loadAllFavoriteDoubleWallpapers()
     }
 
-    private fun loadAllFavoriteDoubleWallpapers() {
+     fun loadAllFavoriteDoubleWallpapers() {
         viewModelScope.launch {
             loadData.execute(UseCaseFlow.Param()).collect { wallpapers ->
                 _doubleWallpapers.value = wallpapers

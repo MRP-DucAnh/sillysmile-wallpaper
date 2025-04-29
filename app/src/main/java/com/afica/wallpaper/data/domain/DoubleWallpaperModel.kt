@@ -3,7 +3,7 @@ package com.afica.wallpaper.data.domain
 import java.util.Date
 import java.util.UUID
 
-class DoubleWallpaperModel (
+data class DoubleWallpaperModel (
     val id: String = UUID.randomUUID().toString(),
     val createdAt: Date = Date(),
     var lockScreenPath:String = "",

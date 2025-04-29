@@ -52,6 +52,7 @@ class FavoriteFragment : BaseFragment<FragmentFavoriteBinding>() {
         }.attach()
     }
 
+
     private fun  setUpToolBar(){
         viewBinding.toolBar.tvTitle.text = getString(R.string.favoritewallpaper)
         viewBinding.toolBar.btnRight.visibility = View.GONE

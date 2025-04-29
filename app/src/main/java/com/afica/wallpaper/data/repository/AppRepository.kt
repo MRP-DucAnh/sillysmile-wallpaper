@@ -27,6 +27,8 @@ class AppRepository(
     suspend fun getLikedWallpapers(): List<WallpaperEntity> = wallpaperDao.getLikedWallpapers()
     fun getLikedWallpapersFlow(): Flow<List<WallpaperEntity>> = wallpaperDao.getLikedWallpapersFlow()
 
+    fun getAllWallpapersFlow(): Flow<List<WallpaperEntity>> = wallpaperDao.getAllWallpapersFlow()
+
     suspend fun getUsedWallpapers(): List<WallpaperEntity> = wallpaperDao.getUsedWallpapers()
 
     suspend fun insertWallpapers(wallpapers: List<WallpaperEntity>) = wallpaperDao.insertWallpapers(wallpapers)
@@ -48,6 +50,9 @@ class AppRepository(
 
     fun getLikedLiveWallpapersFlow(): Flow<List<LiveWallpaperEntity>> = liveWallpaperDao.getLikedLiveWallpapersFlow()
 
+    fun getAllLiveWallpapersFlow(): Flow<List<LiveWallpaperEntity>> = liveWallpaperDao.getAllLiveWallpapersFlow()
+
+
     suspend fun getUsedLiveWallpapers(): List<LiveWallpaperEntity> = liveWallpaperDao.getUsedLiveWallpapers()
 
     suspend fun insertLiveWallpapers(liveWallpapers: List<LiveWallpaperEntity>) = liveWallpaperDao.insertLiveWallpapers(liveWallpapers)
@@ -67,6 +72,10 @@ class AppRepository(
 
     fun getLikedDoubleWallpapersFlow():  Flow<List<DoubleWallpaperModel>> = doubleWallpaperDao.getLikedDoubleWallpapersFlow().map {
         entityList -> entityList.map { it.toModel() }
+    }
+
+    fun getAllDoubleWallpapersFlow():  Flow<List<DoubleWallpaperModel>> = doubleWallpaperDao.getAllDoubleWallpapersFlow().map {
+            entityList -> entityList.map { it.toModel() }
     }
 
     suspend fun getUsedDoubleWallpapers(): List<DoubleWallpaperEntity> = doubleWallpaperDao.getUsedDoubleWallpapers()

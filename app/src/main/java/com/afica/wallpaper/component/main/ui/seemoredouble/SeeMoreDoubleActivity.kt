@@ -22,8 +22,10 @@ import com.afica.wallpaper.component.main.ui.viewdoblewallpaper.ViewDoubleWallpa
 import com.afica.wallpaper.data.AppMemmory
 import com.afica.wallpaper.databinding.ActivitySeeMoreDoubleBinding
 import com.afica.wallpaper.utils.handledoubleclick.setSafeOnClickListener
+import dagger.hilt.android.AndroidEntryPoint
 import kotlin.getValue
 
+@AndroidEntryPoint
 class SeeMoreDoubleActivity : BaseActivity<ActivitySeeMoreDoubleBinding>() {
 
     private val viewModel: SeeMoreDoubleViewModel by viewModels()

@@ -4,17 +4,26 @@ import android.content.Context
 import android.content.res.AssetManager
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.viewModelScope
 import com.afica.wallpaper.base.viewmodel.BaseViewModel
 import com.afica.wallpaper.data.domain.DoubleWallpaperModel
 import com.afica.wallpaper.data.domain.LiveWallpaperModel
 import com.afica.wallpaper.data.domain.WallpaperModel
+import com.afica.wallpaper.domain.usecase.UseCaseFlow
+import com.afica.wallpaper.domain.usecase.favorite.LoadFavoriteDoubleUseCase
+import com.afica.wallpaper.domain.usecase.loaddatahome.LoadHomeDoubleUseCase
+import com.afica.wallpaper.domain.usecase.loaddatahome.LoadHomeDoubleUseCase.Params
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class HomeViewModel  @Inject constructor(): BaseViewModel() {
+class HomeViewModel  @Inject constructor(
+    private val loadDoubleData: LoadHomeDoubleUseCase,
+
+): BaseViewModel() {
 
     private val _wallpapers = MutableLiveData<List<WallpaperModel>>()
     val wallpapers: LiveData<List<WallpaperModel>> get() = _wallpapers
@@ -75,62 +84,70 @@ class HomeViewModel  @Inject constructor(): BaseViewModel() {
 
 
 
+//    fun loadDoubleWallpaperFromAssets(context: Context, numberOfItems: Int, isRandom: Boolean) {
+//        showLoading(true)
+//        val assetManager = context.assets
+//        val wallpaperList = mutableListOf<DoubleWallpaperModel>()
+//
+//        try {
+//            val lsFiles = mutableListOf<String>()
+//            val hsFiles = mutableListOf<String>()
+//
+//            // Lấy tất cả file trong thư mục doublewallpaper
+//            val allFiles = assetManager.list("doublewallpaper") ?: emptyArray()
+//
+//            // Phân loại file ls và hs
+//            for (file in allFiles) {
+//                if (file.startsWith("ls")) {
+//                    lsFiles.add(file)
+//                } else if (file.startsWith("hs")) {
+//                    hsFiles.add(file)
+//                }
+//            }
+//
+//            // Sắp xếp đúng theo số thứ tự để khớp cặp
+//            lsFiles.sortBy { getNumberFromFileName(it) }
+//            hsFiles.sortBy { getNumberFromFileName(it) }
+//
+//            // Kết hợp thành các cặp DoubleWallpaperModel
+//            val allPairs = mutableListOf<DoubleWallpaperModel>()
+//            val pairCount = minOf(lsFiles.size, hsFiles.size)
+//            for (i in 0 until pairCount) {
+//                val lockPath = "file:///android_asset/doublewallpaper/${lsFiles[i]}"
+//                val homePath = "file:///android_asset/doublewallpaper/${hsFiles[i]}"
+//                allPairs.add(DoubleWallpaperModel(id = lsFiles[i]+hsFiles[i],lockScreenPath = lockPath, homeScreenPath = homePath))
+//            }
+//
+//            // Nếu isRandom, shuffle trước rồi mới lấy numberOfItems
+//            val finalList = if (isRandom) {
+//                allPairs.shuffled().take(numberOfItems)
+//            } else {
+//                allPairs.take(numberOfItems)
+//            }
+//
+//            wallpaperList.addAll(finalList)
+//
+//        } catch (e: Exception) {
+//            e.printStackTrace()
+//        }
+//
+//        _doubleWallpapers.postValue(wallpaperList)
+//        showLoading(false)
+//    }
+
+//    // Hàm phụ để lấy số từ tên file "ls (1).jpg"
+//    private fun getNumberFromFileName(fileName: String): Int {
+//        val regex = "\\((\\d+)\\)".toRegex()
+//        val match = regex.find(fileName)
+//        return match?.groupValues?.get(1)?.toIntOrNull() ?: 0
+//    }
+
     fun loadDoubleWallpaperFromAssets(context: Context, numberOfItems: Int, isRandom: Boolean) {
-        showLoading(true)
-        val assetManager = context.assets
-        val wallpaperList = mutableListOf<DoubleWallpaperModel>()
-
-        try {
-            val lsFiles = mutableListOf<String>()
-            val hsFiles = mutableListOf<String>()
-
-            // Lấy tất cả file trong thư mục doublewallpaper
-            val allFiles = assetManager.list("doublewallpaper") ?: emptyArray()
-
-            // Phân loại file ls và hs
-            for (file in allFiles) {
-                if (file.startsWith("ls")) {
-                    lsFiles.add(file)
-                } else if (file.startsWith("hs")) {
-                    hsFiles.add(file)
-                }
+        viewModelScope.launch {
+            loadDoubleData.execute(Params(context, numberOfItems, isRandom)).collect { wallpapers ->
+                _doubleWallpapers.value = wallpapers
             }
-
-            // Sắp xếp đúng theo số thứ tự để khớp cặp
-            lsFiles.sortBy { getNumberFromFileName(it) }
-            hsFiles.sortBy { getNumberFromFileName(it) }
-
-            // Kết hợp thành các cặp DoubleWallpaperModel
-            val allPairs = mutableListOf<DoubleWallpaperModel>()
-            val pairCount = minOf(lsFiles.size, hsFiles.size)
-            for (i in 0 until pairCount) {
-                val lockPath = "file:///android_asset/doublewallpaper/${lsFiles[i]}"
-                val homePath = "file:///android_asset/doublewallpaper/${hsFiles[i]}"
-                allPairs.add(DoubleWallpaperModel(lockScreenPath = lockPath, homeScreenPath = homePath))
-            }
-
-            // Nếu isRandom, shuffle trước rồi mới lấy numberOfItems
-            val finalList = if (isRandom) {
-                allPairs.shuffled().take(numberOfItems)
-            } else {
-                allPairs.take(numberOfItems)
-            }
-
-            wallpaperList.addAll(finalList)
-
-        } catch (e: Exception) {
-            e.printStackTrace()
         }
-
-        _doubleWallpapers.postValue(wallpaperList)
-        showLoading(false)
-    }
-
-    // Hàm phụ để lấy số từ tên file "ls (1).jpg"
-    private fun getNumberFromFileName(fileName: String): Int {
-        val regex = "\\((\\d+)\\)".toRegex()
-        val match = regex.find(fileName)
-        return match?.groupValues?.get(1)?.toIntOrNull() ?: 0
     }
 
 
@@ -147,6 +164,7 @@ class HomeViewModel  @Inject constructor(): BaseViewModel() {
                     val videoPath = "video/$fileName"
                     videoList.add(
                         LiveWallpaperModel(
+                            id = fileName,
                             path = videoPath,
                             // thumbnailPath = "file:///android_asset/thumbnails/${fileName.replace(".mp4", ".jpg")}"
                         )

@@ -27,6 +27,8 @@ interface LiveWallpaperDao {
     @Query("SELECT * FROM r_live_wallpapers  WHERE liked = 1")
     fun getLikedLiveWallpapersFlow(): Flow<List<LiveWallpaperEntity>>
 
+    @Query("SELECT * FROM r_live_wallpapers")
+    fun getAllLiveWallpapersFlow(): Flow<List<LiveWallpaperEntity>>
 
     @Query("SELECT * FROM r_live_wallpapers WHERE isUsed = 1")
     suspend fun getUsedLiveWallpapers(): List<LiveWallpaperEntity>
