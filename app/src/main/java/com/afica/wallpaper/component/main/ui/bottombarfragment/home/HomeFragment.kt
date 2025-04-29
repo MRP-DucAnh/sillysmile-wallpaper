@@ -189,18 +189,16 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
         viewBinding.toolBar.btnRight.setOnClickListener {
             startActivity(Intent(requireContext(), SettingsActivity::class.java))
         }
-
-
-
     }
 
     private fun startSeeMoreSillyActivity() {
-
         startActivity(Intent(requireContext(), SeeMoreSillyActivity::class.java))
     }
 
     private fun startSeeMoreDoulbeActivity() {
         startActivity(Intent(requireContext(), SeeMoreDoubleActivity::class.java))
     }
+
+
 
 }

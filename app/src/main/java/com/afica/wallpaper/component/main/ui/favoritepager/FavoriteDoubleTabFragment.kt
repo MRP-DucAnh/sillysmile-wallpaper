@@ -12,6 +12,7 @@ import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.afica.wallpaper.R
 import com.afica.wallpaper.base.fragment.BaseFragment
+import com.afica.wallpaper.component.main.ui.bottombarfragment.favorite.FavoriteFragment
 import com.afica.wallpaper.component.main.ui.fragment.seemore4k.SeeMoreWallpaperViewModel
 import com.afica.wallpaper.component.main.ui.seemoredouble.SeeMoreDoubleAdapter
 import com.afica.wallpaper.component.main.ui.viewdoblewallpaper.ViewDoubleWallpaperActivity
@@ -52,6 +53,11 @@ class FavoriteDoubleTabFragment : BaseFragment<FragmentFavoriteDoubleTabBinding>
                 }
             })
         }
+
+        wallpaperAdapter.onLongSelectionChanged = { isSelecting ->
+            (parentFragment as? FavoriteFragment)?.setVisibilityDeleteIcon(isSelecting)
+        }
+
     }
 
     override fun initData() {

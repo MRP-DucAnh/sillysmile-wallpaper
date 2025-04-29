@@ -33,7 +33,7 @@ class FavoriteFragment : BaseFragment<FragmentFavoriteBinding>() {
 
     override fun initViews() {
         super.initViews()
-        setupRecyclerView()
+
         setUpToolBar()
 
         val fragments = listOf(
@@ -56,8 +56,15 @@ class FavoriteFragment : BaseFragment<FragmentFavoriteBinding>() {
     private fun  setUpToolBar(){
         viewBinding.toolBar.tvTitle.text = getString(R.string.favoritewallpaper)
         viewBinding.toolBar.btnRight.visibility = View.GONE
+        viewBinding.toolBar.btnRightImg.setImageResource(R.drawable.delete_ic)
     }
 
-    private fun setupRecyclerView() {}
+    fun setVisibilityDeleteIcon(onHold: Boolean){
+        if (onHold){
+            viewBinding.toolBar.btnRight.visibility = View.VISIBLE
+        }else{
+            viewBinding.toolBar.btnRight.visibility = View.GONE
+        }
+    }
 
 }
