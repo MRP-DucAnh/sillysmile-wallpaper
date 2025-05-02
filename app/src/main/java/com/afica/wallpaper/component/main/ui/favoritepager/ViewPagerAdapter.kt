@@ -5,11 +5,12 @@ import androidx.fragment.app.FragmentActivity
 import androidx.viewpager2.adapter.FragmentStateAdapter
 
 class ViewPagerAdapter(
-    activity: FragmentActivity,
+    fragment: Fragment, // dùng Fragment thay vì FragmentActivity
     private val fragmentList: List<Pair<Fragment, String>>
-) : FragmentStateAdapter(activity) {
+) : FragmentStateAdapter(fragment) {
 
     override fun getItemCount(): Int = fragmentList.size
 
     override fun createFragment(position: Int): Fragment = fragmentList[position].first
 }
+

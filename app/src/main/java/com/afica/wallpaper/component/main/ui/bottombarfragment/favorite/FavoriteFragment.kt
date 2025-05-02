@@ -17,6 +17,7 @@ import com.afica.wallpaper.component.main.ui.favoritepager.FavoriteWallpaperTabF
 import com.afica.wallpaper.component.main.ui.settings.SettingsActivity
 import com.afica.wallpaper.databinding.FragmentFavoriteBinding
 import com.afica.wallpaper.databinding.FragmentHomeBinding
+import com.afica.wallpaper.utils.handledoubleclick.setSafeOnClickListener
 import com.google.android.material.tabs.TabLayoutMediator
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -43,7 +44,7 @@ class FavoriteFragment : BaseFragment<FragmentFavoriteBinding>() {
         )
 
         // Setup ViewPager2 adapter
-        val adapter = ViewPagerAdapter(requireActivity(), fragments)
+        val adapter = ViewPagerAdapter(this, fragments)
         viewBinding.viewPagerId.adapter = adapter
 
         // Attach TabLayout with ViewPager2
@@ -57,6 +58,19 @@ class FavoriteFragment : BaseFragment<FragmentFavoriteBinding>() {
         viewBinding.toolBar.tvTitle.text = getString(R.string.favoritewallpaper)
         viewBinding.toolBar.btnRight.visibility = View.GONE
         viewBinding.toolBar.btnRightImg.setImageResource(R.drawable.delete_ic)
+
+        viewBinding.toolBar.btnRight.setSafeOnClickListener {
+            val currentItem = viewBinding.viewPagerId.currentItem
+            val fragmentTag = "f$currentItem"
+            val childFragment = childFragmentManager.findFragmentByTag(fragmentTag)
+            if (childFragment is OnDeleteRequested) {
+                childFragment.onDeleteClicked()
+            }
+        }
+    }
+
+    fun onBtnRightClickListener(){
+
     }
 
     fun setVisibilityDeleteIcon(onHold: Boolean){
@@ -67,4 +81,9 @@ class FavoriteFragment : BaseFragment<FragmentFavoriteBinding>() {
         }
     }
 
+}
+
+
+interface OnDeleteRequested {
+    fun onDeleteClicked()
 }

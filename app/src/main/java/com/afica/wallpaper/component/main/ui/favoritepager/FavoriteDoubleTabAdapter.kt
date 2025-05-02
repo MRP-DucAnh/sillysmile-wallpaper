@@ -105,4 +105,5 @@ class FavoriteDoubleTabAdapter (
     }
 
     fun getSelectedItems(): List<DoubleWallpaperModel> = selectedItems.toList()
+
 }

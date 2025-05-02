@@ -191,6 +191,7 @@ class DialogManager {
             context: Context,
             gravity: Int,
             onDeleteConfirmed: () -> Unit,
+            onCancel: (() -> Unit)? = null, // 👈 Thêm callback Cancel (optional)
             title: String = context.getString(R.string.areusure),
             description: String = context.getString(R.string.removeorno )
         ) {
@@ -202,7 +203,7 @@ class DialogManager {
                 return
             }
             dialog.window?.setLayout(
-                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT
             )
             dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
@@ -226,6 +227,7 @@ class DialogManager {
             val selectDelete = dialog.findViewById<View>(R.id.okBtn)
 
             selectCancel.setOnClickListener {
+                onCancel?.invoke() // 👈 Gọi callback Cancel nếu có
                 dialog.dismiss()
             }
 

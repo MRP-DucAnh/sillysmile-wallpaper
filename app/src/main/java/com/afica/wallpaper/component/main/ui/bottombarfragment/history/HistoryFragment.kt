@@ -49,7 +49,7 @@ class HistoryFragment : BaseFragment<FragmentHistoryBinding>() {
         )
 
         // Setup ViewPager2 adapter
-        val adapter = ViewPagerAdapter(requireActivity(), fragments)
+        val adapter = ViewPagerAdapter(this, fragments)
         viewBinding.viewPagerId.adapter = adapter
 
         // Attach TabLayout with ViewPager2
