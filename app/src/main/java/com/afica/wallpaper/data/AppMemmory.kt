@@ -1,6 +1,7 @@
 package com.afica.wallpaper.data
 
 import com.afica.wallpaper.data.domain.DoubleWallpaperModel
+import com.afica.wallpaper.data.domain.LiveWallpaperModel
 import com.afica.wallpaper.data.domain.WallpaperModel
 
 object AppMemmory {
@@ -19,6 +20,8 @@ object AppMemmory {
     var currentWallpaper: WallpaperModel = WallpaperModel()
 
     var currentDoubleWallpaper: DoubleWallpaperModel = DoubleWallpaperModel()
+
+    var currentLiveWallpaper: LiveWallpaperModel = LiveWallpaperModel()
 
     var sourceWallpaper: String = "all"
 }

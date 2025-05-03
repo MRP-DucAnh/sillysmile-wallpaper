@@ -9,90 +9,136 @@ import android.view.View
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
+import androidx.lifecycle.lifecycleScope
+import androidx.viewpager2.widget.ViewPager2
 
 import com.afica.wallpaper.R
 import com.afica.wallpaper.base.activity.BaseActivity
+import com.afica.wallpaper.component.main.ui.animationsetting.AnimationSettingActivity
+import com.afica.wallpaper.component.main.ui.fragment.viewwallpaper.ShowPagerAdapter
 import com.afica.wallpaper.component.main.ui.settings.SettingsActivity
 import com.afica.wallpaper.component.main.ui.showlivewallpaper.preview.LiveWallpaperPreviewActivity
 import com.afica.wallpaper.data.AppMemmory
+import com.afica.wallpaper.data.domain.DoubleWallpaperModel
+import com.afica.wallpaper.data.domain.LiveWallpaperModel
 import com.afica.wallpaper.databinding.ActivityShowLiveWallpaperBinding
 import com.afica.wallpaper.utils.handledoubleclick.setSafeOnClickListener
 import com.afica.wallpaper.utils.wallpaperhelper.VideoLiveWallpaperService
 
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
 class ShowLiveWallpaperActivity : BaseActivity<ActivityShowLiveWallpaperBinding>() {
 
     private val viewModel: ShowLiveWallpaperViewModel by viewModels()
 
-    private val wallpaperLauncher =
-        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-            if (result.resultCode == RESULT_OK) {
-                // Người dùng đã đặt hình nền thành công
-                Toast.makeText(this, "Wallpaper set successfully!", Toast.LENGTH_SHORT).show()
-            } else {
-                // Người dùng không đặt hình nền hoặc có lỗi xảy ra
-                Toast.makeText(this, "Failed to set wallpaper.", Toast.LENGTH_SHORT).show()
-            }
-        }
+    private lateinit var showPagerAdapter: ShowLivePagerAdapter
+
 
     override fun provideViewBinding(): ActivityShowLiveWallpaperBinding {
         return ActivityShowLiveWallpaperBinding.inflate(layoutInflater)
     }
 
     override fun initViews() {
-        Log.d("SLW", "Video path: ${viewModel.videoPath.value} AppMem: ${AppMemmory.currentVideoPath}")
         super.initViews()
         setUpToolBarView()
-        observeViewModel()
 
-        viewBinding.btnSetAs.setOnClickListener {
-            if (!viewModel.videoPath.value.isNullOrEmpty()) {
-                VideoLiveWallpaperService.setToWallPaper(this, wallpaperLauncher)
-//                viewModel.clearShareIntent()
-            } else {
-                Toast.makeText(this, this.getString(R.string.path_empty), Toast.LENGTH_SHORT).show()
-//                viewModel.clearShareIntent()
+        viewBinding.viewPager.apply {
+            // Hiển thị các item bên cạnh
+            clipToPadding = false
+            clipChildren = false
+            offscreenPageLimit = 3 // Giữ các item xung quanh trong bộ nhớ
+
+            // Tạo khoảng cách giữa các item
+            setPageTransformer(
+                OffsetPageTransformer(
+                    8
+                )
+            ) // Điều chỉnh khoảng cách
+        }
+        viewBinding.bottomBtn.setOnClickListener {
+            AppMemmory.currentLiveWallpaper = showPagerAdapter.getCurrentItem(viewBinding.viewPager.currentItem)!!
+            AppMemmory.currentVideoPath = showPagerAdapter.getCurrentItem(viewBinding.viewPager.currentItem)!!.path
+
+            startActivity(Intent(this, AnimationSettingActivity::class.java))
+        }
+        updateLikeButtonView(AppMemmory.currentLiveWallpaper)
+
+        viewBinding.viewPager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
+            override fun onPageSelected(position: Int) {
+                super.onPageSelected(position)
+                val currentItem = showPagerAdapter.getCurrentItem(position)
+                if (currentItem != null) {
+                    AppMemmory.currentLiveWallpaper = currentItem
+                }
+                updateLikeButtonView(currentItem!!)
             }
-        }
+        })
 
-        viewBinding.wallpaperframe.setSafeOnClickListener {
-            startActivity(Intent(this@ShowLiveWallpaperActivity, LiveWallpaperPreviewActivity::class.java))
-
-        }
     }
 
-    private fun observeViewModel() {
-        viewModel.videoPath.observe(this) { videoPath ->
-            if (!videoPath.isNullOrEmpty()&& viewModel.player.value == null) {
-                viewModel.initializePlayer(application)
+    override fun initObserver() {
+        super.initObserver()
+        viewModel.sillySmiles.observe(this) { wallpaper ->
+            showPagerAdapter = ShowLivePagerAdapter(this).apply {
+                setData(ArrayList(wallpaper))
+            }
+            viewBinding.viewPager.adapter = showPagerAdapter
+            val currentWallpaper = AppMemmory.currentLiveWallpaper
+            val currentIndex = wallpaper.indexOfFirst { it.path == currentWallpaper?.path }
+
+            // Nếu tìm thấy thì set vị trí, ngược lại giữ nguyên
+            if (currentIndex != -1) {
+                viewBinding.viewPager.setCurrentItem(currentIndex, false)
             }
         }
 
-        viewModel.player.observe(this) { player ->
-            viewBinding.videoWallpaper.player = player
-        }
-
-        viewModel.shareIntent.observe(this) { intent ->
-            intent?.let { startActivity(it)
-                viewModel.clearShareIntent()
-            }
-        }
     }
 
     private fun setUpToolBarView() {
         viewBinding.apply {
             toolBar.tvTitle.text = getString(R.string.app_name)
             toolBar.btnRight.visibility = View.VISIBLE
+            toolBar.btnRight2.visibility = View.VISIBLE
             toolBar.btnLeft.visibility = View.VISIBLE
-            toolBar.btnRightImg.setImageResource(R.drawable.show_share_icon)
-            toolBar.tvTitle.visibility = View.GONE
+            toolBar.btnRightImg.setImageResource(R.drawable.ic_share)
+            toolBar.btnRightImg2.setImageResource(R.drawable.ic_heart)
+            toolBar.tvTitle.visibility = View.VISIBLE
+            toolBar.tvTitle.text = getString(R.string.viewwallpaper)
             toolBar.btnRightImg.setImageTintList(ColorStateList.valueOf(resources.getColor(R.color.white, theme)))
-
-
             toolBar.btnLeft.setOnClickListener { finish() }
             toolBar.btnRight.setSafeOnClickListener { viewModel.createShareIntent() }
+        }
+
+        viewBinding.toolBar.btnRight2.setSafeOnClickListener {
+            AppMemmory.currentLiveWallpaper.liked.let { it -> AppMemmory.currentLiveWallpaper.liked = !it }
+
+            updateLikeButtonView(AppMemmory.currentLiveWallpaper,true )
+
+        }
+    }
+
+    private fun updateLikeButtonView(wallpaper: LiveWallpaperModel, onLikeClicked: Boolean = false){
+        val isLiked = wallpaper.liked
+        if (isLiked){
+            viewBinding.toolBar.btnRightImg2.setImageResource(R.drawable.ic_heart_1)
+        }else{
+            viewBinding.toolBar.btnRightImg2.setImageResource(R.drawable.ic_heart)
+        }
+        if (onLikeClicked){
+            viewModel.toggleLike(wallpaper)
+        }
+
+    }
+
+    // Class tạo hiệu ứng hiển thị item tiếp theo
+    private class OffsetPageTransformer(private val offset: Int) : ViewPager2.PageTransformer {
+        override fun transformPage(page: View, position: Float) {
+            val offsetPx = offset * position
+            page.translationX = -offsetPx
+            page.scaleY = 1 - 0.15f * kotlin.math.abs(position) // Hiệu ứng thu nhỏ
+//            page.scaleY =  1f * kotlin.math.abs(position)
         }
     }
 

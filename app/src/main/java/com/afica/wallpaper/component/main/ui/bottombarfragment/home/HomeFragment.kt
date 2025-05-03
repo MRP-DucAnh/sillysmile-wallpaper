@@ -13,6 +13,7 @@ import com.afica.wallpaper.component.main.ui.animationsetting.AnimationSettingAc
 import com.afica.wallpaper.component.main.ui.seemoredouble.SeeMoreDoubleActivity
 import com.afica.wallpaper.component.main.ui.seemoresilly.SeeMoreSillyActivity
 import com.afica.wallpaper.component.main.ui.settings.SettingsActivity
+import com.afica.wallpaper.component.main.ui.showlivewallpaper.ShowLiveWallpaperActivity
 import com.afica.wallpaper.component.main.ui.viewdoblewallpaper.ViewDoubleWallpaperActivity
 import com.afica.wallpaper.data.AppMemmory
 import com.afica.wallpaper.databinding.FragmentHomeBinding
@@ -175,9 +176,10 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
 
         sillySmileAdapter.onClick = { wallpaper ->
             AppMemmory.currentVideoPath = wallpaper.path
+            AppMemmory.currentLiveWallpaper = wallpaper
 //            findNavController().navigate(R.id.action_homeFragment_to_viewDoubleWallpaperFragment)
             startActivity(
-                Intent(requireContext(), AnimationSettingActivity::class.java)
+                Intent(requireContext(), ShowLiveWallpaperActivity::class.java)
             )
         }
     }

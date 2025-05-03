@@ -7,17 +7,28 @@ import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.viewModelScope
 import com.afica.wallpaper.base.viewmodel.BaseViewModel
 import com.afica.wallpaper.data.AppMemmory
+import com.afica.wallpaper.data.domain.DoubleWallpaperModel
+import com.afica.wallpaper.data.domain.LiveWallpaperModel
+import com.afica.wallpaper.domain.usecase.loadall.LoadAllDoubleUseCase
+import com.afica.wallpaper.domain.usecase.loadall.LoadAllSillySmileUseCase
+import com.afica.wallpaper.domain.usecase.togglelike.ToggleLikeDoubleWallpaperUseCase
+import com.afica.wallpaper.domain.usecase.togglelike.ToggleLikeLiveWallpaperUseCase
 import com.google.android.exoplayer2.ExoPlayer
 import com.google.android.exoplayer2.MediaItem
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
 class ShowLiveWallpaperViewModel @Inject constructor(
-    @ApplicationContext private val context: Context
+    @ApplicationContext private val context: Context,
+    private val toggleLikeUseCase: ToggleLikeLiveWallpaperUseCase,
+    private val loadData: LoadAllSillySmileUseCase
+
 ) : BaseViewModel() {
 
     private val _videoPath = MutableLiveData<String?>()
@@ -29,8 +40,12 @@ class ShowLiveWallpaperViewModel @Inject constructor(
     private val _shareIntent = MutableLiveData<Intent?>()
     val shareIntent: LiveData<Intent?> get() = _shareIntent
 
+    private val _sillySmiles = MutableLiveData<List<LiveWallpaperModel>>()
+    val sillySmiles: LiveData<List<LiveWallpaperModel>> get() = _sillySmiles
+
     init {
         loadVideoPath()
+        loadSillySmilesFromAssets(context)
     }
 
     private fun loadVideoPath() {
@@ -73,5 +88,19 @@ class ShowLiveWallpaperViewModel @Inject constructor(
 
     fun clearShareIntent() {
         _shareIntent.postValue(null) // Đặt lại giá trị để không bị gọi lại
+    }
+
+    fun loadSillySmilesFromAssets(context: Context) {
+        viewModelScope.launch {
+            loadData.execute(LoadAllSillySmileUseCase.Params(context)).collect { wallpapers ->
+                _sillySmiles.value = wallpapers
+            }
+        }
+    }
+
+    fun toggleLike(model: LiveWallpaperModel) {
+        viewModelScope.launch {
+            toggleLikeUseCase.execute(model)
+        }
     }
 }

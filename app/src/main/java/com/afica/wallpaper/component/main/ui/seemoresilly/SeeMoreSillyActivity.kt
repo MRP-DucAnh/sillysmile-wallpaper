@@ -15,6 +15,7 @@ import com.afica.wallpaper.component.main.ui.animationsetting.AnimationSettingAc
 import com.afica.wallpaper.component.main.ui.fragment.seemore4k.SeeMoreWallpaperAdapter
 import com.afica.wallpaper.component.main.ui.seemoredouble.SeeMoreDoubleViewModel
 import com.afica.wallpaper.component.main.ui.settings.SettingsActivity
+import com.afica.wallpaper.component.main.ui.showlivewallpaper.ShowLiveWallpaperActivity
 import com.afica.wallpaper.component.main.ui.viewwallpaperactivity.ShowWallpaperActivity
 import com.afica.wallpaper.data.AppMemmory
 import com.afica.wallpaper.databinding.ActivitySeeMoreSillyBinding
@@ -50,8 +51,8 @@ class SeeMoreSillyActivity : BaseActivity<ActivitySeeMoreSillyBinding>() {
 
         wallpaperAdapter.onClick = { wallpaper ->
             AppMemmory.currentVideoPath = wallpaper.path
-
-            startActivity(Intent(this, AnimationSettingActivity::class.java))
+            AppMemmory.currentLiveWallpaper = wallpaper
+            startActivity(Intent(this, ShowLiveWallpaperActivity::class.java))
         }
     }
 
