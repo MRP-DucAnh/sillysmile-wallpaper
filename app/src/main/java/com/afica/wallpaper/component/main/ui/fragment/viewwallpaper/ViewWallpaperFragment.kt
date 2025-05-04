@@ -14,6 +14,7 @@ import com.afica.wallpaper.R
 import com.afica.wallpaper.base.fragment.BaseFragment
 import com.afica.wallpaper.component.main.ui.bottombarfragment.home.HomeViewModel
 import com.afica.wallpaper.component.main.ui.home.HomeActivity
+import com.afica.wallpaper.component.main.ui.preview.WallpaperPreviewActivity
 import com.afica.wallpaper.component.main.ui.viewwallpaperactivity.SetAsBottomDialogFragment
 import com.afica.wallpaper.data.AppMemmory
 import com.afica.wallpaper.data.domain.WallpaperModel
@@ -224,6 +225,8 @@ class ViewWallpaperFragment : BaseFragment<FragmentViewWallpaperBinding>() {
 
     //truyền đường dẫn trực tiếp file ảnh trong gallery
     private fun goToPreview(){
+        val intent = Intent(requireContext(), WallpaperPreviewActivity::class.java)
+        startActivity(intent)
 
     }
 

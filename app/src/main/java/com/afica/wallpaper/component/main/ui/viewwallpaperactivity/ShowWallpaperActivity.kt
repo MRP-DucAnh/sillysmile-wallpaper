@@ -18,6 +18,7 @@ import com.afica.wallpaper.R
 import com.afica.wallpaper.base.activity.BaseActivity
 import com.afica.wallpaper.component.main.ui.fragment.viewwallpaper.ShowPagerAdapter
 import com.afica.wallpaper.component.main.ui.home.HomeActivity
+import com.afica.wallpaper.component.main.ui.preview.WallpaperPreviewActivity
 import com.afica.wallpaper.data.AppMemmory
 import com.afica.wallpaper.data.domain.DoubleWallpaperModel
 import com.afica.wallpaper.data.domain.LiveWallpaperModel
@@ -249,6 +250,8 @@ class ShowWallpaperActivity : BaseActivity<ActivityShowWallpaperBinding>() {
 
     //truyền đường dẫn trực tiếp file ảnh trong gallery
     private fun goToPreview(){
+        val intent = Intent(this, WallpaperPreviewActivity::class.java)
+        startActivity(intent)
 
     }
 
