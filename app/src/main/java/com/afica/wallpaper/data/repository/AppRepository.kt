@@ -53,6 +53,9 @@ class AppRepository(
 
     fun getLikedLiveWallpapersFlow(): Flow<List<LiveWallpaperEntity>> = liveWallpaperDao.getLikedLiveWallpapersFlow()
 
+    fun getUsedLiveWallpapersFlow(): Flow<List<LiveWallpaperEntity>> = liveWallpaperDao.getUsedLiveWallpapersFlow()
+
+
     fun getAllLiveWallpapersFlow(): Flow<List<LiveWallpaperEntity>> = liveWallpaperDao.getAllLiveWallpapersFlow()
 
 

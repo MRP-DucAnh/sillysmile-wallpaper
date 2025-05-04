@@ -76,6 +76,7 @@ class AnimationSettingActivity : BaseActivity<ActivityAnimationSettingBinding>()
                 }
             }
 
+            viewModel.updateUsedLiveWallpapers(listOf(AppMemmory.currentLiveWallpaper))
         }
 
         setUpToolBarView()

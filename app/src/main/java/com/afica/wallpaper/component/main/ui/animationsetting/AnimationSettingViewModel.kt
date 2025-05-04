@@ -9,6 +9,8 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
 import com.afica.wallpaper.base.viewmodel.BaseViewModel
 import com.afica.wallpaper.data.AppMemmory
+import com.afica.wallpaper.data.domain.LiveWallpaperModel
+import com.afica.wallpaper.domain.usecase.update.UpdateLiveWallpaperUseCase
 import com.google.android.exoplayer2.C
 import com.google.android.exoplayer2.ExoPlayer
 import com.google.android.exoplayer2.MediaItem
@@ -25,7 +27,10 @@ import java.io.IOException
 import javax.inject.Inject
 
 @HiltViewModel
-class AnimationSettingViewModel @Inject constructor(@ApplicationContext private val context: Context) :
+class AnimationSettingViewModel @Inject constructor(@ApplicationContext private val context: Context,
+                                                    val updateData: UpdateLiveWallpaperUseCase,
+
+                                                    ) :
     BaseViewModel() {
     private val _player = MutableLiveData<ExoPlayer?>()
     val player: LiveData<ExoPlayer?> get() = _player
@@ -88,6 +93,20 @@ class AnimationSettingViewModel @Inject constructor(@ApplicationContext private 
 
     override fun onCleared() {
         super.onCleared()
+
+    }
+
+    fun updateUsedLiveWallpapers(usedItems: List<LiveWallpaperModel>) {
+        usedItems.forEach { item ->
+            item.isUsed = true
+        }
+
+        viewModelScope.launch {
+            usedItems.forEach { item ->
+                updateData.execute(item)
+            }
+
+        }
 
     }
 }
