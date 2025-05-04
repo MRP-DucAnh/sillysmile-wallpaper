@@ -17,10 +17,12 @@ import com.afica.wallpaper.data.AppMemmory
 import com.afica.wallpaper.databinding.ActivityVideoPreviewBinding
 import com.afica.wallpaper.utils.handledoubleclick.setSafeOnClickListener
 import com.afica.wallpaper.utils.video.ViewToVideoRecorder
+import com.google.android.exoplayer2.C
 
 import com.google.android.exoplayer2.ExoPlayer
 import com.google.android.exoplayer2.MediaItem
 import com.google.android.exoplayer2.Player
+import com.google.android.exoplayer2.trackselection.DefaultTrackSelector
 import java.io.File
 import java.io.FileOutputStream
 
@@ -55,19 +57,24 @@ class VideoPreviewActivity : BaseActivity<ActivityVideoPreviewBinding>() {
     }
 
     private fun setupPlayer() {
-        player = ExoPlayer.Builder(this).build().apply {
-            val mediaItem = MediaItem.fromUri(Uri.parse(videoPath))
-            setMediaItem(mediaItem)
-            repeatMode = Player.REPEAT_MODE_ALL
-            prepare()
+        val trackSelector = DefaultTrackSelector(this).apply {
+            setParameters(buildUponParameters().setRendererDisabled(C.TRACK_TYPE_AUDIO, true))
         }
+
+        player = ExoPlayer.Builder(this)
+            .setTrackSelector(trackSelector)
+            .build().apply {
+                val mediaItem = MediaItem.fromUri(Uri.parse(videoPath))
+                setMediaItem(mediaItem)
+                repeatMode = Player.REPEAT_MODE_ALL
+                prepare()
+            }
 
         viewBinding.textureView.surfaceTextureListener = object : TextureView.SurfaceTextureListener {
             override fun onSurfaceTextureAvailable(surface: SurfaceTexture, width: Int, height: Int) {
                 player.setVideoSurface(Surface(surface))
                 player.playWhenReady = true
 
-                // Đặt vị trí và scale sau khi surface đã sẵn sàng
                 viewBinding.backgroundView2.post {
                     adjustTextureView()
                 }
@@ -78,9 +85,11 @@ class VideoPreviewActivity : BaseActivity<ActivityVideoPreviewBinding>() {
                 player.setVideoSurface(null)
                 return true
             }
+
             override fun onSurfaceTextureUpdated(surface: SurfaceTexture) {}
         }
     }
+
 
     private fun adjustTextureView() {
         // Tính toán scale từ sizeProgress (giống AnimationSettingActivity)
