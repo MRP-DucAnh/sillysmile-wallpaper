@@ -5,11 +5,13 @@ import android.view.ViewGroup
 import androidx.fragment.app.viewModels
 import com.afica.wallpaper.R
 import com.afica.wallpaper.base.fragment.BaseFragment
+import com.afica.wallpaper.component.main.ui.bottombarfragment.favorite.OnDeleteRequested
 import com.afica.wallpaper.component.main.ui.favoritepager.ViewPagerAdapter
 import com.afica.wallpaper.component.main.ui.historypager.doubletab.HistoryDoubleTabFragment
 import com.afica.wallpaper.component.main.ui.historypager.sillysmiletab.HistorySillySmileTabFragment
 import com.afica.wallpaper.component.main.ui.historypager.wallpapertab.HistoryWallpaperTabFragment
 import com.afica.wallpaper.databinding.FragmentHistoryBinding
+import com.afica.wallpaper.utils.handledoubleclick.setSafeOnClickListener
 import com.google.android.material.tabs.TabLayoutMediator
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -32,10 +34,16 @@ class HistoryFragment : BaseFragment<FragmentHistoryBinding>() {
 
     private fun setUpToolBar() {
         viewBinding.toolBar.tvTitle.text = getString(R.string.discoverwallpapers)
-        viewBinding.toolBar.btnRight.visibility = View.VISIBLE
+        viewBinding.toolBar.btnRight.visibility = View.GONE
         viewBinding.toolBar.btnRightImg.setImageResource(R.drawable.delete_ic)
-        viewBinding.toolBar.btnRight.setOnClickListener {
 
+        viewBinding.toolBar.btnRight.setSafeOnClickListener {
+            val currentItem = viewBinding.viewPagerId.currentItem
+            val fragmentTag = "f$currentItem"
+            val childFragment = childFragmentManager.findFragmentByTag(fragmentTag)
+            if (childFragment is OnDeleteRequested) {
+                childFragment.onDeleteClicked()
+            }
         }
 
 
@@ -56,6 +64,14 @@ class HistoryFragment : BaseFragment<FragmentHistoryBinding>() {
         TabLayoutMediator(viewBinding.tabLayoutId, viewBinding.viewPagerId) { tab, position ->
             tab.text = fragments[position].second
         }.attach()
+    }
+
+    fun setVisibilityDeleteIcon(onHold: Boolean){
+        if (onHold){
+            viewBinding.toolBar.btnRight.visibility = View.VISIBLE
+        }else{
+            viewBinding.toolBar.btnRight.visibility = View.GONE
+        }
     }
 
     private fun setupRecyclerView() {}

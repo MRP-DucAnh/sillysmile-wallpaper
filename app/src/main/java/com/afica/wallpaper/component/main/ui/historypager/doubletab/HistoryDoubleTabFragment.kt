@@ -13,8 +13,8 @@ import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.afica.wallpaper.R
 import com.afica.wallpaper.base.fragment.BaseFragment
-import com.afica.wallpaper.component.main.ui.bottombarfragment.favorite.FavoriteFragment
 import com.afica.wallpaper.component.main.ui.bottombarfragment.favorite.OnDeleteRequested
+import com.afica.wallpaper.component.main.ui.bottombarfragment.history.HistoryFragment
 import com.afica.wallpaper.component.main.ui.favoritepager.FavoriteDoubleTabAdapter
 import com.afica.wallpaper.component.main.ui.favoritepager.FavoriteDoubleTabViewModel
 import com.afica.wallpaper.component.main.ui.viewdoblewallpaper.ViewDoubleWallpaperActivity
@@ -61,7 +61,7 @@ class HistoryDoubleTabFragment : BaseFragment<FragmentHistoryDoubleTabBinding>()
         }
 
         wallpaperAdapter.onLongSelectionChanged = { isSelecting ->
-            (parentFragment as? FavoriteFragment)?.setVisibilityDeleteIcon(isSelecting)
+            (parentFragment as? HistoryFragment)?.setVisibilityDeleteIcon(isSelecting)
         }
 
     }
@@ -96,7 +96,7 @@ class HistoryDoubleTabFragment : BaseFragment<FragmentHistoryDoubleTabBinding>()
     override fun onPause() {
         super.onPause()
         wallpaperAdapter.toggleSelectionMode(false)
-        (parentFragment as? FavoriteFragment)?.setVisibilityDeleteIcon(false)
+        (parentFragment as? HistoryFragment)?.setVisibilityDeleteIcon(false)
     }
 
     override fun onDeleteClicked() {
@@ -114,13 +114,13 @@ class HistoryDoubleTabFragment : BaseFragment<FragmentHistoryDoubleTabBinding>()
 
                 // Tắt chế độ chọn
                 wallpaperAdapter.toggleSelectionMode(false)
-                (parentFragment as? FavoriteFragment)?.setVisibilityDeleteIcon(false)
+                (parentFragment as? HistoryFragment)?.setVisibilityDeleteIcon(false)
 
             },
             onCancel = {
                 // Tắt chế độ chọn nếu cancel
                 wallpaperAdapter.toggleSelectionMode(false)
-                (parentFragment as? FavoriteFragment)?.setVisibilityDeleteIcon(false)
+                (parentFragment as? HistoryFragment)?.setVisibilityDeleteIcon(false)
             }
         )
     }
