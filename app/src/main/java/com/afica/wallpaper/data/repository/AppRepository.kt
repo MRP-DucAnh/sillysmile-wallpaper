@@ -31,6 +31,9 @@ class AppRepository(
 
     suspend fun getUsedWallpapers(): List<WallpaperEntity> = wallpaperDao.getUsedWallpapers()
 
+    fun getUsedWallpapersFlow(): Flow<List<WallpaperEntity>> = wallpaperDao.getUsedWallpapersFlow()
+
+
     suspend fun insertWallpapers(wallpapers: List<WallpaperEntity>) = wallpaperDao.insertWallpapers(wallpapers)
 
     suspend fun deleteAllLikedWallpapers() = wallpaperDao.deleteAllLikedWallpapers()

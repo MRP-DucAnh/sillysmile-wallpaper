@@ -24,6 +24,9 @@ interface WallpaperDao {
     @Query("SELECT * FROM r_wallpapers WHERE liked = 1")
     fun getLikedWallpapersFlow(): Flow<List<WallpaperEntity>>
 
+    @Query("SELECT * FROM r_wallpapers WHERE isUsed = 1")
+    fun getUsedWallpapersFlow(): Flow<List<WallpaperEntity>>
+
     @Query("SELECT * FROM r_wallpapers")
     fun getAllWallpapersFlow(): Flow<List<WallpaperEntity>>
 

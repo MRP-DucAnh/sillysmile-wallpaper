@@ -19,6 +19,9 @@ import com.afica.wallpaper.base.activity.BaseActivity
 import com.afica.wallpaper.component.main.ui.fragment.viewwallpaper.ShowPagerAdapter
 import com.afica.wallpaper.component.main.ui.home.HomeActivity
 import com.afica.wallpaper.data.AppMemmory
+import com.afica.wallpaper.data.domain.DoubleWallpaperModel
+import com.afica.wallpaper.data.domain.LiveWallpaperModel
+import com.afica.wallpaper.data.domain.WallpaperModel
 import com.afica.wallpaper.databinding.ActivityShowWallpaperBinding
 import com.afica.wallpaper.utils.dialog.SuccessDialogFragment
 import com.afica.wallpaper.utils.handledoubleclick.setSafeOnClickListener
@@ -70,6 +73,24 @@ class ShowWallpaperActivity : BaseActivity<ActivityShowWallpaperBinding>() {
             goToPreview()
         }
 
+        viewBinding.likeButton.setSafeOnClickListener {
+            AppMemmory.currentWallpaper.liked.let { it -> AppMemmory.currentWallpaper.liked = !it }
+            updateLikeButtonView(AppMemmory.currentWallpaper, true)
+        }
+        updateLikeButtonView(AppMemmory.currentWallpaper)
+
+        viewBinding.viewPager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
+            override fun onPageSelected(position: Int) {
+                super.onPageSelected(position)
+                val currentItem = showPagerAdapter.getCurrentItem(position)
+                if (currentItem != null) {
+                    AppMemmory.currentWallpaper = currentItem
+                }
+                updateLikeButtonView(currentItem!!)
+            }
+        })
+
+
         dialogSuccessListener()
         setUpToolBar()
     }
@@ -78,7 +99,7 @@ class ShowWallpaperActivity : BaseActivity<ActivityShowWallpaperBinding>() {
         super.initData()
         when (AppMemmory.sourceWallpaper){
             "all" -> {
-                viewModel.loadImagesFromAssets(this)
+                viewModel.loadDataFromAssets(this)
             }
             "favorite" -> {
                 viewModel.loadWallpapersFavorite(this)
@@ -87,6 +108,7 @@ class ShowWallpaperActivity : BaseActivity<ActivityShowWallpaperBinding>() {
                 viewModel.loadWallpapersHistory(this)
             }
         }
+//        viewModel.loadDataFromAssets(this)
 
     }
 
@@ -225,6 +247,18 @@ class ShowWallpaperActivity : BaseActivity<ActivityShowWallpaperBinding>() {
 
     private fun shareAssetImg(){
 
+    }
+
+    private fun updateLikeButtonView(wallpaper: WallpaperModel, onLikeClicked: Boolean = false){
+        val isLiked = wallpaper.liked
+        if (isLiked){
+            viewBinding.likeButton.setBackgroundResource(R.drawable.bg_pink_btn)
+        }else{
+            viewBinding.likeButton.setBackgroundResource(R.drawable.bg_dark_btn)
+        }
+        if (onLikeClicked){
+            viewModel.toggleLike(wallpaper)
+        }
     }
 }
 

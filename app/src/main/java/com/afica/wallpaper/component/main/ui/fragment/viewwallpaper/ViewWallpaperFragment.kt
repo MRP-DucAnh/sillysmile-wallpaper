@@ -16,6 +16,7 @@ import com.afica.wallpaper.component.main.ui.bottombarfragment.home.HomeViewMode
 import com.afica.wallpaper.component.main.ui.home.HomeActivity
 import com.afica.wallpaper.component.main.ui.viewwallpaperactivity.SetAsBottomDialogFragment
 import com.afica.wallpaper.data.AppMemmory
+import com.afica.wallpaper.data.domain.WallpaperModel
 import com.afica.wallpaper.databinding.FragmentViewWallpaperBinding
 import com.afica.wallpaper.utils.dialog.SuccessDialogFragment
 
@@ -61,6 +62,24 @@ class ViewWallpaperFragment : BaseFragment<FragmentViewWallpaperBinding>() {
             goToPreview()
         }
 
+        viewBinding.viewPager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
+            override fun onPageSelected(position: Int) {
+                super.onPageSelected(position)
+                val currentItem = showPagerAdapter.getCurrentItem(position)
+                if (currentItem != null) {
+                    AppMemmory.currentWallpaper = currentItem
+                }
+                updateLikeButtonView(currentItem!!)
+            }
+        })
+
+        updateLikeButtonView(AppMemmory.currentWallpaper)
+
+        viewBinding.likeButton.setSafeOnClickListener {
+            AppMemmory.currentWallpaper.liked.let { it -> AppMemmory.currentWallpaper.liked = !it }
+            updateLikeButtonView(AppMemmory.currentWallpaper, true)
+        }
+
         dialogSuccessListener()
         setUpToolBar()
     }
@@ -88,6 +107,12 @@ class ViewWallpaperFragment : BaseFragment<FragmentViewWallpaperBinding>() {
         viewBinding.toolBar.btnRightImg.setImageResource(R.drawable.ic_share)
     }
 
+    override fun initData() {
+        super.initData()
+        viewModel.loadDataFromAssets(requireContext())
+
+    }
+
     override fun initObserver() {
         super.initObserver()
         viewModel.wallpapers.observe(this) { wallpaper ->
@@ -96,8 +121,13 @@ class ViewWallpaperFragment : BaseFragment<FragmentViewWallpaperBinding>() {
             }
 
             viewBinding.viewPager.adapter = showPagerAdapter
-            viewBinding.viewPager.setCurrentItem(AppMemmory.currentWallpapersPos, false)
-        }
+            val currentWallpaper = AppMemmory.currentWallpaper
+            val currentIndex = wallpaper.indexOfFirst { it.path == currentWallpaper?.path }
+
+            // Nếu tìm thấy thì set vị trí, ngược lại giữ nguyên
+            if (currentIndex != -1) {
+                viewBinding.viewPager.setCurrentItem(currentIndex, false)
+            }        }
 
         lifecycleScope.launch {
             viewModel.setWallpaperEvent.collect { type ->
@@ -192,6 +222,18 @@ class ViewWallpaperFragment : BaseFragment<FragmentViewWallpaperBinding>() {
 
     private fun shareAssetImg(){
 
+    }
+
+    private fun updateLikeButtonView(wallpaper: WallpaperModel, onLikeClicked: Boolean = false){
+        val isLiked = wallpaper.liked
+        if (isLiked){
+            viewBinding.likeButton.setBackgroundResource(R.drawable.bg_pink_btn)
+        }else{
+            viewBinding.likeButton.setBackgroundResource(R.drawable.bg_dark_btn)
+        }
+        if (onLikeClicked){
+            viewModel.toggleLike(wallpaper)
+        }
     }
 
 }

@@ -5,16 +5,31 @@ import android.content.res.AssetManager
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.afica.wallpaper.base.viewmodel.BaseViewModel
 import com.afica.wallpaper.data.domain.DoubleWallpaperModel
 import com.afica.wallpaper.data.domain.LiveWallpaperModel
 import com.afica.wallpaper.data.domain.WallpaperModel
+import com.afica.wallpaper.domain.usecase.UseCaseFlow
+import com.afica.wallpaper.domain.usecase.favorite.LoadFavoriteWallpapersUseCase
+import com.afica.wallpaper.domain.usecase.history.LoadHistoryWallpapersUseCase
+import com.afica.wallpaper.domain.usecase.loadall.LoadAllSillySmileUseCase
+import com.afica.wallpaper.domain.usecase.loadall.LoadAllWallpaperUseCase
+import com.afica.wallpaper.domain.usecase.togglelike.ToggleLikeDoubleWallpaperUseCase
+import com.afica.wallpaper.domain.usecase.togglelike.ToggleLikeWallpaperUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 @HiltViewModel
-class WallpaperViewModel @Inject constructor(): BaseViewModel() {
+class WallpaperViewModel @Inject constructor(
+    private val toggleLikeUseCase: ToggleLikeWallpaperUseCase,
+    private val loadData: LoadAllWallpaperUseCase,
+    private val loadFavoriteData: LoadFavoriteWallpapersUseCase,
+    private val loadHistoryData: LoadHistoryWallpapersUseCase
+
+): BaseViewModel() {
 
     private val _wallpapers = MutableLiveData<List<WallpaperModel>>()
     val wallpapers: LiveData<List<WallpaperModel>> get() = _wallpapers
@@ -32,6 +47,8 @@ class WallpaperViewModel @Inject constructor(): BaseViewModel() {
     suspend fun setWallpaper(type: Int) {
         _setWallpaperEvent.emit(type)
     }
+
+
 
     companion object {
         const val HOME_SCREEN = 1
@@ -71,16 +88,28 @@ class WallpaperViewModel @Inject constructor(): BaseViewModel() {
         showLoading(false)
     }
 
-    fun loadWallpapersHome(context: Context){
-
+    fun loadDataFromAssets(context: Context) {
+        viewModelScope.launch {
+            loadData.execute(LoadAllWallpaperUseCase.Params(context)).collect { wallpapers ->
+                _wallpapers.value = wallpapers
+            }
+        }
     }
 
     fun loadWallpapersFavorite(context: Context){
-
+        viewModelScope.launch {
+            loadFavoriteData.execute(UseCaseFlow.Param()).collect { wallpapers ->
+                _wallpapers.value = wallpapers
+            }
+        }
     }
 
     fun loadWallpapersHistory(context: Context){
-
+        viewModelScope.launch {
+            loadHistoryData.execute(UseCaseFlow.Param()).collect { wallpapers ->
+                _wallpapers.value = wallpapers
+            }
+        }
     }
 
 
@@ -142,6 +171,12 @@ class WallpaperViewModel @Inject constructor(): BaseViewModel() {
         val regex = "\\((\\d+)\\)".toRegex()
         val match = regex.find(fileName)
         return match?.groupValues?.get(1)?.toIntOrNull() ?: 0
+    }
+
+    fun toggleLike(model: WallpaperModel) {
+        viewModelScope.launch {
+            toggleLikeUseCase.execute(model)
+        }
     }
 
 }

@@ -20,8 +20,10 @@ import com.afica.wallpaper.component.main.ui.viewwallpaperactivity.ShowWallpaper
 import com.afica.wallpaper.data.AppMemmory
 import com.afica.wallpaper.databinding.ActivitySeeMoreSillyBinding
 import com.afica.wallpaper.utils.handledoubleclick.setSafeOnClickListener
+import dagger.hilt.android.AndroidEntryPoint
 import kotlin.getValue
 
+@AndroidEntryPoint
 class SeeMoreSillyActivity : BaseActivity<ActivitySeeMoreSillyBinding>() {
 
     private val viewModel: SeeMoreSillyViewModel by viewModels()

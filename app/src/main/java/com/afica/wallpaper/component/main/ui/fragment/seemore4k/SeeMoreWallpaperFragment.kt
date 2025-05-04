@@ -16,9 +16,10 @@ import com.afica.wallpaper.databinding.FragmentSeeMoreWallpaperBinding
 import com.afica.wallpaper.utils.dpToPx
 import com.afica.wallpaper.utils.handledoubleclick.setSafeOnClickListener
 import com.google.android.material.tabs.TabLayout
+import dagger.hilt.android.AndroidEntryPoint
 import kotlin.getValue
 
-
+@AndroidEntryPoint
 class SeeMoreWallpaperFragment : BaseFragment<FragmentSeeMoreWallpaperBinding>() {
 
     private val viewModel: SeeMoreWallpaperViewModel by viewModels()

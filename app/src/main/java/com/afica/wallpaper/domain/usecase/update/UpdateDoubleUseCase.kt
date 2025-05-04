@@ -1,4 +1,4 @@
-package com.afica.wallpaper.domain.usecase.history
+package com.afica.wallpaper.domain.usecase.update
 
 import com.afica.wallpaper.data.domain.DoubleWallpaperModel
 import com.afica.wallpaper.data.mappers.toEntity

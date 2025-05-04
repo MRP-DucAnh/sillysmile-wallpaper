@@ -11,8 +11,10 @@ import com.afica.wallpaper.data.domain.LiveWallpaperModel
 import com.afica.wallpaper.data.domain.WallpaperModel
 import com.afica.wallpaper.domain.usecase.UseCaseFlow
 import com.afica.wallpaper.domain.usecase.favorite.LoadFavoriteDoubleUseCase
+import com.afica.wallpaper.domain.usecase.loadall.LoadAllWallpaperUseCase
 import com.afica.wallpaper.domain.usecase.loaddatahome.LoadHomeDoubleUseCase
 import com.afica.wallpaper.domain.usecase.loaddatahome.LoadHomeDoubleUseCase.Params
+import com.afica.wallpaper.domain.usecase.togglelike.ToggleLikeWallpaperUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
@@ -22,7 +24,8 @@ import javax.inject.Inject
 @HiltViewModel
 class HomeViewModel  @Inject constructor(
     private val loadDoubleData: LoadHomeDoubleUseCase,
-
+    private val loadData: LoadAllWallpaperUseCase,
+    private val toggleLikeUseCase: ToggleLikeWallpaperUseCase
 ): BaseViewModel() {
 
     private val _wallpapers = MutableLiveData<List<WallpaperModel>>()
@@ -187,5 +190,18 @@ class HomeViewModel  @Inject constructor(
         }
     }
 
+    fun toggleLike(model: WallpaperModel) {
+        viewModelScope.launch {
+            toggleLikeUseCase.execute(model)
+        }
+    }
+
+    fun loadDataFromAssets(context: Context) {
+        viewModelScope.launch {
+            loadData.execute(LoadAllWallpaperUseCase.Params(context)).collect { wallpapers ->
+                _wallpapers.value = wallpapers
+            }
+        }
+    }
 
 }

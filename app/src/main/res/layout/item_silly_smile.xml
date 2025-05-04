@@ -21,18 +21,6 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent">
 
-            <androidx.appcompat.widget.AppCompatRadioButton
-                android:id="@+id/selectHomeScreen"
-                android:layout_width="@dimen/size30"
-                android:layout_height="@dimen/size30"
-                android:layout_marginEnd="@dimen/size10"
-                android:checked="false"
-                android:clickable="false"
-                android:layout_gravity="center"
-                android:visibility="visible"
-                android:buttonTint="@color/radio_button_tint"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
             <ImageView
                 android:id="@+id/imgWallpaper"
                 android:layout_width="match_parent"
@@ -45,6 +33,18 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 />
 
+            <androidx.appcompat.widget.AppCompatRadioButton
+                android:id="@+id/isSelected"
+                android:layout_width="@dimen/size30"
+                android:layout_height="@dimen/size30"
+                android:layout_margin="12dp"
+                android:checked="false"
+                android:clickable="false"
+                android:layout_gravity="center"
+
+                android:buttonTint="@color/radio_button_tint_delete"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
         </androidx.constraintlayout.widget.ConstraintLayout>
 
     </com.google.android.material.card.MaterialCardView>

@@ -160,6 +160,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
     private fun setupListeners() {
         wallpaperAdapter.onClick = { wallpaper ->
             AppMemmory.currentWallpaper = wallpaper
+            AppMemmory.sourceWallpaper = "all"
             findNavController().navigate(R.id.action_homeFragment_to_viewWallpaperFragment)
 
             AppMemmory.currentWallpapersPos = wallpaperAdapter.getItemPosition(wallpaper)

@@ -7,7 +7,7 @@ import com.afica.wallpaper.base.viewmodel.BaseViewModel
 import com.afica.wallpaper.data.domain.DoubleWallpaperModel
 import com.afica.wallpaper.domain.usecase.UseCaseFlow
 import com.afica.wallpaper.domain.usecase.favorite.LoadFavoriteDoubleUseCase
-import com.afica.wallpaper.domain.usecase.history.UpdateDoubleUseCase
+import com.afica.wallpaper.domain.usecase.update.UpdateDoubleUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject
