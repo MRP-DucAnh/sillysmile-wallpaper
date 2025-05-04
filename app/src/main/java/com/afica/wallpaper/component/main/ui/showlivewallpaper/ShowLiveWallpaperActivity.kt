@@ -3,6 +3,7 @@ package com.afica.wallpaper.component.main.ui.showlivewallpaper
 import android.app.WallpaperManager
 import android.content.Intent
 import android.content.res.ColorStateList
+import android.net.Uri
 
 import android.util.Log
 import android.view.View
@@ -23,6 +24,7 @@ import com.afica.wallpaper.data.domain.DoubleWallpaperModel
 import com.afica.wallpaper.data.domain.LiveWallpaperModel
 import com.afica.wallpaper.databinding.ActivityShowLiveWallpaperBinding
 import com.afica.wallpaper.utils.handledoubleclick.setSafeOnClickListener
+import com.afica.wallpaper.utils.sharevideo.VideoUtils
 import com.afica.wallpaper.utils.wallpaperhelper.VideoLiveWallpaperService
 
 import dagger.hilt.android.AndroidEntryPoint
@@ -117,7 +119,26 @@ class ShowLiveWallpaperActivity : BaseActivity<ActivityShowLiveWallpaperBinding>
             updateLikeButtonView(AppMemmory.currentLiveWallpaper,true )
 
         }
+
+        viewBinding.toolBar.btnRight.setSafeOnClickListener {
+            shareVideo()
+
+        }
     }
+
+    private fun shareVideo() {
+        val currentVideoPath = AppMemmory.currentLiveWallpaper.path
+
+        if (currentVideoPath.startsWith("file://") || currentVideoPath.startsWith("content://")) {
+            // Trường hợp file hoặc Uri
+            val uri = Uri.parse(currentVideoPath)
+            VideoUtils.shareVideo(this, uri)
+        } else {
+            // Giả định là file trong assets (tên file)
+            VideoUtils.shareAssetVideo(this, currentVideoPath)
+        }
+    }
+
 
     private fun updateLikeButtonView(wallpaper: LiveWallpaperModel, onLikeClicked: Boolean = false){
         val isLiked = wallpaper.liked
