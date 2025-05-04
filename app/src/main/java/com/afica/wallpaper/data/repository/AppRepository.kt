@@ -77,6 +77,10 @@ class AppRepository(
         entityList -> entityList.map { it.toModel() }
     }
 
+    fun getUsedDoubleWallpapersFlow():  Flow<List<DoubleWallpaperModel>> = doubleWallpaperDao.getUsedDoubleWallpapersFlow().map {
+            entityList -> entityList.map { it.toModel() }
+    }
+
     fun getAllDoubleWallpapersFlow():  Flow<List<DoubleWallpaperModel>> = doubleWallpaperDao.getAllDoubleWallpapersFlow().map {
             entityList -> entityList.map { it.toModel() }
     }
