@@ -64,10 +64,16 @@ class ShowWallpaperActivity : BaseActivity<ActivityShowWallpaperBinding>() {
             setPageTransformer(OffsetPageTransformer(8)) // Điều chỉnh khoảng cách
         }
 
+
         viewBinding.setWallpaperButton.setSafeOnClickListener {
-            dialog = SetAsBottomDialogFragment()
+            dialog = SetAsBottomDialogFragment { option ->
+                lifecycleScope.launch {
+                    viewModel.setWallpaper(option)  // Gọi ViewModel từ đây
+                }
+            }
             dialog.show(supportFragmentManager, "tag")
         }
+
 
         viewBinding.previewButton.setSafeOnClickListener {
             goToPreview()

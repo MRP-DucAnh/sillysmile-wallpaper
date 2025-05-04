@@ -54,9 +54,14 @@ class ViewWallpaperFragment : BaseFragment<FragmentViewWallpaperBinding>() {
         }
 
         viewBinding.setWallpaperButton.setSafeOnClickListener {
-            dialog = SetAsBottomDialogFragment()
+            dialog = SetAsBottomDialogFragment { option ->
+                lifecycleScope.launch {
+                    viewModel.setWallpaper(option)  // Gọi ViewModel từ đây
+                }
+            }
             dialog.show(parentFragmentManager, "tag")
         }
+
 
         viewBinding.previewButton.setSafeOnClickListener {
             goToPreview()

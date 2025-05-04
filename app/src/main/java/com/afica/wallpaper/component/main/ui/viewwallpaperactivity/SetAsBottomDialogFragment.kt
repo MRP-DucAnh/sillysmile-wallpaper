@@ -21,11 +21,11 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
-class SetAsBottomDialogFragment : BottomSheetDialogFragment() {
+class SetAsBottomDialogFragment(private val onApply: (Int) -> Unit)
+    : BottomSheetDialogFragment() {
 
     private var _binding: FragmentSetAsBottomDialogBinding? = null
     private val binding get() = _binding!!
-    private val viewModel: HomeViewModel by viewModels({ requireActivity() }) // Dùng chung ViewModel với Activity
     private var selectedOption: Int? = null
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
@@ -90,10 +90,8 @@ class SetAsBottomDialogFragment : BottomSheetDialogFragment() {
 
         binding.applyBtn.setOnClickListener {
             selectedOption?.let { option ->
-                lifecycleScope.launch {
-                    viewModel.setWallpaper(option)
+                    onApply(option)  // Gọi callback thay vì ViewModel
                     dismiss()
-                }
             } ?: Toast.makeText(requireContext(), "Hãy chọn vị trí cần đặt hình nền!", Toast.LENGTH_SHORT).show()
         }
 
