@@ -79,6 +79,8 @@ class ViewDoubleWallpaperActivity : BaseActivity<ActivityViewDoubleWallpaperBind
                 }
             }
 
+            viewModel.updateDoubleWallpapers(listOf(currentDoubleWallpaper))
+
         }
 
         viewBinding.likeButton.setSafeOnClickListener {
