@@ -154,4 +154,49 @@ object ImageUtils {
         val file = File(path)
         return FileProvider.getUriForFile(context, "${context.packageName}.provider", file)
     }
+
+
+    // Chia sẻ nhiều ảnh
+    suspend fun shareMultipleImages(context: Context, bitmaps: List<Bitmap>) {
+        withContext(Dispatchers.IO) {
+            try {
+                val imageUris = bitmaps.mapIndexedNotNull { index, bitmap ->
+                    try {
+                        val file = File(context.cacheDir, "shared_wallpaper_$index.jpg")
+                        FileOutputStream(file).use { outputStream ->
+                            bitmap.compress(Bitmap.CompressFormat.JPEG, 100, outputStream)
+                        }
+                        FileProvider.getUriForFile(context, "${context.packageName}.provider", file)
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                        null
+                    }
+                }
+
+                if (imageUris.isEmpty()) {
+                    withContext(Dispatchers.Main) {
+                        Toast.makeText(context, "Failed to save images", Toast.LENGTH_SHORT).show()
+                    }
+                    return@withContext
+                }
+
+                val shareIntent = Intent(Intent.ACTION_SEND_MULTIPLE).apply {
+                    type = "image/*"
+                    putParcelableArrayListExtra(Intent.EXTRA_STREAM, ArrayList(imageUris))
+                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                }
+
+                withContext(Dispatchers.Main) {
+                    context.startActivity(Intent.createChooser(shareIntent, "Share wallpapers via"))
+                }
+
+            } catch (e: Exception) {
+                e.printStackTrace()
+                withContext(Dispatchers.Main) {
+                    Toast.makeText(context, "Error sharing images", Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+    }
+
 }

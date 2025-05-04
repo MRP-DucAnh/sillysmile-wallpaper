@@ -227,9 +227,23 @@ class ViewWallpaperFragment : BaseFragment<FragmentViewWallpaperBinding>() {
 
     }
 
-    private fun shareAssetImg(){
+    private fun shareAssetImg() {
+        val wallpaper = AppMemmory.currentWallpaper
+        if (wallpaper == null) {
+            Toast.makeText(requireContext(), "Wallpaper not found", Toast.LENGTH_SHORT).show()
+            return
+        }
 
+        lifecycleScope.launch {
+            val bitmap = ImageUtils.downloadBitmap(requireContext(), wallpaper.path)
+            if (bitmap != null) {
+                ImageUtils.shareImage(requireContext(), bitmap)
+            } else {
+                Toast.makeText(requireContext(), "Failed to load image", Toast.LENGTH_SHORT).show()
+            }
+        }
     }
+
 
     private fun updateLikeButtonView(wallpaper: WallpaperModel, onLikeClicked: Boolean = false){
         val isLiked = wallpaper.liked

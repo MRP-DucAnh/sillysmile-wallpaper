@@ -2,6 +2,7 @@ package com.afica.wallpaper.component.main.ui.viewdoblewallpaper
 
 import android.app.Dialog
 import android.app.WallpaperManager
+import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.os.Bundle
@@ -129,7 +130,7 @@ class ViewDoubleWallpaperActivity : BaseActivity<ActivityViewDoubleWallpaperBind
             toolBar.btnRight.visibility = View.VISIBLE
             toolBar.btnRightImg.setImageResource(R.drawable.ic_share)
             toolBar.btnRight.setSafeOnClickListener {
-                shareDoubleWallpaper()
+                shareDoubleWallpaper(this@ViewDoubleWallpaperActivity)
             }
         }
 
@@ -215,9 +216,23 @@ class ViewDoubleWallpaperActivity : BaseActivity<ActivityViewDoubleWallpaperBind
             .into(imageView)
     }
 
-    private fun shareDoubleWallpaper() {
+    private fun shareDoubleWallpaper(context: Context) {
+        val doubleWallpaper = AppMemmory.currentDoubleWallpaper
+        val firstPath = doubleWallpaper.lockScreenPath
+        val secondPath = doubleWallpaper.homeScreenPath
 
+        lifecycleScope.launch {
+            val bitmap1 = ImageUtils.downloadBitmap(context, firstPath)
+            val bitmap2 = ImageUtils.downloadBitmap(context, secondPath)
+
+            if (bitmap1 != null && bitmap2 != null) {
+                ImageUtils.shareMultipleImages(context, listOf(bitmap1, bitmap2))
+            } else {
+                Toast.makeText(context, "Failed to load one or both images", Toast.LENGTH_SHORT).show()
+            }
+        }
     }
+
 
     private fun dialogSuccessListener(){
         //lắng nghe sự kiện người dùng nhấn quay về home

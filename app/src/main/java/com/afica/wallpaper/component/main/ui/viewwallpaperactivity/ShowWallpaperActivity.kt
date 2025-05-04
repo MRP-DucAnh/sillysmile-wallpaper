@@ -252,8 +252,21 @@ class ShowWallpaperActivity : BaseActivity<ActivityShowWallpaperBinding>() {
 
     }
 
-    private fun shareAssetImg(){
+    private fun shareAssetImg() {
+        val wallpaper = AppMemmory.currentWallpaper
+        if (wallpaper == null) {
+            Toast.makeText(this, "Wallpaper not found", Toast.LENGTH_SHORT).show()
+            return
+        }
 
+        lifecycleScope.launch {
+            val bitmap = ImageUtils.downloadBitmap(this@ShowWallpaperActivity, wallpaper.path)
+            if (bitmap != null) {
+                ImageUtils.shareImage(this@ShowWallpaperActivity, bitmap)
+            } else {
+                Toast.makeText(this@ShowWallpaperActivity, "Failed to load image", Toast.LENGTH_SHORT).show()
+            }
+        }
     }
 
     private fun updateLikeButtonView(wallpaper: WallpaperModel, onLikeClicked: Boolean = false){
