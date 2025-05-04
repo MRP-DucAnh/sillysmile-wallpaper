@@ -17,6 +17,7 @@ import com.afica.wallpaper.domain.usecase.loadall.LoadAllSillySmileUseCase
 import com.afica.wallpaper.domain.usecase.loadall.LoadAllWallpaperUseCase
 import com.afica.wallpaper.domain.usecase.togglelike.ToggleLikeDoubleWallpaperUseCase
 import com.afica.wallpaper.domain.usecase.togglelike.ToggleLikeWallpaperUseCase
+import com.afica.wallpaper.domain.usecase.update.UpdateWallpaperUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
@@ -27,7 +28,8 @@ class WallpaperViewModel @Inject constructor(
     private val toggleLikeUseCase: ToggleLikeWallpaperUseCase,
     private val loadData: LoadAllWallpaperUseCase,
     private val loadFavoriteData: LoadFavoriteWallpapersUseCase,
-    private val loadHistoryData: LoadHistoryWallpapersUseCase
+    private val loadHistoryData: LoadHistoryWallpapersUseCase,
+    val updateData: UpdateWallpaperUseCase
 
 ): BaseViewModel() {
 
@@ -177,6 +179,20 @@ class WallpaperViewModel @Inject constructor(
         viewModelScope.launch {
             toggleLikeUseCase.execute(model)
         }
+    }
+
+    fun updateWallpapers(deletedItems: List<WallpaperModel>) {
+        deletedItems.forEach { item ->
+            item.isUsed = true
+        }
+
+        viewModelScope.launch {
+            deletedItems.forEach { item ->
+                updateData.execute(item)
+            }
+
+        }
+
     }
 
 }

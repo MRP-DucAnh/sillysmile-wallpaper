@@ -156,6 +156,8 @@ class ViewWallpaperFragment : BaseFragment<FragmentViewWallpaperBinding>() {
                         object : WallpaperHelper.WallpaperCallback {
                             override fun onSuccess() {
                                 showDialogSuccess()
+                                viewModel.updateWallpapers(listOf(AppMemmory.currentWallpaper))
+
                             }
 
                             override fun onFailure(e: Exception?) {

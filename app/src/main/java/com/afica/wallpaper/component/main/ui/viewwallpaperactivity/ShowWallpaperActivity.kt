@@ -181,6 +181,7 @@ class ShowWallpaperActivity : BaseActivity<ActivityShowWallpaperBinding>() {
                         object : WallpaperHelper.WallpaperCallback {
                             override fun onSuccess() {
                                 showDialogSuccess()
+                                viewModel.updateWallpapers(listOf(AppMemmory.currentWallpaper))
                             }
 
                             override fun onFailure(e: Exception?) {

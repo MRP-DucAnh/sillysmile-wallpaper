@@ -13,7 +13,7 @@ class LoadHistoryWallpapersUseCase @Inject constructor(
 ) : UseCaseFlow<UseCaseFlow.Param, List<WallpaperModel>>() {
 
     override fun execute(param: Param): Flow<List<WallpaperModel>> {
-        return repository.getLikedWallpapersFlow()
+        return repository.getUsedWallpapersFlow()
             .map { list -> list.map { it.toModel() } }
     }
 }
