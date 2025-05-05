@@ -12,6 +12,7 @@ plugins {
     id("kotlin-kapt")
 //    id("com.google.gms.google-services")
     id("com.google.firebase.crashlytics")
+    id("com.google.gms.google-services")
 //    id("com.google.gms.google-services")
 }
 
@@ -24,7 +25,7 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.afica.sillysmile"
+        applicationId = "com.soraso.silly.smile.live.wallpaper"
         minSdk = 26
         targetSdk = 35
         versionCode = 1
@@ -295,4 +296,6 @@ dependencies {
     implementation("com.google.android.material:material:1.12.0")
     implementation("androidx.activity:activity:1.10.1")
     implementation("androidx.constraintlayout:constraintlayout:2.2.1")
+    implementation("com.google.firebase:firebase-analytics:22.4.0")
+    implementation("com.google.firebase:firebase-crashlytics:19.4.3")
 }
