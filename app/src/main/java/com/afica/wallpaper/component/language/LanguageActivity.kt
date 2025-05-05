@@ -74,7 +74,7 @@ class LanguageActivity : BaseActivity<ActivityLanguageBinding>() {
                 if (!spManager.hasChosenLanguage()) {
                     startActivity(Intent(this, OnboardActivity::class.java))
                 } else {
-                    MainActivity.startNewTask(this@LanguageActivity)
+                    HomeActivity.startNewTask(this@LanguageActivity)
                 }
             }else{
                 showToast(resources.getString(R.string.select_language_error))

@@ -1,65 +1,119 @@
 <resources>
     <string name="app_name" translatable="false">Wallpaper</string>
 
-    <string name="english" translatable="false">Tiếng Anh</string>
-    <string name="vietnamese" translatable="false">Tiếng Việt</string>
-    <string name="hindi" translatable="false">Tiếng Hindi</string>
-    <string name="spanish" translatable="false">Tiếng Tây Ban Nha</string>
-    <string name="french" translatable="false">Tiếng Pháp</string>
-    <string name="portuguese" translatable="false">Tiếng Bồ Đào Nha</string>
+    <string name="english">Tiếng Anh</string>
+    <string name="vietnamese">Tiếng Việt</string>
+    <string name="hindi">Tiếng Hindi</string>
+    <string name="spanish">Tiếng Tây Ban Nha</string>
+    <string name="french">Tiếng Pháp</string>
+    <string name="portuguese">Tiếng Bồ Đào Nha</string>
+    <string name="korean">Tiếng Hàn</string>
+    <string name="japan">Nhật Bản</string>
     <string name="search">Tìm kiếm</string>
     <string name="language">Ngôn ngữ</string>
 
+    <string name="loading_ads">Đang tải quảng cáo…</string>
+
+    <!--system-->
+    <string name="network_error_message">Không có kết nối mạng, vui lòng thử lại!</string>
+    <string name="network_error">Lỗi mạng</string>
+    <string name="try_again">Thử lại</string>
+    <string name="confirm_exit">Bạn có muốn thoát không?</string>
+    <string name="exit">Thoát</string>
+    <string name="contain_ads">Hành động này có thể chứa quảng cáo</string>
+    <string name="select_language_error">Vui lòng chọn ngôn ngữ</string>
+
+    <!--    Tittle Tool bars-->
     <string name="toolbar_title_settings">Cài đặt</string>
 
     <!-- Onboarding Titles -->
-    <string name="onboard_title_1">Nhập hình nền</string>
-    <string name="onboard_title_2">Hình nền đôi</string>
-    <string name="onboard_title_3">Xem trước và đặt hình nền</string>
+    <string name="onboard_title_1">Hình nền nụ cười ngớ ngẩn</string>
+    <string name="onboard_title_2">Hình nền đa dạng</string>
+    <string name="onboard_title_3">Hình nền đôi</string>
 
     <!-- Onboarding Descriptions -->
-    <string name="onboard_desc_1">Chọn hình nền yêu thích của bạn</string>
-    <string name="onboard_desc_2">Hình nền độc đáo cho màn hình chính và màn hình khóa</string>
-    <string name="onboard_desc_3">Xem trước và đặt hình nền yêu thích của bạn</string>
+    <string name="onboard_desc_1">Khám phá nhiều hình nền nụ cười để làm sáng màn hình của bạn!</string>
+    <string name="onboard_desc_2">Nhiều thể loại và phong cách hình nền để bạn lựa chọn và sử dụng.</string>
+    <string name="onboard_desc_3">Hình nền đôi độc đáo cho điện thoại của bạn</string>
 
-
+    <!-- Onboarding Button Texts -->
     <string name="onboard_btn_next">Tiếp theo</string>
     <string name="onboard_btn_start">Bắt đầu</string>
 
+    <!--    Settings Screen-->
     <string name="setting_language">Ngôn ngữ</string>
-    <string name="setting_ratingus">Đánh giá ứng dụng</string>
-    <string name="setting_privacy">Cài đặt quyền riêng tư</string>
+    <string name="setting_ratingus">Đánh giá chúng tôi</string>
+    <string name="setting_privacy">Cài đặt riêng tư</string>
     <string name="setting_shareapp">Chia sẻ ứng dụng</string>
-    <string name="setting_terms">Điều khoản dịch vụ</string>
+    <string name="setting_terms">Điều khoản và dịch vụ</string>
+    <string name="hello_blank_fragment">Xin chào fragment trống</string>
 
-    <string name="hello_blank_fragment">Xin chào, đây là fragment trống</string>
-
+    <!--    bottom dialog set as-->
     <string name="dialog_setas">Đặt làm:</string>
     <string name="dialog_home">Màn hình chính</string>
     <string name="dialog_lock">Màn hình khóa</string>
     <string name="dialog_both">Màn hình chính và màn hình khóa</string>
 
+    <!--    preview-->
     <string name="apply">Áp dụng</string>
     <string name="preview">Xem trước</string>
     <string name="setas">Đặt làm</string>
 
+    <!--    home-->
     <string name="importwall">Nhập hình nền</string>
     <string name="importlive">Nhập hình nền động</string>
 
-    <string name="thanks_for_rating">Cảm ơn bạn đã đánh giá! Chúng tôi rất trân trọng phản hồi của bạn.</string>
+    <!--dialog-->
+    <string name="thanks_for_rating">Cảm ơn bạn đã đánh giá! Chúng tôi trân trọng phản hồi của bạn.</string>
+    <string name="please_select_rating">Vui lòng chọn đánh giá trước khi gửi</string>
     <string name="choose_one">Chọn một</string>
-    <string name="dialog_rating_title">Chúng tôi rất mong bạn có thể đánh giá ứng dụng.</string>
+    <string name="dialog_rating_title">Bạn đánh giá trải nghiệm ứng dụng của chúng tôi như thế nào?</string>
 
+    <!-- Dialog Warning -->
     <string name="dialog_button_cancel">Hủy</string>
-    <string name="dialog_button_go_setting">Đi tới cài đặt</string>
+    <string name="dialog_button_go_setting">Đến cài đặt</string>
 
+    <!--    ShowLiveWallpaperActivity-->
     <string name="path_empty">Đường dẫn video trống</string>
-    <string name="wallpaper_description">Xem trước tùy chỉnh</string>
+    <string name="wallpaper_description">xem trước tùy chỉnh</string>
 
+    <!-- Dialog titles and descriptions -->
     <string name="dialog_title_permission_denied">Quyền bị từ chối</string>
-    <string name="dialog_description_permission_denied">Ứng dụng yêu cầu quyền này để hoạt động bình thường. Vui lòng cấp quyền trong cài đặt.</string>
+    <string name="dialog_description_permission_denied">Ứng dụng yêu cầu quyền này để hoạt động chính xác. Vui lòng cấp quyền trong cài đặt.</string>
     <string name="dialog_title_permission_rationale">Yêu cầu quyền</string>
-    <string name="dialog_description_permission_rationale">Quyền này là cần thiết để ứng dụng hoạt động đúng. Bạn có muốn cho phép không?</string>
+    <string name="dialog_description_permission_rationale">Quyền này là cần thiết để ứng dụng hoạt động chính xác. Bạn có muốn cho phép không?</string>
 
+    <!--    language activity-->
     <string name="tv_done">Xong</string>
+    <string name="size">Kích thước</string>
+    <string name="animationsetting">Cài đặt hoạt ảnh</string>
+    <string name="home">Trang chủ</string>
+    <string name="favorite">Yêu thích</string>
+    <string name="history">Lịch sử</string>
+    <string name="discoverwallpapers">Khám phá hình nền</string>
+    <string name="seemore">Xem thêm</string>
+    <string name="sillysmile">Nụ cười ngớ ngẩn</string>
+    <string name="fkwallpaper">Hình nền 4K</string>
+    <string name="doublewallpaper">Hình nền đôi</string>
+    <string name="favoritewallpaper">Hình nền yêu thích</string>
+    <string name="lockscreen">Màn hình khóa</string>
+    <string name="viewdoublewallpaper">Xem hình nền đôi</string>
+    <string name="homescreen">Màn hình chính</string>
+    <string name="viewwallpaper">Xem hình nền</string>
+
+    <string name="set_home_wallpaper_success">Áp dụng hình nền màn hình chính thành công.</string>
+    <string name="set_home_wallpaper_failed">Áp dụng hình nền màn hình chính thất bại.</string>
+    <string name="set_lock_wallpaper_success">Áp dụng hình nền màn hình khóa thành công.</string>
+    <string name="set_lock_wallpaper_failed">Áp dụng hình nền màn hình khóa thất bại.</string>
+    <string name="areusure">Bạn có chắc không?</string>
+    <string name="removeorno">Bạn có chắc muốn xóa hình nền trong danh mục này không?</string>
+    <string name="ok">Đồng ý</string>
+    <string name="applysuccess">Áp dụng thành công</string>
+    <string name="share">Chia sẻ</string>
+    <string name="share_app">Chia sẻ ứng dụng\n</string>
+    <string name="exporting">Đang xuất video...</string>
+    <string name="notheme">Không có dữ liệu ở đây</string>
+    <string name="doublee">Đôi</string>
+    <string name="submit">Gửi</string>
+    <string name="later">Để sau</string>
 </resources>

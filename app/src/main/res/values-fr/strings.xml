@@ -1,67 +1,120 @@
 <resources>
     <string name="app_name" translatable="false">Wallpaper</string>
 
-    <string name="english" translatable="false">Anglais</string>
-    <string name="vietnamese" translatable="false">Vietnamien</string>
-    <string name="hindi" translatable="false">Hindi</string>
-    <string name="spanish" translatable="false">Espagnol</string>
-    <string name="french" translatable="false">Français</string>
-    <string name="portuguese" translatable="false">Portugais</string>
+    <string name="english">Anglais</string>
+    <string name="vietnamese">Vietnamien</string>
+    <string name="hindi">Hindi</string>
+    <string name="spanish">Espagnol</string>
+    <string name="french">Français</string>
+    <string name="portuguese">Portugais</string>
+    <string name="korean">Coréen</string>
+    <string name="japan">Japon</string>
     <string name="search">Rechercher</string>
     <string name="language">Langue</string>
 
+    <string name="loading_ads">Chargement des annonces…</string>
+
+    <!--system-->
+    <string name="network_error_message">Pas de connexion réseau, veuillez réessayer !</string>
+    <string name="network_error">Erreur réseau</string>
+    <string name="try_again">Réessayer</string>
+    <string name="confirm_exit">Voulez-vous quitter ?</string>
+    <string name="exit">Quitter</string>
+    <string name="contain_ads">Cette action peut contenir de la publicité</string>
+    <string name="select_language_error">Veuillez sélectionner une langue</string>
+
+    <!--    Tittle Tool bars-->
     <string name="toolbar_title_settings">Paramètres</string>
 
     <!-- Onboarding Titles -->
-    <string name="onboard_title_1">Importer des fonds d\'écran</string>
-    <string name="onboard_title_2">Fonds d\'écran doubles</string>
-    <string name="onboard_title_3">Aperçu et définition du fond d\'écran</string>
+    <string name="onboard_title_1">Fond d\'écran de sourire idiot</string>
+    <string name="onboard_title_2">Fonds d\'écran divers</string>
+    <string name="onboard_title_3">Fond d\'écran double</string>
 
     <!-- Onboarding Descriptions -->
-    <string name="onboard_desc_1">Choisissez votre fond d\'écran préféré</string>
-    <string name="onboard_desc_2">Fonds d\'écran uniques pour l\'écran d\'accueil et l\'écran de verrouillage</string>
-    <string name="onboard_desc_3">Aperçu et définissez votre fond d\'écran préféré</string>
+    <string name="onboard_desc_1">Explorez une variété de fonds d\'écran souriants pour égayer votre écran !</string>
+    <string name="onboard_desc_2">Une variété de catégories et de styles de fonds d\'écran pour vous permettre de choisir et d\'utiliser.</string>
+    <string name="onboard_desc_3">Fond d\'écran double unique pour votre téléphone</string>
 
-
-
+    <!-- Onboarding Button Texts -->
     <string name="onboard_btn_next">Suivant</string>
     <string name="onboard_btn_start">Commencer</string>
 
+    <!--    Settings Screen-->
     <string name="setting_language">Langue</string>
-    <string name="setting_ratingus">Évaluer l\'application</string>
+    <string name="setting_ratingus">Nous noter</string>
     <string name="setting_privacy">Paramètres de confidentialité</string>
     <string name="setting_shareapp">Partager l\'application</string>
-    <string name="setting_terms">Conditions d\'utilisation</string>
+    <string name="setting_terms">Conditions et service</string>
+    <string name="hello_blank_fragment">Bonjour fragment vide</string>
 
-    <string name="hello_blank_fragment">Bonjour, fragment vide</string>
-
+    <!--    bottom dialog set as-->
     <string name="dialog_setas">Définir comme :</string>
     <string name="dialog_home">Écran d\'accueil</string>
     <string name="dialog_lock">Écran de verrouillage</string>
-    <string name="dialog_both">Écran d\'accueil et écran de verrouillage</string>
+    <string name="dialog_both">Écran d\'accueil et de verrouillage</string>
 
+    <!--    preview-->
     <string name="apply">Appliquer</string>
     <string name="preview">Aperçu</string>
     <string name="setas">Définir comme</string>
 
-    <string name="importwall">Importer des fonds d\'écran</string>
-    <string name="importlive">Importer des fonds d\'écran animés</string>
+    <!--    home-->
+    <string name="importwall">Importer des fonds</string>
+    <string name="importlive">Importer des fonds animés</string>
 
-    <string name="thanks_for_rating">Merci pour votre évaluation ! Nous apprécions vos commentaires.</string>
-    <string name="choose_one">Choisissez-en un</string>
-    <string name="dialog_rating_title">Nous serions ravis que vous nous évaluiez.</string>
+    <!--dialog-->
+    <string name="thanks_for_rating">Merci pour votre notation ! Nous apprécions votre retour.</string>
+    <string name="please_select_rating">Veuillez sélectionner une note avant de soumettre</string>
+    <string name="choose_one">Choisir un</string>
+    <string name="dialog_rating_title">Comment évalueriez-vous notre application ?</string>
 
+    <!-- Dialog Warning -->
     <string name="dialog_button_cancel">Annuler</string>
     <string name="dialog_button_go_setting">Aller aux paramètres</string>
 
+    <!--    ShowLiveWallpaperActivity-->
     <string name="path_empty">Le chemin de la vidéo est vide</string>
-    <string name="wallpaper_description">Aperçu personnalisé</string>
+    <string name="wallpaper_description">aperçu personnalisé</string>
 
-    <string name="dialog_title_permission_denied">Autorisation refusée</string>
-    <string name="dialog_description_permission_denied">L\'application a besoin de cette autorisation pour fonctionner correctement. Veuillez l\'accorder dans les paramètres.</string>
-    <string name="dialog_title_permission_rationale">Autorisation requise</string>
-    <string name="dialog_description_permission_rationale">Cette autorisation est nécessaire pour le bon fonctionnement de l\'application. Voulez-vous l\'autoriser ?</string>
+    <!-- Dialog titles and descriptions -->
+    <string name="dialog_title_permission_denied">Permission refusée</string>
+    <string name="dialog_description_permission_denied">L\'application nécessite cette permission pour fonctionner correctement. Veuillez accorder la permission dans les paramètres.</string>
+    <string name="dialog_title_permission_rationale">Permission requise</string>
+    <string name="dialog_description_permission_rationale">Cette permission est nécessaire pour que l\'application fonctionne correctement. Voulez-vous l\'autoriser ?</string>
 
+    <!--    language activity-->
     <string name="tv_done">Terminé</string>
+    <string name="size">Taille</string>
+    <string name="animationsetting">Paramètre d\'animation</string>
+    <string name="home">Accueil</string>
+    <string name="favorite">Favoris</string>
+    <string name="history">Historique</string>
+    <string name="discoverwallpapers">Découvrir des fonds</string>
+    <string name="seemore">Voir plus</string>
+    <string name="sillysmile">Sourire idiot</string>
+    <string name="fkwallpaper">Fond 4K</string>
+    <string name="doublewallpaper">Fond double</string>
+    <string name="favoritewallpaper">Fonds favoris</string>
+    <string name="lockscreen">Écran de verrouillage</string>
+    <string name="viewdoublewallpaper">Voir fond double</string>
+    <string name="homescreen">Écran d\'accueil</string>
+    <string name="viewwallpaper">Voir fond</string>
+
+    <string name="set_home_wallpaper_success">Fond d\'écran d\'accueil appliqué avec succès.</string>
+    <string name="set_home_wallpaper_failed">Échec de l\'application du fond d\'écran d\'accueil.</string>
+    <string name="set_lock_wallpaper_success">Fond d\'écran de verrouillage appliqué avec succès.</string>
+    <string name="set_lock_wallpaper_failed">Échec de l\'application du fond d\'écran de verrouillage.</string>
+    <string name="areusure">Êtes-vous sûr ?</string>
+    <string name="removeorno">Êtes-vous sûr de vouloir supprimer le fond de cette catégorie ?</string>
+    <string name="ok">OK</string>
+    <string name="applysuccess">Appliqué avec succès</string>
+    <string name="share">Partager</string>
+    <string name="share_app">Partager l\'application\n</string>
+    <string name="exporting">Exportation de la vidéo...</string>
+    <string name="notheme">Aucune donnée ici</string>
+    <string name="doublee">Double</string>
+    <string name="submit">Soumettre</string>
+    <string name="later">Plus tard</string>
 
 </resources>

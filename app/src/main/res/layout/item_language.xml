@@ -17,19 +17,32 @@
         android:layout_marginBottom="10dp"
 
         >
-
-        <androidx.appcompat.widget.AppCompatImageView
-            android:id="@+id/img_language"
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/card_language"
             android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:scaleType="centerCrop"
-            android:src="@drawable/ic_vietnamese"
-
+            android:layout_height="0dp"
+            app:layout_constraintDimensionRatio="36.72:24"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             android:layout_marginHorizontal="16dp"
-            />
+            app:cardCornerRadius="5dp"
+            >
+            <ImageView
+                android:id="@+id/img_language"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_vietnamese"
+
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+
+                />
+
+        </com.google.android.material.card.MaterialCardView>
+
 
         <TextView
             android:id="@+id/tv_title_language"
@@ -39,10 +52,10 @@
             android:text="Vietnamese"
             android:textColor="@color/text_color"
             android:textSize="@dimen/size14"
-            app:layout_constraintBottom_toBottomOf="@+id/img_language"
+            app:layout_constraintBottom_toBottomOf="@+id/card_language"
             app:layout_constraintEnd_toStartOf="@+id/sw_language"
-            app:layout_constraintStart_toEndOf="@+id/img_language"
-            app:layout_constraintTop_toTopOf="@+id/img_language" />
+            app:layout_constraintStart_toEndOf="@+id/card_language"
+            app:layout_constraintTop_toTopOf="@+id/card_language" />
 
         <androidx.appcompat.widget.AppCompatRadioButton
             android:id="@+id/sw_language"

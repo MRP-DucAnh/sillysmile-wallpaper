@@ -1,66 +1,118 @@
 <resources>
-    <string name="app_name" translatable="false">Wallpaper</string>
-
-    <string name="english" translatable="false">Inglês</string>
-    <string name="vietnamese" translatable="false">Vietnamita</string>
-    <string name="hindi" translatable="false">Hindi</string>
-    <string name="spanish" translatable="false">Espanhol</string>
-    <string name="french" translatable="false">Francês</string>
-    <string name="portuguese" translatable="false">Português</string>
-    <string name="search">Buscar</string>
+    <string name="english">Inglês</string>
+    <string name="vietnamese">Vietnamita</string>
+    <string name="hindi">Hindi</string>
+    <string name="spanish">Espanhol</string>
+    <string name="french">Francês</string>
+    <string name="portuguese">Português</string>
+    <string name="korean">Coreano</string>
+    <string name="japan">Japão</string>
+    <string name="search">Pesquisar</string>
     <string name="language">Idioma</string>
 
+    <string name="loading_ads">Carregando anúncios…</string>
+
+    <!--system-->
+    <string name="network_error_message">Sem conexão de rede, por favor tente novamente!</string>
+    <string name="network_error">Erro de rede</string>
+    <string name="try_again">Tentar novamente</string>
+    <string name="confirm_exit">Deseja sair?</string>
+    <string name="exit">Sair</string>
+    <string name="contain_ads">Esta ação pode conter publicidade</string>
+    <string name="select_language_error">Por favor selecione o idioma</string>
+
+    <!--    Tittle Tool bars-->
     <string name="toolbar_title_settings">Configurações</string>
 
     <!-- Onboarding Titles -->
-    <string name="onboard_title_1">Importar Papéis de Parede</string>
-    <string name="onboard_title_2">Papéis de Parede Duplos</string>
-    <string name="onboard_title_3">Visualizar e Definir Papel de Parede</string>
+    <string name="onboard_title_1">Papel de parede de sorriso bobo</string>
+    <string name="onboard_title_2">Papéis de parede diversos</string>
+    <string name="onboard_title_3">Papel de parede duplo</string>
 
     <!-- Onboarding Descriptions -->
-    <string name="onboard_desc_1">Escolha seu papel de parede favorito</string>
-    <string name="onboard_desc_2">Papéis de parede exclusivos para tela inicial e tela de bloqueio</string>
-    <string name="onboard_desc_3">Visualize e defina seu papel de parede favorito</string>
+    <string name="onboard_desc_1">Explore uma variedade de papéis de parede com sorrisos para alegrar sua tela!</string>
+    <string name="onboard_desc_2">Uma variedade de categorias e estilos de papéis de parede para você escolher e usar.</string>
+    <string name="onboard_desc_3">Papel de parede duplo único para seu telefone</string>
 
-
+    <!-- Onboarding Button Texts -->
     <string name="onboard_btn_next">Próximo</string>
     <string name="onboard_btn_start">Começar</string>
 
+    <!--    Settings Screen-->
     <string name="setting_language">Idioma</string>
     <string name="setting_ratingus">Avalie-nos</string>
-    <string name="setting_privacy">Configuração de Privacidade</string>
-    <string name="setting_shareapp">Compartilhar App</string>
-    <string name="setting_terms">Termos de Serviço</string>
+    <string name="setting_privacy">Configurações de privacidade</string>
+    <string name="setting_shareapp">Compartilhar aplicativo</string>
+    <string name="setting_terms">Termos e serviço</string>
+    <string name="hello_blank_fragment">Olá fragmento em branco</string>
 
-    <string name="hello_blank_fragment">Olá, fragmento em branco</string>
-
+    <!--    bottom dialog set as-->
     <string name="dialog_setas">Definir como:</string>
-    <string name="dialog_home">Tela Inicial</string>
-    <string name="dialog_lock">Tela de Bloqueio</string>
-    <string name="dialog_both">Tela Inicial e Tela de Bloqueio</string>
+    <string name="dialog_home">Tela inicial</string>
+    <string name="dialog_lock">Tela de bloqueio</string>
+    <string name="dialog_both">Tela inicial e de bloqueio</string>
 
+    <!--    preview-->
     <string name="apply">Aplicar</string>
-    <string name="preview">Pré-visualizar</string>
+    <string name="preview">Visualizar</string>
     <string name="setas">Definir como</string>
 
-    <string name="importwall">Importar Papéis de Parede</string>
-    <string name="importlive">Importar Papéis de Parede Animados</string>
+    <!--    home-->
+    <string name="importwall">Importar papéis de parede</string>
+    <string name="importlive">Importar papéis de parede ao vivo</string>
 
-    <string name="thanks_for_rating">Obrigado por sua avaliação! Apreciamos seu feedback.</string>
+    <!--dialog-->
+    <string name="thanks_for_rating">Obrigado pela sua avaliação! Agradecemos seu feedback.</string>
+    <string name="please_select_rating">Por favor selecione uma avaliação antes de enviar</string>
     <string name="choose_one">Escolha um</string>
-    <string name="dialog_rating_title">Adoraríamos que você nos avaliasse.</string>
+    <string name="dialog_rating_title">Como você avalia nossa experiência no aplicativo?</string>
 
-   <string name="dialog_button_cancel">Cancelar</string>
-    <string name="dialog_button_go_setting">Ir para Configurações</string>
+    <!-- Dialog Warning -->
+    <string name="dialog_button_cancel">Cancelar</string>
+    <string name="dialog_button_go_setting">Ir para configurações</string>
 
+    <!--    ShowLiveWallpaperActivity-->
     <string name="path_empty">O caminho do vídeo está vazio</string>
-    <string name="wallpaper_description">Pré-visualização personalizada</string>
+    <string name="wallpaper_description">visualização personalizada</string>
 
-    <string name="dialog_title_permission_denied">Permissão Negada</string>
-    <string name="dialog_description_permission_denied">O aplicativo precisa desta permissão para funcionar corretamente. Por favor, conceda-a nas configurações.</string>
-    <string name="dialog_title_permission_rationale">Permissão Necessária</string>
-    <string name="dialog_description_permission_rationale">Esta permissão é necessária para o funcionamento correto do aplicativo. Deseja permitir?</string>
+    <!-- Dialog titles and descriptions -->
+    <string name="dialog_title_permission_denied">Permissão negada</string>
+    <string name="dialog_description_permission_denied">O aplicativo requer esta permissão para funcionar corretamente. Por favor, conceda a permissão nas configurações.</string>
+    <string name="dialog_title_permission_rationale">Permissão necessária</string>
+    <string name="dialog_description_permission_rationale">Esta permissão é necessária para o aplicativo funcionar corretamente. Deseja permitir?</string>
 
+    <!--    language activity-->
     <string name="tv_done">Concluído</string>
+    <string name="size">Tamanho</string>
+    <string name="animationsetting">Configuração de animação</string>
+    <string name="home">Início</string>
+    <string name="favorite">Favoritos</string>
+    <string name="history">Histórico</string>
+    <string name="discoverwallpapers">Descobrir papéis de parede</string>
+    <string name="seemore">Ver mais</string>
+    <string name="sillysmile">Sorriso bobo</string>
+    <string name="fkwallpaper">Papel de parede 4K</string>
+    <string name="doublewallpaper">Papel de parede duplo</string>
+    <string name="favoritewallpaper">Papel de parede favorito</string>
+    <string name="lockscreen">Tela de bloqueio</string>
+    <string name="viewdoublewallpaper">Ver papel de parede duplo</string>
+    <string name="homescreen">Tela inicial</string>
+    <string name="viewwallpaper">Ver papel de parede</string>
+
+    <string name="set_home_wallpaper_success">Papel de parede da tela inicial aplicado com sucesso.</string>
+    <string name="set_home_wallpaper_failed">Falha ao aplicar papel de parede da tela inicial.</string>
+    <string name="set_lock_wallpaper_success">Papel de parede da tela de bloqueio aplicado com sucesso.</string>
+    <string name="set_lock_wallpaper_failed">Falha ao aplicar papel de parede da tela de bloqueio.</string>
+    <string name="areusure">Tem certeza?</string>
+    <string name="removeorno">Tem certeza que deseja remover o papel de parede desta categoria?</string>
+    <string name="ok">Ok</string>
+    <string name="applysuccess">Aplicado com sucesso</string>
+    <string name="share">Compartilhar</string>
+    <string name="share_app">Compartilhar aplicativo\n</string>
+    <string name="exporting">Exportando vídeo...</string>
+    <string name="notheme">Nenhum dado aqui</string>
+    <string name="doublee">Duplo</string>
+    <string name="submit">Enviar</string>
+    <string name="later">Mais tarde</string>
 
 </resources>

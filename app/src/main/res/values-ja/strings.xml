@@ -1,66 +1,119 @@
 <resources>
     <string name="app_name" translatable="false">Wallpaper</string>
 
-    <string name="english" translatable="false">英語</string>
-    <string name="vietnamese" translatable="false">ベトナム語</string>
-    <string name="hindi" translatable="false">ヒンディー語</string>
-    <string name="spanish" translatable="false">スペイン語</string>
-    <string name="french" translatable="false">フランス語</string>
-    <string name="portuguese" translatable="false">ポルトガル語</string>
+    <string name="english">英語</string>
+    <string name="vietnamese">ベトナム語</string>
+    <string name="hindi">ヒンディー語</string>
+    <string name="spanish">スペイン語</string>
+    <string name="french">フランス語</string>
+    <string name="portuguese">ポルトガル語</string>
+    <string name="korean">韓国語</string>
+    <string name="japan">日本</string>
     <string name="search">検索</string>
     <string name="language">言語</string>
 
+    <string name="loading_ads">広告を読み込んでいます…</string>
+
+    <!--system-->
+    <string name="network_error_message">ネットワーク接続がありません。もう一度お試しください！</string>
+    <string name="network_error">ネットワークエラー</string>
+    <string name="try_again">再試行</string>
+    <string name="confirm_exit">終了しますか？</string>
+    <string name="exit">終了</string>
+    <string name="contain_ads">このアクションには広告が含まれる場合があります</string>
+    <string name="select_language_error">言語を選択してください</string>
+
+    <!--    Tittle Tool bars-->
     <string name="toolbar_title_settings">設定</string>
 
     <!-- Onboarding Titles -->
-    <string name="onboard_title_1">壁紙をインポート</string>
-    <string name="onboard_title_2">ダブル壁紙</string>
-    <string name="onboard_title_3">プレビューして壁紙を設定</string>
+    <string name="onboard_title_1">おかしな笑顔の壁紙</string>
+    <string name="onboard_title_2">多様な壁紙</string>
+    <string name="onboard_title_3">ダブル壁紙</string>
 
     <!-- Onboarding Descriptions -->
-    <string name="onboard_desc_1">お気に入りの壁紙を選択</string>
-    <string name="onboard_desc_2">ホーム画面とロック画面用のユニークな壁紙</string>
-    <string name="onboard_desc_3">プレビューしてお気に入りの壁紙を設定</string>
+    <string name="onboard_desc_1">画面を明るくするさまざまな笑顔の壁紙を探索しましょう！</string>
+    <string name="onboard_desc_2">選択して使用できるさまざまなカテゴリとスタイルの壁紙。</string>
+    <string name="onboard_desc_3">スマートフォン用のユニークなダブル壁紙</string>
 
-
+    <!-- Onboarding Button Texts -->
     <string name="onboard_btn_next">次へ</string>
-    <string name="onboard_btn_start">開始する</string>
+    <string name="onboard_btn_start">開始</string>
 
+    <!--    Settings Screen-->
     <string name="setting_language">言語</string>
     <string name="setting_ratingus">評価する</string>
     <string name="setting_privacy">プライバシー設定</string>
     <string name="setting_shareapp">アプリを共有</string>
     <string name="setting_terms">利用規約</string>
+    <string name="hello_blank_fragment">こんにちは、空白のフラグメント</string>
 
-    <string name="hello_blank_fragment">こんにちは、空のフラグメント</string>
-
+    <!--    bottom dialog set as-->
     <string name="dialog_setas">設定：</string>
     <string name="dialog_home">ホーム画面</string>
     <string name="dialog_lock">ロック画面</string>
     <string name="dialog_both">ホーム画面とロック画面</string>
 
+    <!--    preview-->
     <string name="apply">適用</string>
     <string name="preview">プレビュー</string>
     <string name="setas">設定</string>
 
+    <!--    home-->
     <string name="importwall">壁紙をインポート</string>
     <string name="importlive">ライブ壁紙をインポート</string>
 
-    <string name="thanks_for_rating">評価ありがとうございます！フィードバックに感謝します。</string>
-    <string name="choose_one">一つ選択</string>
-    <string name="dialog_rating_title">評価していただけると嬉しいです。</string>
+    <!--dialog-->
+    <string name="thanks_for_rating">評価ありがとうございます！フィードバックを感謝します。</string>
+    <string name="please_select_rating">送信前に評価を選択してください</string>
+    <string name="choose_one">選択してください</string>
+    <string name="dialog_rating_title">アプリの体験をどのように評価しますか？</string>
 
-   <string name="dialog_button_cancel">キャンセル</string>
-    <string name="dialog_button_go_setting">設定へ移動</string>
+    <!-- Dialog Warning -->
+    <string name="dialog_button_cancel">キャンセル</string>
+    <string name="dialog_button_go_setting">設定に移動</string>
 
-    <string name="path_empty">動画のパスが空です</string>
+    <!--    ShowLiveWallpaperActivity-->
+    <string name="path_empty">ビデオパスが空です</string>
     <string name="wallpaper_description">カスタムプレビュー</string>
 
-    <string name="dialog_title_permission_denied">権限が拒否されました</string>
-    <string name="dialog_description_permission_denied">アプリが正常に動作するために、この権限が必要です。設定で許可してください。</string>
-    <string name="dialog_title_permission_rationale">権限が必要です</string>
-    <string name="dialog_description_permission_rationale">このアプリを正しく機能させるには、この権限が必要です。許可しますか？</string>
+    <!-- Dialog titles and descriptions -->
+    <string name="dialog_title_permission_denied">許可が拒否されました</string>
+    <string name="dialog_description_permission_denied">アプリが正しく機能するためにはこの許可が必要です。設定で許可してください。</string>
+    <string name="dialog_title_permission_rationale">許可が必要です</string>
+    <string name="dialog_description_permission_rationale">アプリが正しく機能するためにはこの許可が必要です。許可しますか？</string>
 
+    <!--    language activity-->
     <string name="tv_done">完了</string>
+    <string name="size">サイズ</string>
+    <string name="animationsetting">アニメーション設定</string>
+    <string name="home">ホーム</string>
+    <string name="favorite">お気に入り</string>
+    <string name="history">履歴</string>
+    <string name="discoverwallpapers">壁紙を発見</string>
+    <string name="seemore">もっと見る</string>
+    <string name="sillysmile">おかしな笑顔</string>
+    <string name="fkwallpaper">4K壁紙</string>
+    <string name="doublewallpaper">ダブル壁紙</string>
+    <string name="favoritewallpaper">お気に入りの壁紙</string>
+    <string name="lockscreen">ロック画面</string>
+    <string name="viewdoublewallpaper">ダブル壁紙を見る</string>
+    <string name="homescreen">ホーム画面</string>
+    <string name="viewwallpaper">壁紙を見る</string>
 
+    <string name="set_home_wallpaper_success">ホーム画面の壁紙が正常に適用されました。</string>
+    <string name="set_home_wallpaper_failed">ホーム画面の壁紙の適用に失敗しました。</string>
+    <string name="set_lock_wallpaper_success">ロック画面の壁紙が正常に適用されました。</string>
+    <string name="set_lock_wallpaper_failed">ロック画面の壁紙の適用に失敗しました。</string>
+    <string name="areusure">本当によろしいですか？</string>
+    <string name="removeorno">このカテゴリから壁紙を削除してもよろしいですか？</string>
+    <string name="ok">OK</string>
+    <string name="applysuccess">正常に適用</string>
+    <string name="share">共有</string>
+    <string name="share_app">アプリを共有\n</string>
+    <string name="exporting">ビデオをエクスポート中...</string>
+    <string name="notheme">ここにデータはありません</string>
+    <string name="doublee">ダブル</string>
+    <string name="submit">送信</string>
+    <string name="later">後で</string>
 </resources>
