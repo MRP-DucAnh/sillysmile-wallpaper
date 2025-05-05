@@ -23,6 +23,7 @@ import com.afica.wallpaper.R
 import com.afica.wallpaper.base.activity.BaseActivity
 import com.afica.wallpaper.component.language.LanguageActivity
 import com.afica.wallpaper.component.main.ui.home.HomeActivity
+import com.afica.wallpaper.component.main.ui.preview.DoubleWallpaperPreviewActivity
 import com.afica.wallpaper.data.AppMemmory
 import com.afica.wallpaper.data.domain.DoubleWallpaperModel
 import com.afica.wallpaper.data.local.entities.DoubleWallpaperEntity
@@ -87,6 +88,11 @@ class ViewDoubleWallpaperActivity : BaseActivity<ActivityViewDoubleWallpaperBind
         viewBinding.likeButton.setSafeOnClickListener {
             AppMemmory.currentDoubleWallpaper.liked.let { it -> AppMemmory.currentDoubleWallpaper.liked = !it }
             updateLikeButtonView(AppMemmory.currentDoubleWallpaper)
+        }
+
+        viewBinding.previewButton.setSafeOnClickListener {
+            val intent = Intent(this, DoubleWallpaperPreviewActivity::class.java)
+            startActivity(intent)
         }
         dialogSuccessListener()
         updateLikeButtonView(AppMemmory.currentDoubleWallpaper)
