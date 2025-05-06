@@ -88,9 +88,10 @@ class SettingsActivity : BaseActivity<ActivitySettingsBinding>(){
     }
 
     private fun showPolicySetting() {
-        UserMessagingPlatform.showPrivacyOptionsForm(this) { formError ->
-            Logger.e("${formError?.errorCode} -- ${formError?.message}")
-        }
+        //Show form khi click Policy Setting Button
+//        ConsentManager.getInstance(activity).launchPrivacyForm {  }
+
+
     }
 
     private fun openPlayStore() {
@@ -115,10 +116,17 @@ class SettingsActivity : BaseActivity<ActivitySettingsBinding>(){
         startActivity(Intent.createChooser(intent, resources.getString(R.string.choose_one)))
     }
 
-    private fun openUrl(url: String) {
-        val intent = Intent(Intent.ACTION_VIEW)
-        intent.data = Uri.parse(url)
-        startActivity(intent)
+    private fun openUrl(url: String?) {
+        if (url.isNullOrBlank()) {
+            return
+        }
+
+        try {
+            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+            startActivity(intent)
+        } catch (e: ActivityNotFoundException) {
+        }
+
     }
 
     private fun setUpToolBarView(){

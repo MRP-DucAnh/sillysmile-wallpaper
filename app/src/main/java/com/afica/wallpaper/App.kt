@@ -120,4 +120,6 @@ class App :   Application() {
         val context = LocaleHelper.onAttach(base, Locale.getDefault().language)
         super.attachBaseContext(context)
     }
+
+
 }

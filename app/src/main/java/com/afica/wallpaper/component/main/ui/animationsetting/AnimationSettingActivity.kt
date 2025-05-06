@@ -72,6 +72,8 @@ class AnimationSettingActivity : BaseActivity<ActivityAnimationSettingBinding>()
         viewBinding.exportButton.setOnClickListener {
             viewModel.videoPath.value?.let { path ->
                 if (!isExporting) {
+
+                    hideViewWhenRecord(true)
                     startRecording(path)
                 }
             }
@@ -84,7 +86,7 @@ class AnimationSettingActivity : BaseActivity<ActivityAnimationSettingBinding>()
 
         viewBinding.includeLoading.cancelExportButton.setOnClickListener {
             isExporting = false
-            viewBinding.includeLoading.root.visibility = View.GONE
+            hideViewWhenRecord(false)
             // Nếu bạn muốn cancel luôn tiến trình ghi thì cần cập nhật ViewToVideoRecorder để hỗ trợ cancel.
         }
     }
@@ -284,8 +286,8 @@ class AnimationSettingActivity : BaseActivity<ActivityAnimationSettingBinding>()
         recorder.startRecording { file ->
             runOnUiThread {
                 isExporting = false
-                viewBinding.includeLoading.root.visibility = View.GONE
 
+                hideViewWhenRecord(false)
                 if (file != null) {
                     Toast.makeText(this, "Saved to: ${file.absolutePath}", Toast.LENGTH_LONG).show()
                     viewModel._exportedLiveWallpaperPath.value = file.absolutePath
@@ -328,4 +330,15 @@ class AnimationSettingActivity : BaseActivity<ActivityAnimationSettingBinding>()
         viewModel.player.value?.playWhenReady = true  // Tiếp tục phát khi quay lại
     }
 
+    private fun hideViewWhenRecord(hide :Boolean= true ){
+        if (hide){
+            viewBinding.includeLoading.root.visibility = View.VISIBLE
+            viewBinding.toolBar.root.visibility = View.GONE
+            viewBinding.editView.visibility = View.GONE
+        }else{
+            viewBinding.includeLoading.root.visibility = View.GONE
+            viewBinding.toolBar.root.visibility = View.VISIBLE
+            viewBinding.editView.visibility = View.VISIBLE
+        }
+    }
 }

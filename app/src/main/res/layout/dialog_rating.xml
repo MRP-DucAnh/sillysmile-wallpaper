@@ -58,43 +58,43 @@
                 <!-- 5 Ngôi sao -->
                 <ImageView
                     android:id="@+id/star1"
-                    android:layout_width="42dp"
-                    android:layout_height="42dp"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
                     android:src="@drawable/ic_star_outline"
 
-                    android:padding="8dp"/>
+                    android:padding="4dp"/>
 
                 <ImageView
                     android:id="@+id/star2"
-                    android:layout_width="42dp"
-                    android:layout_height="42dp"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
                     android:src="@drawable/ic_star_outline"
 
-                    android:padding="8dp"/>
+                    android:padding="4dp"/>
 
                 <ImageView
                     android:id="@+id/star3"
-                    android:layout_width="42dp"
-                    android:layout_height="42dp"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
                     android:src="@drawable/ic_star_outline"
 
-                    android:padding="8dp"/>
+                    android:padding="4dp"/>
 
                 <ImageView
                     android:id="@+id/star4"
-                    android:layout_width="42dp"
-                    android:layout_height="42dp"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
                     android:src="@drawable/ic_star_outline"
 
-                    android:padding="8dp"/>
+                    android:padding="4dp"/>
 
                 <ImageView
                     android:id="@+id/star5"
-                    android:layout_width="42dp"
-                    android:layout_height="42dp"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
                     android:src="@drawable/ic_star_outline"
 
-                    android:padding="8dp"/>
+                    android:padding="4dp"/>
             </LinearLayout>
 
             <LinearLayout
