@@ -3,6 +3,7 @@ package com.afica.wallpaper.utils.video
 import android.graphics.Bitmap
 import android.media.MediaCodec
 import android.media.MediaCodecInfo
+import android.media.MediaCodecList
 import android.media.MediaFormat
 import android.media.MediaMuxer
 import android.util.Log
@@ -32,14 +33,26 @@ class SurfaceVideoEncoder(
     @Synchronized
     fun start() {
         try {
+            val codecInfo = selectCodec(mimeType) ?: throw RuntimeException("No suitable codec found")
+            val capabilities = codecInfo.getCapabilitiesForType(mimeType)
+            val supportedColorFormats = capabilities.colorFormats
+
+            val colorFormat = when {
+                supportedColorFormats.contains(MediaCodecInfo.CodecCapabilities.COLOR_FormatYUV420SemiPlanar) ->
+                    MediaCodecInfo.CodecCapabilities.COLOR_FormatYUV420SemiPlanar
+                supportedColorFormats.contains(MediaCodecInfo.CodecCapabilities.COLOR_FormatYUV420Planar) ->
+                    MediaCodecInfo.CodecCapabilities.COLOR_FormatYUV420Planar
+                else -> throw RuntimeException("No supported YUV420 color format found")
+            }
+
             val format = MediaFormat.createVideoFormat(mimeType, width, height).apply {
-                setInteger(MediaFormat.KEY_COLOR_FORMAT, MediaCodecInfo.CodecCapabilities.COLOR_FormatYUV420Flexible)
+                setInteger(MediaFormat.KEY_COLOR_FORMAT, colorFormat)
                 setInteger(MediaFormat.KEY_BIT_RATE, bitRate)
                 setInteger(MediaFormat.KEY_FRAME_RATE, fps)
                 setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, iFrameInterval)
-                setInteger(MediaFormat.KEY_PROFILE, MediaCodecInfo.CodecProfileLevel.AVCProfileBaseline)
-                setInteger(MediaFormat.KEY_LEVEL, MediaCodecInfo.CodecProfileLevel.AVCLevel31)
             }
+
+
 
             mediaCodec = MediaCodec.createEncoderByType(mimeType).apply {
                 configure(format, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
@@ -181,4 +194,24 @@ class SurfaceVideoEncoder(
         }
         return yuv
     }
+
+    private fun selectCodec(mimeType: String): MediaCodecInfo? {
+        val codecCount = MediaCodecList.getCodecCount()
+        for (i in 0 until codecCount) {
+            val codecInfo = MediaCodecList.getCodecInfoAt(i)
+
+            if (!codecInfo.isEncoder) {
+                continue
+            }
+
+            val types = codecInfo.supportedTypes
+            for (type in types) {
+                if (type.equals(mimeType, ignoreCase = true)) {
+                    return codecInfo
+                }
+            }
+        }
+        return null
+    }
+
 }
