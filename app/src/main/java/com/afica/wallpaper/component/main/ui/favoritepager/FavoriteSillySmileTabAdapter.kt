@@ -19,7 +19,7 @@ class FavoriteSillySmileTabAdapter (
     private val context: Context
 ) :
     BaseAdapter<LiveWallpaperModel, ItemSillySmileBinding>() {
-
+    private val itemHeights = mutableMapOf<String, Int>()
     var isSelectionMode = false
     private val selectedItems = mutableSetOf<LiveWallpaperModel>()
     var onLongSelectionChanged: ((isInSelection: Boolean) -> Unit)? = null
@@ -30,11 +30,15 @@ class FavoriteSillySmileTabAdapter (
     override fun binData(viewBinding: ItemSillySmileBinding, item: LiveWallpaperModel) {
         super.binData(viewBinding, item)
 
+        // Lưu hoặc lấy chiều cao đã random trước đó
+        val heights = listOf(440, 900)
+        val key = item.id
+        val height = itemHeights.getOrPut(key) { heights.random() }
         val layoutParams = viewBinding.imgWallpaper.layoutParams
-        val heights = listOf( 440, 900)
-        layoutParams.height = heights.random()
+        layoutParams.height = height
         viewBinding.imgWallpaper.layoutParams = layoutParams
         viewBinding.imgWallpaper.requestLayout()
+
         viewBinding.apply {
             loadVideoThumbnailFromAssets(item.path, imgWallpaper)
             viewBinding.root.setSafeOnClickListener {
@@ -42,23 +46,20 @@ class FavoriteSillySmileTabAdapter (
             }
         }
 
+        // (Phần còn lại giữ nguyên)
         viewBinding.apply {
-            // Hiển thị RadioButton nếu đang trong chế độ chọn
             isSelected.visibility = if (isSelectionMode) View.VISIBLE else View.GONE
             isSelected.isChecked = selectedItems.contains(item)
 
-            // Đổi màu viền khi chọn
             cardView.strokeColor = if (selectedItems.contains(item)) {
                 ContextCompat.getColor(context, R.color.tabTxtColor)
             } else {
                 ContextCompat.getColor(context, R.color.stroke_color)
             }
 
-            // Click thông thường hoặc chọn item
             root.setSafeOnClickListener {
                 if (isSelectionMode) {
                     toggleItemSelection(item)
-                    // Nếu không còn item nào được chọn, thoát chế độ chọn
                     if (selectedItems.isEmpty()) {
                         toggleSelectionMode(false)
                         onLongSelectionChanged?.invoke(false)
@@ -70,14 +71,11 @@ class FavoriteSillySmileTabAdapter (
                 }
             }
 
-            // Long click để bật/tắt chế độ chọn
             root.setOnLongClickListener {
                 if (isSelectionMode) {
-                    // Đang chọn → thoát chọn
                     toggleSelectionMode(false)
                     onLongSelectionChanged?.invoke(false)
                 } else {
-                    // Bắt đầu chế độ chọn
                     toggleSelectionMode(true)
                     toggleItemSelection(item)
                     onLongSelectionChanged?.invoke(true)
@@ -86,6 +84,7 @@ class FavoriteSillySmileTabAdapter (
             }
         }
     }
+
 
 
 

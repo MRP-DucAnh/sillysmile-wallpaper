@@ -139,9 +139,7 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
             !spManager.hasChosenLanguage() -> {
                 startActivity(Intent(this, LanguageActivity::class.java))
             }
-            spManager.getShowOnBoarding() -> {
-                startActivity(Intent(this, OnboardActivity::class.java))
-            }
+
             else -> {
                 startActivity(Intent(this, HomeActivity::class.java))
             }

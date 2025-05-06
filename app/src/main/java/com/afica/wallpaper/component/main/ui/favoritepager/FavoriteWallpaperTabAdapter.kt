@@ -18,6 +18,7 @@ class FavoriteWallpaperTabAdapter (
     private val context: Context
 ) :
     BaseAdapter<WallpaperModel, ItemWallpaper2Binding>() {
+    private val itemHeights = mutableMapOf<String, Int>()
 
     var isSelectionMode = false
     private val selectedItems = mutableSetOf<WallpaperModel>()
@@ -28,12 +29,13 @@ class FavoriteWallpaperTabAdapter (
 
     override fun binData(viewBinding: ItemWallpaper2Binding, item: WallpaperModel) {
         super.binData(viewBinding, item)
-
-        val layoutParams = viewBinding.imgWallpaper.layoutParams
         val heights = listOf( 440, 900)
-        layoutParams.height = heights.random()
-        viewBinding.imgWallpaper.layoutParams = layoutParams
+        val key = item.id
+        val height = itemHeights.getOrPut(key) { heights.random() }
+        val layoutParams = viewBinding.imgWallpaper.layoutParams
+        layoutParams.height = height
         viewBinding.imgWallpaper.requestLayout()
+
         viewBinding.apply {
             loadImageFromAssets(item.path, imgWallpaper)
             viewBinding.root.setSafeOnClickListener {

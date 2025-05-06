@@ -14,15 +14,17 @@ import com.bumptech.glide.Glide
 
 class SeeMoreWallpaperAdapter (private val context: Context) :
     BaseAdapter<WallpaperModel, ItemImageBinding>() {
+    private val itemHeights = mutableMapOf<String, Int>()
     override fun provideViewBinding(parent: ViewGroup): ItemImageBinding {
         return ItemImageBinding.inflate(LayoutInflater.from(parent.context),parent,false)
     }
     override fun binData(viewBinding: ItemImageBinding, item: WallpaperModel) {
         super.binData(viewBinding, item)
-        val layoutParams = viewBinding.imgWallpaper.layoutParams
         val heights = listOf( 440, 900)
-        layoutParams.height = heights.random()
-        viewBinding.imgWallpaper.layoutParams = layoutParams
+        val key = item.id
+        val height = itemHeights.getOrPut(key) { heights.random() }
+        val layoutParams = viewBinding.imgWallpaper.layoutParams
+        layoutParams.height = height
         viewBinding.imgWallpaper.requestLayout()
         viewBinding.apply {
             loadImageFromAssets(item.path, imgWallpaper)
