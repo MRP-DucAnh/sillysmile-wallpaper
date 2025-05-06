@@ -1,0 +1,28 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="#FFFFFF"/>
+
+    <gradient
+        android:startColor="#161112"
+        android:endColor="#161112"
+        android:angle="270" />
+    <corners
+        android:topLeftRadius="20dp"
+        android:topRightRadius="20dp"
+        android:bottomLeftRadius="20dp"
+        android:bottomRightRadius="20dp"
+        />
+
+    <!--    <stroke-->
+    <!--        android:color="@color/stroke_color"-->
+    <!--        android:width="0.8dp" />-->
+
+</shape>
+
+
+    <!--    0: Từ trái sang phải.-->
+
+    <!--    90: Từ dưới lên trên.-->
+
+    <!--    180: Từ phải sang trái.-->
+
+    <!--    270: Từ trên xuống dưới.-->

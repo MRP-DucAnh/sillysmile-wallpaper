@@ -14,9 +14,11 @@ class GetListOnBoardingUseCase @Inject constructor() :
             R.drawable.onboard_top_img_1
         ), OnBoarding(
             R.drawable.onboard_top_img_2
-        ), OnBoarding(0
-
-        ), OnBoarding(
+        ),
+//        OnBoarding(0
+//
+//        ),
+        OnBoarding(
             R.drawable.onboard_top_img_3
         )
     )

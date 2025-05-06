@@ -8,10 +8,10 @@
             <InsightsFilterSettings>
               <option name="connection">
                 <ConnectionSetting>
-                  <option name="appId" value="PLACEHOLDER" />
-                  <option name="mobileSdkAppId" value="" />
-                  <option name="projectId" value="" />
-                  <option name="projectNumber" value="" />
+                  <option name="appId" value="com.soraso.silly.smile.live.wallpaper" />
+                  <option name="mobileSdkAppId" value="1:706868340396:android:788c98ae4e96f8ea9be109" />
+                  <option name="projectId" value="silly-smile-wallpaper-a7eca" />
+                  <option name="projectNumber" value="706868340396" />
                 </ConnectionSetting>
               </option>
               <option name="signal" value="SIGNAL_UNSPECIFIED" />

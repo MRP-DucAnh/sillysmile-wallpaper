@@ -25,7 +25,7 @@ class OnBoardingAdapter : BaseAdapterPosition<OnBoarding, ItemOnboardingBinding>
 
     override fun binData(viewBinding: ItemOnboardingBinding, item: OnBoarding, position: Int) {
         viewBinding.apply {
-            if (dataSet.size > 3 && position == 2) {
+//            if (dataSet.size > 3 && position == 2) {
 //                frAdsNative.isVisible = true
 //                nativeAdHelper?.let { helper ->
 //                    viewBinding.frAdsNative?.let { helper.setNativeContentView(it) }
@@ -33,10 +33,10 @@ class OnBoardingAdapter : BaseAdapterPosition<OnBoarding, ItemOnboardingBinding>
 //
 //                    helper.nativeAd?.let { AdNativeState.Loaded(it) }?.let { helper.handleShowAds(it) }
 //                }
-            } else {
+//            } else {
 //                frAdsNative.isVisible = false
                 topImg.setImageResource(item.backgroundId)
-            }
+//            }
         }
     }
 

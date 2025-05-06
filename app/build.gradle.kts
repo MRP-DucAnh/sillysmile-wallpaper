@@ -278,7 +278,7 @@ dependencies {
 //    implementation("com.google.ads.mediation:pangle:6.5.0.8.0") //Pangle
 //    implementation("com.google.ads.mediation:mintegral:16.9.61.0")
 
-    implementation ("com.arthenica:ffmpeg-kit-full:6.0")
+//    implementation ("com.arthenica:ffmpeg-kit-full:6.0")
 
     //smooth bottom bar
     implementation ("com.github.ibrahimsn98:SmoothBottomBar:1.7.9")

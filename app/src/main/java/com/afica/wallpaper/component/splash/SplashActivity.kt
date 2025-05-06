@@ -3,6 +3,8 @@ package com.afica.wallpaper.component.splash
 import android.animation.ValueAnimator
 import android.content.DialogInterface
 import android.content.Intent
+import android.os.Handler
+import android.os.Looper
 import android.util.Log
 import androidx.core.animation.addListener
 import androidx.core.view.isVisible
@@ -101,7 +103,10 @@ class SplashActivity : BaseActivity<ActivitySplashBinding>() {
     override fun initViews() {
 //        FirebaseConfigManager.instance().fetch(onFetchComplete = {
             checkConnection()
-        goToMainScreen()
+        // Thêm delay 1.5 giây cho Splash nhìn cho mượt
+        Handler(Looper.getMainLooper()).postDelayed({
+            goToMainScreen()
+        }, 2500)
 //        })
     }
 

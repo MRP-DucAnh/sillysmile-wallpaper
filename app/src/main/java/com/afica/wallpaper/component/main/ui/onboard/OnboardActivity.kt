@@ -9,6 +9,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.viewpager2.widget.ViewPager2
 import com.afica.wallpaper.R
 import com.afica.wallpaper.base.activity.BaseActivity
+import com.afica.wallpaper.component.main.ui.features.InterestingActivity
 
 import com.afica.wallpaper.component.main.ui.home.HomeActivity
 import com.afica.wallpaper.databinding.ActivityOnboardBinding
@@ -20,8 +21,6 @@ import javax.inject.Inject
 
 @AndroidEntryPoint
 class OnboardActivity : BaseActivity<ActivityOnboardBinding>() {
-    @Inject
-    lateinit var spManager: SpManager
 
     private val viewModel: OnboardViewModel by viewModels()
     private val onBoardingAdapter = OnBoardingAdapter()
@@ -58,9 +57,7 @@ class OnboardActivity : BaseActivity<ActivityOnboardBinding>() {
                 viewModel.setCurrent(nextPosition)
                 viewBinding.viewPager.currentItem = nextPosition
             } else {
-                spManager.saveOnBoarding()
-                spManager.setChosenLanguage()
-                startActivity(Intent(this, HomeActivity::class.java))
+                goToInterestingFeatures()
             }
         }
 
@@ -110,12 +107,12 @@ class OnboardActivity : BaseActivity<ActivityOnboardBinding>() {
 //                    viewBinding.frAdsNative.isVisible = true
                 }
 
-                2 -> {
-                    hideViewsForFullScreenAds(true)
+//                2 -> {
+//                    hideViewsForFullScreenAds(true)
 //                    viewBinding.frAdsNative.isVisible = false
-                }
+//                }
 
-                3 -> {
+                2 -> {
                     setupViewOb(
                         getString(R.string.onboard_title_3),
                         getString(R.string.onboard_desc_3),
@@ -205,7 +202,11 @@ class OnboardActivity : BaseActivity<ActivityOnboardBinding>() {
 //    }
 
 
+    private fun goToInterestingFeatures() {
+        val intent = Intent(this, InterestingActivity::class.java)
+        startActivity(intent)
 
+    }
 
 
 

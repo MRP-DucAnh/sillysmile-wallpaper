@@ -23,7 +23,6 @@ import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
 class HomeActivity : BaseActivity<ActivityHomeBinding>()
-//    , PermissionRequest.Listener
 {
 
 
@@ -42,34 +41,10 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>()
     private lateinit var imagePicker: ImagePicker
     private lateinit var videoPicker: VideoPicker
 
-    // Khởi tạo danh sách quyền dựa trên minSdk
-//    private val permissions by lazy {
-//        mutableListOf(Manifest.permission.SET_WALLPAPER).apply {
-//            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) { // Android 9 trở xuống
-//                add(Manifest.permission.READ_EXTERNAL_STORAGE)
-//                add(Manifest.permission.WRITE_EXTERNAL_STORAGE)
-//            }
-//            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) { // Android 10+
-//                add(Manifest.permission.ACCESS_MEDIA_LOCATION)
-//            }
-//            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) { // Android 13+
-//                add(Manifest.permission.READ_MEDIA_VIDEO)
-//            }
-//        }
-//    }
 
-    // Khởi tạo permission request
-//    private val permissionRequest by lazy {
-//        permissionsBuilder(permissions).build()
-//    }
 
     override fun initViews() {
         super.initViews()
-//        val navHomeFragment = supportFragmentManager.findFragmentById(R.id.fragmentContainerView)
-//        val navController = navHomeFragment!!.findNavController()
-//        val popupMenu = PopupMenu(this, null)
-//        popupMenu.inflate(R.menu.bottom_menu)
-//        viewBinding.bottomBar.setupWithNavController(popupMenu.menu, navController)
 
         FileManager.deleteAllExportedVideos(this)
 
@@ -87,13 +62,6 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>()
                 else -> showBottomNavigationBar(false)
             }
         }
-
-
-
-        // Đăng ký listener cho permission request
-//        permissionRequest.addListener(this)
-
-//        startAnimationSettingActivity()
 
         // Xóa ảnh đã chọn trước đó
         FileManager.deleteAllImages(this)
@@ -117,13 +85,9 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>()
             }
         }
 
-        // Xử lý click import có check quyền
-//        viewBinding.apply {
-//            importBtn.setOnClickListener { checkPermissionsAndPickImage() }
-//            importLiveBtn.setOnClickListener { checkPermissionsAndPickVideo() }
-//        }
 
-        setUpToolBarView()
+
+
     }
 
     private fun showBottomNavigationBar(show: Boolean) {
@@ -139,107 +103,8 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>()
         }
     }
 
-//    private fun checkPermissionsAndPickImage() {
-//        if (permissionRequest.checkStatus().allGranted()) {
-//            pickImage()
-//        } else {
-//            permissionRequest.send()
-//        }
-//    }
-//
-//    private fun checkPermissionsAndPickVideo() {
-//        if (permissionRequest.checkStatus().allGranted()) {
-//            pickVideo()
-//        } else {
-//            permissionRequest.send()
-//        }
-//    }
 
-//    override fun onPermissionsResult(result: List<com.fondesa.kpermissions.PermissionStatus>) {
-//        when {
-//            result.anyPermanentlyDenied() -> showPermanentlyDeniedDialog()
-//            result.anyShouldShowRationale() -> showRationaleDialog()
-//            result.allGranted() -> pickImageOrVideo()
-//        }
-//    }
 
-//    private fun pickImageOrVideo() {
-//        if (viewBinding.importBtn.isPressed) {
-//            pickImage()
-//        } else if (viewBinding.importLiveBtn.isPressed) {
-//            pickVideo()
-//        }
-//    }
-//
-//    private fun pickImage() {
-//        imagePicker.pickImage { imagePath ->
-//            AppMemmory.currentImagePath = imagePath
-//            startActivity(Intent(this@HomeActivity, ShowWallpaperActivity::class.java))
-//        }
-//    }
-//
-//    private fun pickVideo() {
-//        videoPicker.pickVideo { videoPath ->
-//            AppMemmory.currentVideoPath = videoPath
-//            startActivity(Intent(this@HomeActivity, ShowLiveWallpaperActivity::class.java))
-//        }
-//    }
-//
-//    private fun showPermanentlyDeniedDialog() {
-//        // Hiển thị dialog hướng dẫn vào cài đặt cấp quyền
-//        Log.d("TAG", "showPermanentlyDeniedDialog: ")
-//        DialogManager.showPermissionWarning(
-//            this,
-//            getString(R.string.dialog_title_permission_denied),
-//            getString(R.string.dialog_description_permission_denied),
-//            onGoToSetting = {
-//               goSettings()
-//            },
-//            onCancel = {
-//            }
-//        )
-//    }
-//
-//    private fun showRationaleDialog() {
-//        // Hiển thị dialog giải thích lý do cần quyền
-//        Log.d("TAG", "showPermanentlyRationaleDialog: ")
-//        DialogManager.showPermissionWarning(
-//            this,
-//            getString(R.string.dialog_title_permission_rationale),
-//            getString(R.string.dialog_description_permission_rationale),
-//            onGoToSetting = {
-//                goSettings()
-//            },
-//            onCancel = {
-//            }
-//        )
-//
-//    }
-//
-//    private fun goSettings(){
-//        val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
-//            data = Uri.fromParts("package", packageName, null)
-//        }
-//        startActivity(intent)
-//    }
-
-    private fun setUpToolBarView() {
-        viewBinding.apply {
-            toolBar.tvTitle.text = getString(R.string.app_name)
-            toolBar.btnRight.visibility = View.VISIBLE
-            toolBar.btnLeft.visibility = View.GONE
-            toolBar.btnRightImg.setImageResource(R.drawable.icon_settings)
-            toolBar.tvTitle.setTextColor(resources.getColor(R.color.purple, theme))
-            toolBar.btnRightImg.setImageTintList(ColorStateList.valueOf(resources.getColor(R.color.white, theme)))
-            toolBar.tvTitle.typeface = Typeface.createFromAsset(assets, "fonts/belanosima.ttf")
-            toolBar.tvTitle.textSize = 28f
-        }
-
-        // Xử lý click vào nút Settings
-        viewBinding.toolBar.btnRight.setOnClickListener {
-            startActivity(Intent(this@HomeActivity, SettingsActivity::class.java))
-        }
-    }
 
 
 

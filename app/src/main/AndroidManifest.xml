@@ -19,6 +19,9 @@
         android:usesCleartextTraffic="true"
         tools:targetApi="31">
         <activity
+            android:name=".component.main.ui.features.InterestingActivity"
+            android:exported="false" />
+        <activity
             android:name=".component.main.ui.preview.DoubleWallpaperPreviewActivity"
             android:exported="false" />
         <activity
