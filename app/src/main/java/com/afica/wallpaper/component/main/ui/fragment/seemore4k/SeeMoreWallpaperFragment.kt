@@ -76,7 +76,7 @@ class SeeMoreWallpaperFragment : BaseFragment<FragmentSeeMoreWallpaperBinding>()
 
 
     private fun  setUpToolBar(){
-        viewBinding.toolBar.tvTitle.text = getString(R.string.discoverwallpapers)
+        viewBinding.toolBar.tvTitle.text = getString(R.string.fkwallpaper)
         viewBinding.toolBar.btnRight.visibility = View.VISIBLE
         viewBinding.toolBar.btnRightImg.visibility = View.GONE
 

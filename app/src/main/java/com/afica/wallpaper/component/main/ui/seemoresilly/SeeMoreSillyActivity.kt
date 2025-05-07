@@ -75,7 +75,7 @@ class SeeMoreSillyActivity : BaseActivity<ActivitySeeMoreSillyBinding>() {
         }
     }
     private fun  setUpToolBar(){
-        viewBinding.toolBar.tvTitle.text = getString(R.string.doublewallpaper)
+        viewBinding.toolBar.tvTitle.text = getString(R.string.sillysmile)
         viewBinding.toolBar.btnRight.visibility = View.VISIBLE
         viewBinding.toolBar.btnRightImg.visibility = View.GONE
         viewBinding.toolBar.btnRight.setOnClickListener {

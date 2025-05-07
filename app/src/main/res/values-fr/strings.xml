@@ -1,27 +1,29 @@
 <resources>
-    <string name="app_name" translatable="false">Wallpaper</string>
+    <string name="app_name" translatable="false">Smiley Wallpaper: 4k Wallpaper</string>
+    <string name="facebook_app_id" translatable="false">570472572678042</string>
+    <string name="facebook_client_token" translatable="false">d9b28254c620cc56bb347970a571cada</string>
 
-    <string name="english">Anglais</string>
-    <string name="vietnamese">Vietnamien</string>
-    <string name="hindi">Hindi</string>
-    <string name="spanish">Espagnol</string>
-    <string name="french">Français</string>
-    <string name="portuguese">Portugais</string>
+    <string name="english" translatable="false">Anglais</string>
+    <string name="vietnamese" translatable="false">Vietnamien</string>
+    <string name="hindi" translatable="false">Hindi</string>
+    <string name="spanish" translatable="false">Espagnol</string>
+    <string name="french" translatable="false">Français</string>
+    <string name="portuguese" translatable="false">Portugais</string>
     <string name="korean">Coréen</string>
     <string name="japan">Japon</string>
-    <string name="search">Rechercher</string>
-    <string name="language">Langue</string>
+    <string name="search" translatable="false">Rechercher</string>
+    <string name="language" translatable="false">Langue</string>
 
-    <string name="loading_ads">Chargement des annonces…</string>
+    <string name="loading_ads" translatable="false">Chargement des publicités…</string>
 
     <!--system-->
-    <string name="network_error_message">Pas de connexion réseau, veuillez réessayer !</string>
-    <string name="network_error">Erreur réseau</string>
-    <string name="try_again">Réessayer</string>
-    <string name="confirm_exit">Voulez-vous quitter ?</string>
-    <string name="exit">Quitter</string>
-    <string name="contain_ads">Cette action peut contenir de la publicité</string>
-    <string name="select_language_error">Veuillez sélectionner une langue</string>
+    <string name="network_error_message" translatable="false">Pas de connexion réseau, veuillez réessayer !</string>
+    <string name="network_error" translatable="false">Erreur réseau</string>
+    <string name="try_again" translatable="false">Réessayer</string>
+    <string name="confirm_exit" translatable="false">Voulez-vous quitter ?</string>
+    <string name="exit" translatable="false">Quitter</string>
+    <string name="contain_ads" translatable="false">Cette action peut contenir de la publicité</string>
+    <string name="select_language_error" translatable="false">Veuillez sélectionner une langue</string>
 
     <!--    Tittle Tool bars-->
     <string name="toolbar_title_settings">Paramètres</string>
@@ -33,7 +35,7 @@
 
     <!-- Onboarding Descriptions -->
     <string name="onboard_desc_1">Explorez une variété de fonds d\'écran souriants pour égayer votre écran !</string>
-    <string name="onboard_desc_2">Une variété de catégories et de styles de fonds d\'écran pour vous permettre de choisir et d\'utiliser.</string>
+    <string name="onboard_desc_2">Une variété de catégories et de styles de fonds d\'écran pour que vous puissiez choisir et utiliser.</string>
     <string name="onboard_desc_3">Fond d\'écran double unique pour votre téléphone</string>
 
     <!-- Onboarding Button Texts -->
@@ -42,17 +44,18 @@
 
     <!--    Settings Screen-->
     <string name="setting_language">Langue</string>
-    <string name="setting_ratingus">Nous noter</string>
-    <string name="setting_privacy">Paramètres de confidentialité</string>
+    <string name="setting_ratingus">Nous évaluer</string>
+    <string name="setting_privacy">Paramètre de politique</string>
     <string name="setting_shareapp">Partager l\'application</string>
-    <string name="setting_terms">Conditions et service</string>
+    <string name="setting_terms">Politique et confidentialité</string>
+    <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Bonjour fragment vide</string>
 
     <!--    bottom dialog set as-->
     <string name="dialog_setas">Définir comme :</string>
     <string name="dialog_home">Écran d\'accueil</string>
     <string name="dialog_lock">Écran de verrouillage</string>
-    <string name="dialog_both">Écran d\'accueil et de verrouillage</string>
+    <string name="dialog_both">Écran d\'accueil et écran de verrouillage</string>
 
     <!--    preview-->
     <string name="apply">Appliquer</string>
@@ -64,10 +67,10 @@
     <string name="importlive">Importer des fonds animés</string>
 
     <!--dialog-->
-    <string name="thanks_for_rating">Merci pour votre notation ! Nous apprécions votre retour.</string>
+    <string name="thanks_for_rating">Merci pour votre retour</string>
     <string name="please_select_rating">Veuillez sélectionner une note avant de soumettre</string>
     <string name="choose_one">Choisir un</string>
-    <string name="dialog_rating_title">Comment évalueriez-vous notre application ?</string>
+    <string name="dialog_rating_title">Comment évalueriez-vous notre expérience d\'application ?</string>
 
     <!-- Dialog Warning -->
     <string name="dialog_button_cancel">Annuler</string>
@@ -88,14 +91,14 @@
     <string name="size">Taille</string>
     <string name="animationsetting">Paramètre d\'animation</string>
     <string name="home">Accueil</string>
-    <string name="favorite">Favoris</string>
+    <string name="favorite">Favori</string>
     <string name="history">Historique</string>
     <string name="discoverwallpapers">Découvrir des fonds</string>
     <string name="seemore">Voir plus</string>
     <string name="sillysmile">Sourire idiot</string>
     <string name="fkwallpaper">Fond 4K</string>
     <string name="doublewallpaper">Fond double</string>
-    <string name="favoritewallpaper">Fonds favoris</string>
+    <string name="favoritewallpaper">Fond favori</string>
     <string name="lockscreen">Écran de verrouillage</string>
     <string name="viewdoublewallpaper">Voir fond double</string>
     <string name="homescreen">Écran d\'accueil</string>
@@ -106,8 +109,8 @@
     <string name="set_lock_wallpaper_success">Fond d\'écran de verrouillage appliqué avec succès.</string>
     <string name="set_lock_wallpaper_failed">Échec de l\'application du fond d\'écran de verrouillage.</string>
     <string name="areusure">Êtes-vous sûr ?</string>
-    <string name="removeorno">Êtes-vous sûr de vouloir supprimer le fond de cette catégorie ?</string>
-    <string name="ok">OK</string>
+    <string name="removeorno">Êtes-vous sûr de vouloir supprimer le fond d\'écran dans cette catégorie ?</string>
+    <string name="ok">Ok</string>
     <string name="applysuccess">Appliqué avec succès</string>
     <string name="share">Partager</string>
     <string name="share_app">Partager l\'application\n</string>
@@ -116,5 +119,13 @@
     <string name="doublee">Double</string>
     <string name="submit">Soumettre</string>
     <string name="later">Plus tard</string>
-
+    <string name="morewall">Plus de fonds d\'écran attendent d\'être explorés</string>
+    <string name="explorenow">Explorer maintenant</string>
+    <string name="feature_title_1">Découverte de fonds</string>
+    <string name="feature_title_2">Fond double</string>
+    <string name="feature_title_3">Favori</string>
+    <string name="feature_des_1">Explorez une variété de fonds d\'écran pour égayer votre écran !</string>
+    <string name="feature_des_2">Fond d\'écran double unique</string>
+    <string name="feature_des_3">Enregistrez vos fonds d\'écran préférés</string>
+    <string name="features">Fonctionnalités</string>
 </resources>

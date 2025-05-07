@@ -52,6 +52,10 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
             btnSeemore3.setSafeOnClickListener {
                 startSeeMoreDoulbeActivity()
             }
+
+            btnExplore.setSafeOnClickListener {
+                findNavController().navigate(R.id.action_homeFragment_to_seeMoreWallpaperFragment)
+            }
         }
 
         viewBinding.recyclerView1.setItemViewCacheSize(5)
