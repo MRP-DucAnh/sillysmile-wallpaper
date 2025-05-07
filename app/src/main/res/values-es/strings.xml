@@ -128,4 +128,5 @@
     <string name="feature_des_2">Fondo de pantalla doble único</string>
     <string name="feature_des_3">Guarda tus fondos de pantalla favoritos</string>
     <string name="features">Características</string>
+    <string name="position">Posición</string>
 </resources>

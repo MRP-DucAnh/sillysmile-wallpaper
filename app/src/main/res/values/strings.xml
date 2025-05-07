@@ -130,5 +130,6 @@
     <string name="feature_des_2">Unique double wallpaper</string>
     <string name="feature_des_3">Save your favourite wallpapers</string>
     <string name="features">Features</string>
+    <string name="position">Position</string>
 
 </resources>
