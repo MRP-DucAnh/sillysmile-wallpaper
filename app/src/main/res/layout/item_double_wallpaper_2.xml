@@ -50,11 +50,11 @@ xmlns:app="http://schemas.android.com/apk/res-auto">
             />
 
         <View
-            android:layout_width="0.8dp"
+            android:layout_width="2.8dp"
             android:layout_height="match_parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            android:background="@color/stroke_color"
+            android:background="#080405"
             />
 
     </androidx.constraintlayout.widget.ConstraintLayout>

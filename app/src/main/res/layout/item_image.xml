@@ -12,9 +12,10 @@
         app:layout_constraintTop_toTopOf="parent"
         app:cardCornerRadius="10dp"
         app:layout_constraintStart_toStartOf="parent"
-        app:strokeWidth="0.8dp"
+        app:strokeWidth="0.1dp"
         app:strokeColor="@color/stroke_color_unselected"
-        android:layout_margin="5dp"
+        android:layout_marginHorizontal="5dp"
+        android:layout_marginVertical="10dp"
         >
 
         <ImageView

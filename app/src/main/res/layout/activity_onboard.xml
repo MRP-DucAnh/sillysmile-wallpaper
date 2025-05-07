@@ -52,7 +52,7 @@
                 android:id="@+id/tv2"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/text_pink_color"
+                android:textColor="@color/text_color"
                 android:text="Change the wallpaper after certain interval"
                 android:layout_marginHorizontal="36dp"
                 android:textAlignment="center"

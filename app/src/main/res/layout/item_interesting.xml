@@ -64,7 +64,9 @@
         <androidx.appcompat.widget.SwitchCompat
             android:id="@+id/switchBtn"
             android:layout_width="wrap_content"
-            android:layout_height="60dp"
+            android:layout_height="wrap_content"
+            android:scaleX="1.5"
+            android:scaleY="1.5"
             android:backgroundTint="@color/light_white_color"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"

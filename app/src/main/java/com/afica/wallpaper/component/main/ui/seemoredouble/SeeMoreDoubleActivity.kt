@@ -73,7 +73,7 @@ class SeeMoreDoubleActivity : BaseActivity<ActivitySeeMoreDoubleBinding>() {
                     val spacing = 16
                     outRect.left = spacing / 2
                     outRect.right = spacing / 2
-                    outRect.bottom = spacing / 2
+                    outRect.bottom = spacing
                 }
             })
         }

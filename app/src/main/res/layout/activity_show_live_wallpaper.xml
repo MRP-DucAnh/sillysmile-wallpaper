@@ -26,7 +26,7 @@
         android:overScrollMode="never"
         app:layout_constraintTop_toBottomOf="@+id/toolBar"
 
-        android:layout_marginStart="20dp"
+
         android:layout_marginTop="10dp"
 
         />

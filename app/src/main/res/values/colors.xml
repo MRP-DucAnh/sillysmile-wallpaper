@@ -25,7 +25,7 @@
     <color name="text_black_color">#1B1B1B</color>
 
     <color name="background_card_dark_color">#232323</color>
-    <color name="dialog_background">#99080405</color>
+    <color name="dialog_background">#080405</color>
     <color name="line_color">#363C3C43</color>
 
     <color name="color_main">#797AFE</color>

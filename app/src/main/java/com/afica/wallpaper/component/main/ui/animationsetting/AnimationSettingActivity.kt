@@ -289,7 +289,7 @@ class AnimationSettingActivity : BaseActivity<ActivityAnimationSettingBinding>()
 
                 hideViewWhenRecord(false)
                 if (file != null) {
-                    Toast.makeText(this, "Saved to: ${file.absolutePath}", Toast.LENGTH_LONG).show()
+//                    Toast.makeText(this, "Saved to: ${file.absolutePath}", Toast.LENGTH_LONG).show()
                     viewModel._exportedLiveWallpaperPath.value = file.absolutePath
 
                     // Ghi đường dẫn video vào file "URL" trước khi gọi Service
