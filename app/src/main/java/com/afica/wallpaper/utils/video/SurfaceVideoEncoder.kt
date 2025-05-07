@@ -1,14 +1,11 @@
 package com.afica.wallpaper.utils.video
 
 import android.graphics.Bitmap
-import android.media.MediaCodec
-import android.media.MediaCodecInfo
-import android.media.MediaCodecList
-import android.media.MediaFormat
-import android.media.MediaMuxer
+import android.graphics.Rect
+import android.media.*
 import android.util.Log
+import android.view.Surface
 import java.io.File
-import java.nio.ByteBuffer
 
 class SurfaceVideoEncoder(
     private val width: Int,
@@ -22,10 +19,12 @@ class SurfaceVideoEncoder(
 
     private val mimeType = "video/avc"
     private val bitRate = 4_000_000
-    private val iFrameInterval = 1 // seconds between key frames
+    private val iFrameInterval = 1
 
     private lateinit var mediaCodec: MediaCodec
     private lateinit var mediaMuxer: MediaMuxer
+    private lateinit var inputSurface: Surface
+
     private var trackIndex = -1
     private var muxerStarted = false
     private var presentationTimeUs = 0L
@@ -33,29 +32,22 @@ class SurfaceVideoEncoder(
     @Synchronized
     fun start() {
         try {
-            val codecInfo = selectCodec(mimeType) ?: throw RuntimeException("No suitable codec found")
-            val capabilities = codecInfo.getCapabilitiesForType(mimeType)
-            val supportedColorFormats = capabilities.colorFormats
+            val safeWidth = 720
+            val safeHeight = 1280
+            val safeFps = 30
+            val safeBitrate = 2_000_000
 
-            val colorFormat = when {
-                supportedColorFormats.contains(MediaCodecInfo.CodecCapabilities.COLOR_FormatYUV420SemiPlanar) ->
-                    MediaCodecInfo.CodecCapabilities.COLOR_FormatYUV420SemiPlanar
-                supportedColorFormats.contains(MediaCodecInfo.CodecCapabilities.COLOR_FormatYUV420Planar) ->
-                    MediaCodecInfo.CodecCapabilities.COLOR_FormatYUV420Planar
-                else -> throw RuntimeException("No supported YUV420 color format found")
+            val format = MediaFormat.createVideoFormat(mimeType, safeWidth, safeHeight).apply {
+                setInteger(MediaFormat.KEY_COLOR_FORMAT, MediaCodecInfo.CodecCapabilities.COLOR_FormatSurface)
+                setInteger(MediaFormat.KEY_BIT_RATE, safeBitrate)
+                setInteger(MediaFormat.KEY_FRAME_RATE, safeFps)
+                setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, 1)
             }
-
-            val format = MediaFormat.createVideoFormat(mimeType, width, height).apply {
-                setInteger(MediaFormat.KEY_COLOR_FORMAT, colorFormat)
-                setInteger(MediaFormat.KEY_BIT_RATE, bitRate)
-                setInteger(MediaFormat.KEY_FRAME_RATE, fps)
-                setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, iFrameInterval)
-            }
-
 
 
             mediaCodec = MediaCodec.createEncoderByType(mimeType).apply {
                 configure(format, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
+                inputSurface = createInputSurface()
                 start()
             }
 
@@ -68,24 +60,15 @@ class SurfaceVideoEncoder(
     @Synchronized
     fun encodeFrame(bitmap: Bitmap) {
         try {
-            val inputBufferIndex = mediaCodec.dequeueInputBuffer(TIMEOUT_USEC)
-            if (inputBufferIndex >= 0) {
-                val inputBuffer = mediaCodec.getInputBuffer(inputBufferIndex) ?: return
-                inputBuffer.clear()
+            val canvas = inputSurface.lockCanvas(null)
 
-                val yuvData = convertBitmapToNV21(bitmap)
-                inputBuffer.put(yuvData)
+            // Scale bitmap phù hợp kích thước inputSurface
+            val dstRect = Rect(0, 0, canvas.width, canvas.height)
+            canvas.drawBitmap(bitmap, null, dstRect, null)
 
-                mediaCodec.queueInputBuffer(
-                    inputBufferIndex,
-                    0,
-                    yuvData.size,
-                    presentationTimeUs,
-                    0
-                )
-                presentationTimeUs += 1_000_000 / fps
-            }
+            inputSurface.unlockCanvasAndPost(canvas)
 
+            presentationTimeUs += 1_000_000 / fps
             drainEncoder(false)
         } catch (e: Exception) {
             Log.e("SurfaceVideoEncoder", "Error encoding frame: ${e.message}")
@@ -95,22 +78,10 @@ class SurfaceVideoEncoder(
     @Synchronized
     fun stop(onStopped: () -> Unit) {
         try {
-            // Signal end of stream
-            val inputBufferIndex = mediaCodec.dequeueInputBuffer(TIMEOUT_USEC)
-            if (inputBufferIndex >= 0) {
-                mediaCodec.queueInputBuffer(
-                    inputBufferIndex,
-                    0,
-                    0,
-                    presentationTimeUs,
-                    MediaCodec.BUFFER_FLAG_END_OF_STREAM
-                )
-            }
-
-            // Drain remaining output
             drainEncoder(true)
 
-            // Release resources
+            inputSurface.release()
+
             if (muxerStarted) {
                 mediaMuxer.stop()
                 mediaMuxer.release()
@@ -127,6 +98,10 @@ class SurfaceVideoEncoder(
 
     private fun drainEncoder(endOfStream: Boolean) {
         val bufferInfo = MediaCodec.BufferInfo()
+        if (endOfStream) {
+            mediaCodec.signalEndOfInputStream()
+        }
+
         while (true) {
             val outputBufferIndex = mediaCodec.dequeueOutputBuffer(bufferInfo, TIMEOUT_USEC)
             when {
@@ -164,54 +139,4 @@ class SurfaceVideoEncoder(
             }
         }
     }
-
-    private fun convertBitmapToNV21(bitmap: Bitmap): ByteArray {
-        val argb = IntArray(width * height)
-        bitmap.getPixels(argb, 0, width, 0, 0, width, height)
-
-        val yuv = ByteArray(width * height * 3 / 2)
-        val yIndex = 0
-        val uvIndex = width * height
-
-        for (y in 0 until height) {
-            for (x in 0 until width) {
-                val pixel = argb[y * width + x]
-                val r = (pixel shr 16) and 0xff
-                val g = (pixel shr 8) and 0xff
-                val b = pixel and 0xff
-
-                // Convert to YUV
-                val yValue = (66 * r + 129 * g + 25 * b + 128 shr 8) + 16
-                yuv[yIndex + y * width + x] = yValue.toByte()
-
-                if (y % 2 == 0 && x % 2 == 0) {
-                    val u = (-38 * r - 74 * g + 112 * b + 128 shr 8) + 128
-                    val v = (112 * r - 94 * g - 18 * b + 128 shr 8) + 128
-                    yuv[uvIndex + (y / 2) * width + (x and 1.inv())] = u.toByte()
-                    yuv[uvIndex + (y / 2) * width + (x and 1.inv()) + 1] = v.toByte()
-                }
-            }
-        }
-        return yuv
-    }
-
-    private fun selectCodec(mimeType: String): MediaCodecInfo? {
-        val codecCount = MediaCodecList.getCodecCount()
-        for (i in 0 until codecCount) {
-            val codecInfo = MediaCodecList.getCodecInfoAt(i)
-
-            if (!codecInfo.isEncoder) {
-                continue
-            }
-
-            val types = codecInfo.supportedTypes
-            for (type in types) {
-                if (type.equals(mimeType, ignoreCase = true)) {
-                    return codecInfo
-                }
-            }
-        }
-        return null
-    }
-
 }
