@@ -24,24 +24,6 @@ class FavoriteSillySmileTabAdapter (
     BaseSillySmileGroupAdapter2<LiveWallpaperModel>(context) {
 
 
-
-
-
-    private fun loadVideoThumbnailFromAssets(videoAssetPath: String, imageView: ImageView) {
-        try {
-            val afd = context.assets.openFd(videoAssetPath)
-            val retriever = android.media.MediaMetadataRetriever()
-            retriever.setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
-            val bitmap = retriever.getFrameAtTime(1_300_000) // 1s
-            imageView.setImageBitmap(bitmap)
-            retriever.release()
-            afd.close()
-        } catch (e: Exception) {
-            e.printStackTrace()
-            imageView.setImageResource(R.drawable.loading)
-        }
-    }
-
     override fun loadThumbnail(
         context: Context,
         item: LiveWallpaperModel?,
