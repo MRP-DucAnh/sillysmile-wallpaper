@@ -9,7 +9,7 @@ plugins {
     id("com.google.dagger.hilt.android")
     id("org.jetbrains.kotlin.kapt")
     id("kotlin-parcelize")
-    id("kotlin-kapt")
+
 //    id("com.google.gms.google-services")
     id("com.google.firebase.crashlytics")
     id("com.google.gms.google-services")
@@ -285,17 +285,13 @@ dependencies {
 
     //skeleton load
     implementation ("com.faltenreich:skeletonlayout:5.0.0")
+
+
+
 }
 
 // Allow references to generated code
 kapt {
     correctErrorTypes = true
 }}
-dependencies {
-    implementation("androidx.appcompat:appcompat:1.7.0")
-    implementation("com.google.android.material:material:1.12.0")
-    implementation("androidx.activity:activity:1.10.1")
-    implementation("androidx.constraintlayout:constraintlayout:2.2.1")
-    implementation("com.google.firebase:firebase-analytics:22.4.0")
-    implementation("com.google.firebase:firebase-crashlytics:19.4.3")
-}
+

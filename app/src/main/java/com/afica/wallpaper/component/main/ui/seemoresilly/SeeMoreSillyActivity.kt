@@ -6,8 +6,10 @@ import android.view.View
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContentProviderCompat.requireContext
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.StaggeredGridLayoutManager
 import com.afica.wallpaper.R
 import com.afica.wallpaper.base.activity.BaseActivity
@@ -28,13 +30,14 @@ class SeeMoreSillyActivity : BaseActivity<ActivitySeeMoreSillyBinding>() {
 
     private val viewModel: SeeMoreSillyViewModel by viewModels()
 
-    private lateinit var wallpaperAdapter: SeeMoreSillyAdapter
+    private lateinit var wallpaperAdapter: SillySmileGroupAdapter
 
     override fun provideViewBinding(): ActivitySeeMoreSillyBinding {
         return ActivitySeeMoreSillyBinding.inflate(layoutInflater)
     }
     override fun initViews() {
         super.initViews()
+        wallpaperAdapter = SillySmileGroupAdapter(this)
         setupRecyclerView()
         setUpToolBar()
     }
@@ -48,7 +51,7 @@ class SeeMoreSillyActivity : BaseActivity<ActivitySeeMoreSillyBinding>() {
         super.initObserver()
 
         viewModel.sillySmiles.observe(this) { sillySmiles ->
-            wallpaperAdapter.setData(ArrayList(sillySmiles))
+            wallpaperAdapter.setData(sillySmiles)
         }
 
         wallpaperAdapter.onClick = { wallpaper ->
@@ -59,21 +62,17 @@ class SeeMoreSillyActivity : BaseActivity<ActivitySeeMoreSillyBinding>() {
     }
 
     private fun setupRecyclerView() {
-        wallpaperAdapter = SeeMoreSillyAdapter(this)
-        val layoutManager = StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL)
-        layoutManager.gapStrategy = StaggeredGridLayoutManager.GAP_HANDLING_NONE
 
         viewBinding.recyclerView.apply {
-            this.layoutManager = layoutManager
+            this.layoutManager = androidx.recyclerview.widget.LinearLayoutManager(this@SeeMoreSillyActivity)
             adapter = wallpaperAdapter
-            setHasFixedSize(true)
-            itemAnimator = null
 
-            viewTreeObserver.addOnGlobalLayoutListener {
-                layoutManager.invalidateSpanAssignments()
-            }
         }
+
     }
+
+
+
     private fun  setUpToolBar(){
         viewBinding.toolBar.tvTitle.text = getString(R.string.sillysmile)
         viewBinding.toolBar.btnRight.visibility = View.VISIBLE
