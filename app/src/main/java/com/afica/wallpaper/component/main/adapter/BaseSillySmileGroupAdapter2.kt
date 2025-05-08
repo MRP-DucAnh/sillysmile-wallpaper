@@ -222,7 +222,7 @@ abstract class BaseSillySmileGroupAdapter2<T>(
 
             set.clear(cardViewSmall2.id, ConstraintSet.START)
             set.clear(cardViewSmall2.id, ConstraintSet.END)
-            set.connect(cardViewSmall2.id, ConstraintSet.START, guideline.id, ConstraintSet.END)
+            set.connect(cardViewSmall2.id, ConstraintSet.START, guideline.id, ConstraintSet.END, margin)
             set.connect(cardViewSmall2.id, ConstraintSet.END, ConstraintSet.PARENT_ID, ConstraintSet.END)
         } else {
             set.clear(cardViewLarge.id, ConstraintSet.START)
@@ -238,7 +238,7 @@ abstract class BaseSillySmileGroupAdapter2<T>(
             set.clear(cardViewSmall2.id, ConstraintSet.START)
             set.clear(cardViewSmall2.id, ConstraintSet.END)
             set.connect(cardViewSmall2.id, ConstraintSet.START, ConstraintSet.PARENT_ID, ConstraintSet.START)
-            set.connect(cardViewSmall2.id, ConstraintSet.END, guideline.id, ConstraintSet.START)
+            set.connect(cardViewSmall2.id, ConstraintSet.END, guideline.id, ConstraintSet.START, margin)
         }
 
         set.applyTo(binding.root)

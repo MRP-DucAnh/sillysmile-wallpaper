@@ -38,8 +38,7 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>()
         return ActivityHomeBinding.inflate(layoutInflater)
     }
 
-    private lateinit var imagePicker: ImagePicker
-    private lateinit var videoPicker: VideoPicker
+
 
 
 
@@ -66,24 +65,7 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>()
         // Xóa ảnh đã chọn trước đó
         FileManager.deleteAllImages(this)
 
-        // Khởi tạo ImagePicker và VideoPicker
-        imagePicker = ImagePicker(this)
-        videoPicker = VideoPicker(this)
 
-        viewBinding.apply {
-            importBtn.setOnClickListener {
-                        imagePicker.pickImage { imagePath ->
-                            AppMemmory.currentImagePath = imagePath
-                            startShowWallpaperActivity()
-                        }
-            }
-            importLiveBtn.setOnClickListener {
-                        videoPicker.pickVideo { videoPath ->
-                            AppMemmory.currentVideoPath = videoPath
-                            startShowLiveWallpaperActivity()
-                        }
-            }
-        }
 
 
 
