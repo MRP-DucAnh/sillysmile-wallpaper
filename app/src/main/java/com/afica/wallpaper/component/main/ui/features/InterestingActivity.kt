@@ -38,7 +38,7 @@ class InterestingActivity : BaseActivity<ActivityInterestingBinding>() {
         super.initViews()
 //        NativeAdsUtils.loadAndShowNativeFeature(this, this, viewBinding.frAdsNative,viewBinding.shimmerContainerNative.shimmerContainerNative)
 //        viewBinding.shimmerContainerNative.cta.visibility = View.GONE
-//        viewBinding.nextBtn.visibility = View.GONE
+        viewBinding.nextBtn.visibility = View.GONE
         interestingAdapter = InterestingAdapter(this)
 
         viewBinding.recyclerView.apply {
@@ -50,7 +50,7 @@ class InterestingActivity : BaseActivity<ActivityInterestingBinding>() {
                 item ->
             // Khi bật switch thì show CTA của native ad
 //            viewBinding.shimmerContainerNative.cta.visibility = View.VISIBLE
-//            viewBinding.nextBtn.visibility = View.VISIBLE
+            viewBinding.nextBtn.visibility = View.VISIBLE
         }
 
         viewBinding.nextBtn.setSafeOnClickListener {
