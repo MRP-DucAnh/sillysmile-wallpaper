@@ -9,16 +9,14 @@ plugins {
     id("com.google.dagger.hilt.android")
     id("org.jetbrains.kotlin.kapt")
     id("kotlin-parcelize")
-
-//    id("com.google.gms.google-services")
     id("com.google.firebase.crashlytics")
     id("com.google.gms.google-services")
-//    id("com.google.gms.google-services")
+
 }
 
-//val adsConfig = rootProject.file("adsconfig.properties")
-//val adsConfigProperties = Properties()
-//adsConfigProperties.load(FileInputStream(adsConfig))
+val adsConfig = rootProject.file("adsconfig.properties")
+val adsConfigProperties = Properties()
+adsConfigProperties.load(FileInputStream(adsConfig))
 
 android {
     namespace = "com.afica.wallpaper"
@@ -118,62 +116,44 @@ android {
         )
     }
 
-//    flavorDimensions +="default"
-//    productFlavors {
-//        create("appDebug") {
-//            manifestPlaceholders["ad_app_id"] = "ca-app-pub-3940256099942544~3347511713"
-//
-//            buildConfigField("String", "inter_splash", adsConfigProperties.getProperty("inter_splash_debug"))
-//            buildConfigField("String", "inter_splash_2f", adsConfigProperties.getProperty("inter_splash_2f_debug"))
-//            buildConfigField("String", "native_language_1_1", adsConfigProperties.getProperty("native_language_1_1_debug"))
-//            buildConfigField("String", "native_language_1_2", adsConfigProperties.getProperty("native_language_1_2_debug"))
-//            buildConfigField("String", "native_onboarding1_1", adsConfigProperties.getProperty("native_onboarding1_1_debug"))
-//            buildConfigField("String", "native_onboarding1_2", adsConfigProperties.getProperty("native_onboarding1_2_debug"))
-//            buildConfigField("String", "appopen_resume", adsConfigProperties.getProperty("appopen_resume_debug"))
-//            buildConfigField("String", "inter_home", adsConfigProperties.getProperty("inter_home_debug"))
-//            buildConfigField("String", "native_feature", adsConfigProperties.getProperty("native_feature_debug"))
-//            buildConfigField("String", "banner_splash", adsConfigProperties.getProperty("banner_splash_debug"))
-//            buildConfigField("String", "native_full_screen", adsConfigProperties.getProperty("native_full_screen_debug"))
-//            buildConfigField("String", "native_full_screen_2f", adsConfigProperties.getProperty("native_full_screen_2f_debug"))
-//            buildConfigField("String", "banner_all", adsConfigProperties.getProperty("banner_all_debug"))
-//            buildConfigField("String", "native_language_2_1", adsConfigProperties.getProperty("native_language_1_1_debug"))
-//            buildConfigField("String", "native_language_2_2", adsConfigProperties.getProperty("native_language_1_2_debug"))
-//            buildConfigField("String", "native_onboarding_2_1", adsConfigProperties.getProperty("native_onboarding1_1_debug"))
-//            buildConfigField("String", "native_onboarding_2_2", adsConfigProperties.getProperty("native_onboarding1_2_debug"))
-//            buildConfigField("String", "native_full_screen_2_1", adsConfigProperties.getProperty("native_full_screen_debug"))
-//            buildConfigField("String", "native_full_screen_2f_2", adsConfigProperties.getProperty("native_full_screen_2f_debug"))
-//            buildConfigField("String", "native_feature_2", adsConfigProperties.getProperty("native_feature_debug"))
-//
-//            buildConfigField("Boolean", "build_debug", "true")
-//        }
-//
-//        create("appProduct") {
-//            manifestPlaceholders["ad_app_id"] = "ca-app-pub-7121787699260095~7434168279"
-//
-//            buildConfigField("String", "inter_splash", adsConfigProperties.getProperty("inter_splash"))
-//            buildConfigField("String", "inter_splash_2f", adsConfigProperties.getProperty("inter_splash_2f"))
-//            buildConfigField("String", "native_language_1_1", adsConfigProperties.getProperty("native_language_1_1"))
-//            buildConfigField("String", "native_language_1_2", adsConfigProperties.getProperty("native_language_1_2"))
-//            buildConfigField("String", "native_onboarding1_1", adsConfigProperties.getProperty("native_onboarding1_1"))
-//            buildConfigField("String", "native_onboarding1_2", adsConfigProperties.getProperty("native_onboarding1_2"))
-//            buildConfigField("String", "appopen_resume", adsConfigProperties.getProperty("appopen_resume"))
-//            buildConfigField("String", "inter_home", adsConfigProperties.getProperty("inter_home"))
-//            buildConfigField("String", "native_feature", adsConfigProperties.getProperty("native_feature"))
-//            buildConfigField("String", "banner_splash", adsConfigProperties.getProperty("banner_splash"))
-//            buildConfigField("String", "native_full_screen", adsConfigProperties.getProperty("native_full_screen"))
-//            buildConfigField("String", "native_full_screen_2f", adsConfigProperties.getProperty("native_full_screen_2f"))
-//            buildConfigField("String", "banner_all", adsConfigProperties.getProperty("banner_all"))
-//            buildConfigField("String", "native_language_2_1", adsConfigProperties.getProperty("native_language_2_1"))
-//            buildConfigField("String", "native_language_2_2", adsConfigProperties.getProperty("native_language_2_2"))
-//            buildConfigField("String", "native_onboarding_2_1", adsConfigProperties.getProperty("native_onboarding_2_1"))
-//            buildConfigField("String", "native_onboarding_2_2", adsConfigProperties.getProperty("native_onboarding_2_2"))
-//            buildConfigField("String", "native_full_screen_2_1", adsConfigProperties.getProperty("native_full_screen_2_1"))
-//            buildConfigField("String", "native_full_screen_2f_2", adsConfigProperties.getProperty("Native_full_screen_2f_2"))
-//            buildConfigField("String", "native_feature_2", adsConfigProperties.getProperty("native_feature_2"))
-//
-//            buildConfigField("Boolean", "build_debug", "false")
-//        }
-//    }
+    flavorDimensions += "default"
+    productFlavors {
+        create("appDebug") {
+            manifestPlaceholders["ad_app_id"] = "ca-app-pub-3940256099942544~3347511713"
+            buildConfigField("String", "inter_home", adsConfigProperties.getProperty("inter_home_debug"))
+            buildConfigField("String", "appopen_resume", adsConfigProperties.getProperty("appopen_resume_debug"))
+            buildConfigField("String", "banner_all", adsConfigProperties.getProperty("banner_all_debug"))
+            buildConfigField("String", "banner_splash", adsConfigProperties.getProperty("banner_splash_debug"))
+            buildConfigField("String", "inter_splash", adsConfigProperties.getProperty("inter_splash_debug"))
+            buildConfigField("String", "inter_splash_2f", adsConfigProperties.getProperty("inter_splash_2f_debug"))
+            buildConfigField("String", "native_full_screen", adsConfigProperties.getProperty("native_full_screen_debug"))
+            buildConfigField("String", "native_full_screen_2f", adsConfigProperties.getProperty("native_full_screen_2f_debug"))
+            buildConfigField("String", "native_language_1_1", adsConfigProperties.getProperty("native_language_1_1_debug"))
+            buildConfigField("String", "native_language_1_2", adsConfigProperties.getProperty("native_language_1_2_debug"))
+            buildConfigField("String", "native_onboarding1_1", adsConfigProperties.getProperty("native_onboarding1_1_debug"))
+            buildConfigField("String", "native_onboarding1_2", adsConfigProperties.getProperty("native_onboarding1_2_debug"))
+            buildConfigField("String", "native_permission", adsConfigProperties.getProperty("native_permission_debug"))
+            buildConfigField("Boolean", "build_debug", "true")
+        }
+
+        create("appProduct") {
+            manifestPlaceholders["ad_app_id"] = "ca-app-pub-7121787699260095~1972182900"
+            buildConfigField("String", "inter_home", adsConfigProperties.getProperty("inter_home"))
+            buildConfigField("String", "appopen_resume", adsConfigProperties.getProperty("appopen_resume"))
+            buildConfigField("String", "banner_all", adsConfigProperties.getProperty("banner_all"))
+            buildConfigField("String", "banner_splash", adsConfigProperties.getProperty("banner_splash"))
+            buildConfigField("String", "inter_splash", adsConfigProperties.getProperty("inter_splash"))
+            buildConfigField("String", "inter_splash_2f", adsConfigProperties.getProperty("inter_splash_2f"))
+            buildConfigField("String", "native_full_screen", adsConfigProperties.getProperty("native_full_screen"))
+            buildConfigField("String", "native_full_screen_2f", adsConfigProperties.getProperty("native_full_screen_2f"))
+            buildConfigField("String", "native_language_1_1", adsConfigProperties.getProperty("native_language_1_1"))
+            buildConfigField("String", "native_language_1_2", adsConfigProperties.getProperty("native_language_1_2"))
+            buildConfigField("String", "native_onboarding1_1", adsConfigProperties.getProperty("native_onboarding1_1"))
+            buildConfigField("String", "native_onboarding1_2", adsConfigProperties.getProperty("native_onboarding1_2"))
+            buildConfigField("String", "native_permission", adsConfigProperties.getProperty("native_permission"))
+            buildConfigField("Boolean", "build_debug", "false")
+        }
+    }
 
 
 
@@ -274,9 +254,15 @@ dependencies {
     implementation ("com.google.android.exoplayer:exoplayer-ui:2.19.1")
 
     //mobile ads
-//    implementation("com.google.android.gms:play-services-ads:24.2.0")
-//    implementation("com.google.ads.mediation:pangle:6.5.0.8.0") //Pangle
-//    implementation("com.google.ads.mediation:mintegral:16.9.61.0")
+    implementation("com.google.android.gms:play-services-ads:24.1.0")
+    implementation("com.google.ads.mediation:pangle:6.5.0.4.1") //Pangle
+    implementation("com.google.ads.mediation:mintegral:16.9.41.1")
+
+    //FacebookSDK
+    implementation("com.facebook.android:facebook-android-sdk:16.0.0")
+
+    //Mediation
+    implementation("com.google.ads.mediation:facebook:6.14.0.0")
 
 //    implementation ("com.arthenica:ffmpeg-kit-full:6.0")
 

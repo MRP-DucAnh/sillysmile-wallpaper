@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name" translatable="false">Smiley Wallpaper: 4k Wallpaper</string>
-    <string name="facebook_app_id" translatable="false">570472572678042</string>
-    <string name="facebook_client_token" translatable="false">d9b28254c620cc56bb347970a571cada</string>
+    <string name="facebook_app_id" translatable="false">1019727493597004</string>
+    <string name="facebook_client_token" translatable="false">4c7e32e7d8a2f54bdd2ea9adcfebf120</string>
 
     <string name="english" translatable="false">English</string>
     <string name="vietnamese" translatable="false">Vietnamese</string>
