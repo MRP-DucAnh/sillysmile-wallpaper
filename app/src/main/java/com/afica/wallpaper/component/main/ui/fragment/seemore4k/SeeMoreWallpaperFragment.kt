@@ -10,6 +10,7 @@ import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.StaggeredGridLayoutManager
 import com.afica.wallpaper.R
 import com.afica.wallpaper.base.fragment.BaseFragment
+import com.afica.wallpaper.component.main.ui.seemoresilly.SeeMoreSillyActivity
 import com.afica.wallpaper.component.main.ui.viewwallpaperactivity.ShowWallpaperActivity
 import com.afica.wallpaper.data.AppMemmory
 import com.afica.wallpaper.databinding.FragmentSeeMoreWallpaperBinding
@@ -43,12 +44,6 @@ class SeeMoreWallpaperFragment : BaseFragment<FragmentSeeMoreWallpaperBinding>()
         super.initObserver()
         observeViewModel()
 
-
-        wallpaperAdapter.onClick = { wallpaper ->
-            AppMemmory.currentWallpaper = wallpaper
-            AppMemmory.sourceWallpaper = "all"
-            startActivity(Intent(requireContext(), ShowWallpaperActivity::class.java))
-        }
     }
 
     override fun initData() {
@@ -58,19 +53,15 @@ class SeeMoreWallpaperFragment : BaseFragment<FragmentSeeMoreWallpaperBinding>()
 
 
     private fun setupRecyclerView() {
-        wallpaperAdapter = SeeMoreWallpaperAdapter(requireContext())
-        val layoutManager = StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL)
-        layoutManager.gapStrategy = StaggeredGridLayoutManager.GAP_HANDLING_NONE
-
+        wallpaperAdapter = SeeMoreWallpaperAdapter(requireContext()){ wallpaper ->
+            AppMemmory.currentWallpaper = wallpaper
+            AppMemmory.sourceWallpaper = "all"
+            startActivity(Intent(requireContext(), ShowWallpaperActivity::class.java))
+        }
         viewBinding.recyclerView.apply {
-            this.layoutManager = layoutManager
+            this.layoutManager = androidx.recyclerview.widget.LinearLayoutManager(requireContext())
             adapter = wallpaperAdapter
-            setHasFixedSize(true)
-            itemAnimator = null
 
-            viewTreeObserver.addOnGlobalLayoutListener {
-                layoutManager.invalidateSpanAssignments()
-            }
         }
     }
 

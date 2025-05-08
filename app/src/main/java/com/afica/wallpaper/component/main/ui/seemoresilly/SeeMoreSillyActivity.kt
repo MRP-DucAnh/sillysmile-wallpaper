@@ -13,9 +13,7 @@ import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.StaggeredGridLayoutManager
 import com.afica.wallpaper.R
 import com.afica.wallpaper.base.activity.BaseActivity
-import com.afica.wallpaper.component.main.ui.animationsetting.AnimationSettingActivity
-import com.afica.wallpaper.component.main.ui.fragment.seemore4k.SeeMoreWallpaperAdapter
-import com.afica.wallpaper.component.main.ui.seemoredouble.SeeMoreDoubleViewModel
+
 import com.afica.wallpaper.component.main.ui.settings.SettingsActivity
 import com.afica.wallpaper.component.main.ui.showlivewallpaper.ShowLiveWallpaperActivity
 import com.afica.wallpaper.component.main.ui.viewwallpaperactivity.ShowWallpaperActivity

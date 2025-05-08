@@ -47,19 +47,16 @@ class FavoriteSillySmileTabFragment : BaseFragment<FragmentFavoriteSillySmileTab
 
 
     private fun setupRecyclerView() {
-        wallpaperAdapter = FavoriteSillySmileTabAdapter(requireContext())
-        val layoutManager = StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL)
-        layoutManager.gapStrategy = StaggeredGridLayoutManager.GAP_HANDLING_NONE
+        wallpaperAdapter = FavoriteSillySmileTabAdapter(requireContext()){ wallpaper ->
+            AppMemmory.currentLiveWallpaper = wallpaper
+            AppMemmory.currentVideoPath = wallpaper.path
+            startActivity(Intent(requireContext(), ShowLiveWallpaperActivity::class.java))
+        }
 
         viewBinding.recyclerView.apply {
-            this.layoutManager = layoutManager
+            this.layoutManager = androidx.recyclerview.widget.LinearLayoutManager(requireContext())
             adapter = wallpaperAdapter
-            setHasFixedSize(true)
-            itemAnimator = null
 
-            viewTreeObserver.addOnGlobalLayoutListener {
-                layoutManager.invalidateSpanAssignments()
-            }
         }
 
         wallpaperAdapter.onLongSelectionChanged = { isSelecting ->
@@ -106,11 +103,7 @@ class FavoriteSillySmileTabFragment : BaseFragment<FragmentFavoriteSillySmileTab
 
         }
 
-        wallpaperAdapter.onClick = { wallpaper ->
-            AppMemmory.currentLiveWallpaper = wallpaper
-            AppMemmory.currentVideoPath = wallpaper.path
-            startActivity(Intent(requireContext(), ShowLiveWallpaperActivity::class.java))
-        }
+
     }
 
     override fun onPause() {

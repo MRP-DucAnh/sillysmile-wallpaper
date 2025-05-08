@@ -2,22 +2,18 @@ package com.afica.wallpaper.component.main.ui.seemoredouble
 
 import android.content.Intent
 import android.graphics.Rect
-import android.os.Bundle
+
 import android.view.View
-import androidx.activity.enableEdgeToEdge
+
 import androidx.activity.viewModels
-import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.navigation.fragment.findNavController
+
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.afica.wallpaper.R
 import com.afica.wallpaper.base.activity.BaseActivity
-import com.afica.wallpaper.component.main.ui.animationsetting.AnimationSettingActivity
-import com.afica.wallpaper.component.main.ui.fragment.seemore4k.SeeMoreWallpaperAdapter
+
 import com.afica.wallpaper.component.main.ui.settings.SettingsActivity
-import com.afica.wallpaper.component.main.ui.showlivewallpaper.ShowLiveWallpaperViewModel
+
 import com.afica.wallpaper.component.main.ui.viewdoblewallpaper.ViewDoubleWallpaperActivity
 import com.afica.wallpaper.data.AppMemmory
 import com.afica.wallpaper.databinding.ActivitySeeMoreDoubleBinding

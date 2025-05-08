@@ -13,10 +13,9 @@ import androidx.recyclerview.widget.StaggeredGridLayoutManager
 import com.afica.wallpaper.R
 import com.afica.wallpaper.base.fragment.BaseFragment
 import com.afica.wallpaper.component.main.ui.bottombarfragment.favorite.FavoriteFragment
-import com.afica.wallpaper.component.main.ui.bottombarfragment.favorite.FavoriteViewModel
+
 import com.afica.wallpaper.component.main.ui.bottombarfragment.favorite.OnDeleteRequested
-import com.afica.wallpaper.component.main.ui.fragment.seemore4k.SeeMoreWallpaperAdapter
-import com.afica.wallpaper.component.main.ui.showlivewallpaper.ShowLiveWallpaperActivity
+
 import com.afica.wallpaper.component.main.ui.viewwallpaperactivity.ShowWallpaperActivity
 import com.afica.wallpaper.data.AppMemmory
 import com.afica.wallpaper.databinding.FragmentFavoriteWallpaperTabBinding

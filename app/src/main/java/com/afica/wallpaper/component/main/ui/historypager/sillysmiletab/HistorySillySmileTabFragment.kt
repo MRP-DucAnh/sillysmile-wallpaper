@@ -48,19 +48,16 @@ class HistorySillySmileTabFragment : BaseFragment<FragmentHistorySillySmileTabBi
 
 
     private fun setupRecyclerView() {
-        wallpaperAdapter = FavoriteSillySmileTabAdapter(requireContext())
-        val layoutManager = StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL)
-        layoutManager.gapStrategy = StaggeredGridLayoutManager.GAP_HANDLING_NONE
+        wallpaperAdapter = FavoriteSillySmileTabAdapter(requireContext()){ wallpaper ->
+            AppMemmory.currentLiveWallpaper = wallpaper
+            AppMemmory.currentVideoPath = wallpaper.path
+            startActivity(Intent(requireContext(), ShowLiveWallpaperActivity::class.java))
+        }
 
         viewBinding.recyclerView.apply {
-            this.layoutManager = layoutManager
+            this.layoutManager = androidx.recyclerview.widget.LinearLayoutManager(requireContext())
             adapter = wallpaperAdapter
-            setHasFixedSize(true)
-            itemAnimator = null
 
-            viewTreeObserver.addOnGlobalLayoutListener {
-                layoutManager.invalidateSpanAssignments()
-            }
         }
 
         wallpaperAdapter.onLongSelectionChanged = { isSelecting ->
@@ -68,29 +65,6 @@ class HistorySillySmileTabFragment : BaseFragment<FragmentHistorySillySmileTabBi
         }
     }
 
-//    private fun setupRecyclerView() {
-//
-//
-//        wallpaperAdapter = FavoriteSillySmileTabAdapter(requireContext())
-//
-//        viewBinding.recyclerView.apply {
-//            layoutManager = GridLayoutManager(context, 2)
-//            adapter = wallpaperAdapter
-//            addItemDecoration(object : RecyclerView.ItemDecoration() {
-//                override fun getItemOffsets(outRect: Rect, view: View, parent: RecyclerView, state: RecyclerView.State) {
-//                    val spacing = 16
-//                    outRect.left = spacing / 2
-//                    outRect.right = spacing / 2
-//                    outRect.bottom = spacing / 2
-//                }
-//            })
-//        }
-//
-//        wallpaperAdapter.onLongSelectionChanged = { isSelecting ->
-//            (parentFragment as? HistoryFragment)?.setVisibilityDeleteIcon(isSelecting)
-//        }
-//
-//    }
 
     override fun initObserver() {
         super.initObserver()
@@ -107,11 +81,7 @@ class HistorySillySmileTabFragment : BaseFragment<FragmentHistorySillySmileTabBi
 
         }
 
-        wallpaperAdapter.onClick = { wallpaper ->
-            AppMemmory.currentLiveWallpaper = wallpaper
-            AppMemmory.currentVideoPath = wallpaper.path
-            startActivity(Intent(requireContext(), ShowLiveWallpaperActivity::class.java))
-        }
+
     }
 
     override fun onPause() {

@@ -2,6 +2,7 @@ package com.afica.wallpaper.component.main.adapter
 
 import android.content.Context
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import androidx.constraintlayout.widget.ConstraintSet
@@ -21,9 +22,17 @@ abstract class BaseSillySmileGroupAdapter<T>(
         groups = items.chunked(3).map { chunk ->
             SillySmileGroup(
                 largeItem = chunk.getOrNull(0) ?: chunk.last(),
+//                    chunk[0],
+
                 smallItem1 = chunk.getOrNull(1) ?: chunk.last(),
+//                    chunk.getOrNull(1),
+//                    chunk.getOrNull(1) ?: chunk.last(),
                 smallItem2 = chunk.getOrNull(2) ?: chunk.last(),
+//                    chunk.getOrNull(2),
+
                 isLargeOnLeft = Random.nextBoolean()
+//                    if(chunk.getOrNull(1) == null || chunk.getOrNull(2) == null) true else Random.nextBoolean()
+
             )
         }
         notifyDataSetChanged()
@@ -55,8 +64,18 @@ abstract class BaseSillySmileGroupAdapter<T>(
         }
 
         loadThumbnail(context, group.largeItem, binding.imageLarge)
-        loadThumbnail(context, group.smallItem1, binding.imageSmall1)
-        loadThumbnail(context, group.smallItem2, binding.imageSmall2)
+        if (group.smallItem1 != null){
+            loadThumbnail(context, group.smallItem1, binding.imageSmall1)
+        } else {
+            binding.cardViewSmall1.visibility = View.GONE
+        }
+
+        if (group.smallItem2 != null){
+            loadThumbnail(context, group.smallItem2, binding.imageSmall2)
+        } else {
+            binding.cardViewSmall2.visibility = View.GONE
+        }
+
 
         binding.cardViewLarge.setSafeOnClickListener {
             onItemClick(group.largeItem)
@@ -114,13 +133,13 @@ abstract class BaseSillySmileGroupAdapter<T>(
         set.applyTo(binding.root)
     }
 
-    abstract fun loadThumbnail(context: Context, item: T, imageView: ImageView)
-    abstract fun onItemClick(item: T)
+    abstract fun loadThumbnail(context: Context, item: T?, imageView: ImageView)
+    abstract fun onItemClick(item: T?)
 
     data class SillySmileGroup<T>(
-        val largeItem: T,
-        val smallItem1: T,
-        val smallItem2: T,
+        val largeItem: T?,
+        val smallItem1: T?,
+        val smallItem2: T?,
         val isLargeOnLeft: Boolean
     )
 }
