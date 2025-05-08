@@ -59,7 +59,7 @@ class LanguageActivity : BaseActivity<ActivityLanguageBinding>() {
 
 //        viewBinding.toolBar.btnRight.setImageResource(R.drawable.ic_done)
         if(!spManager.hasChosenLanguage()){
-            viewBinding.toolBar.btnLeft.isVisible =true
+            viewBinding.toolBar.btnLeft.isVisible =false
         }
         viewBinding.toolBar.btnRight.setOnClickListener {
             if (languageAdapter.dataSet.find { it.selected } != null) {

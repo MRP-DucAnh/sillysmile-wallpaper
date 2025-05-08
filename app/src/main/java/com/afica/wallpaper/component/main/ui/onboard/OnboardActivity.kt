@@ -116,7 +116,7 @@ class OnboardActivity : BaseActivity<ActivityOnboardBinding>() {
                     setupViewOb(
                         getString(R.string.onboard_title_3),
                         getString(R.string.onboard_desc_3),
-                        getString(R.string.onboard_btn_start)
+                        getString(R.string.onboard_btn_next)
                     )
                     hideViewsForFullScreenAds(false)
 //                    viewBinding.frAdsNative.isVisible = false
