@@ -19,6 +19,7 @@ import com.afica.wallpaper.base.activity.BaseActivity
 import com.afica.wallpaper.component.main.ui.videopreview.VideoPreviewActivity
 import com.afica.wallpaper.data.AppMemmory
 import com.afica.wallpaper.databinding.ActivityAnimationSettingBinding
+import com.afica.wallpaper.utils.ads.BannerAdsUtils
 import com.afica.wallpaper.utils.handledoubleclick.setSafeOnClickListener
 import com.afica.wallpaper.utils.video.ViewToVideoRecorder
 import com.afica.wallpaper.utils.wallpaperhelper.VideoLiveWallpaperService
@@ -58,6 +59,7 @@ class AnimationSettingActivity : BaseActivity<ActivityAnimationSettingBinding>()
 
     override fun initViews() {
         super.initViews()
+        BannerAdsUtils.initBannerAll(this, this, viewBinding.frAdsBanner)
 
 //        videoPath = copyAssetToCache(this, AppMemmory.currentVideoPath)
 

@@ -24,4 +24,6 @@ object AppMemmory {
     var currentLiveWallpaper: LiveWallpaperModel = LiveWallpaperModel()
 
     var sourceWallpaper: String = "all"
+
+    var isGoFromSetting: Boolean = false
 }

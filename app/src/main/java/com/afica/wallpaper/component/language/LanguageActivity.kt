@@ -4,23 +4,30 @@ import android.content.Intent
 import android.graphics.Typeface
 import android.text.Editable
 import android.text.TextWatcher
+import android.util.Log
 import android.view.View
 import androidx.activity.viewModels
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.ads.admob.helper.adnative.params.AdNativeState
+
 
 import com.afica.wallpaper.R
 import com.afica.wallpaper.base.activity.BaseActivity
 import com.afica.wallpaper.component.main.MainActivity
 import com.afica.wallpaper.component.main.ui.home.HomeActivity
 import com.afica.wallpaper.component.main.ui.onboard.OnboardActivity
+import com.afica.wallpaper.data.AppMemmory
 import com.afica.wallpaper.databinding.ActivityLanguageBinding
 import com.afica.wallpaper.domain.layer.LanguageModel
 import com.afica.wallpaper.utils.LocaleHelper
 import com.afica.wallpaper.utils.SpManager
+import com.afica.wallpaper.utils.ads.NativeAdsUtils
 import com.afica.wallpaper.utils.setAppLanguage
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -38,15 +45,19 @@ class LanguageActivity : BaseActivity<ActivityLanguageBinding>() {
     }
 
     override fun initViews() {
-//        NativeAdsUtils.initSpManager(SpManager.getInstance(thiscom.afficaglobal.callscreen.component.language.LanguageActivity))
-//        loadOnBoardingNativeAd()
+        loadOnBoardingNativeAd()
+        viewBinding.rclLanguage.adapter = languageAdapter
+        viewBinding.rclLanguage.layoutManager = LinearLayoutManager(this)
         viewBinding.rclLanguage.adapter = languageAdapter
         languageAdapter.onClick = {
             languageAdapter.selectLanguage(it.languageCode)
             languageAdapter.selectedLanguage()?.let { languageModel ->
                 selectLanguageModel = languageModel
             }
-//            initNativeAd2()
+            if (!AppMemmory.isGoFromSetting){
+                initNativeAd2()
+                AppMemmory.isGoFromSetting = true
+            }
         }
 
         viewBinding.toolBar.btnLeft.setOnClickListener {
@@ -55,9 +66,6 @@ class LanguageActivity : BaseActivity<ActivityLanguageBinding>() {
         viewBinding.toolBar.btnRight.visibility = View.VISIBLE
         viewBinding.toolBar.tvTitle.text = resources.getString(R.string.language)
         viewBinding.toolBar.tvTitle.setTextColor(resources.getColor(R.color.text_color, theme))
-//        viewBinding.toolBar.tvTitle.typeface = Typeface.createFromAsset(assets,"fonts/bevietnampro.ttf")
-
-//        viewBinding.toolBar.btnRight.setImageResource(R.drawable.ic_done)
         if(!spManager.hasChosenLanguage()){
             viewBinding.toolBar.btnLeft.isVisible =false
         }
@@ -103,7 +111,7 @@ class LanguageActivity : BaseActivity<ActivityLanguageBinding>() {
         }
 
 
-//        initNativeAd1()
+        initNativeAd1()
     }
 
     override fun initData() {
@@ -111,30 +119,99 @@ class LanguageActivity : BaseActivity<ActivityLanguageBinding>() {
 
     }
 
-//    private fun initNativeAd1() {
-//        lifecycleScope.launch(Dispatchers.Main) {
-//            NativeAdsUtils.nativeLanguageA?.let { adHelper ->
-//                viewBinding.frAdsNative.let { adHelper.setNativeContentView(it) }
-//                viewBinding.shimmerContainerNative.let { adHelper.setShimmerLayoutView(it.shimmerContainerNative) }
-//                adHelper.nativeAd?.let { AdNativeState.Loaded(it) }?.let { adHelper.handleShowAds(it) }
-//            }
-//        }
-//    }
-//
-//    private fun initNativeAd2() {
-//        lifecycleScope.launch(Dispatchers.Main) {
-//            NativeAdsUtils.nativeLanguage2?.let { adHelper ->
-//                viewBinding.frAdsNative.let { adHelper.setNativeContentView(it) }
-//                viewBinding.shimmerContainerNative.let { adHelper.setShimmerLayoutView(it.shimmerContainerNative) }
-//                adHelper.nativeAd?.let { AdNativeState.Loaded(it) }?.let { adHelper.handleShowAds(it) }
-//            }
-//        }
-//    }
-
-    private fun loadOnBoardingNativeAd() {
-//        NativeAdsUtils.loadOnBoardingNativeAd(this)
-//        NativeAdsUtils.loadOnboardingFullScreen2fWithFallback(this)
+    private fun initNativeAd1() {
+        lifecycleScope.launch(Dispatchers.Main) {
+            NativeAdsUtils.nativeLanguageA?.let { adHelper ->
+                viewBinding.frAdsNative.let { adHelper.setNativeContentView(it) }
+                viewBinding.shimmerContainerNative.let { adHelper.setShimmerLayoutView(it.shimmerContainerNative) }
+                adHelper.nativeAd?.let { AdNativeState.Loaded(it) }?.let { adHelper.handleShowAds(it) }
+            }
+//                ?:run{
+//                    reloadNativeLanguage1AndShow()
+//                }
+        }
     }
 
+    private fun initNativeAd2() {
+        Log.d("AdDebug", "initNativeAd2()")
+        lifecycleScope.launch(Dispatchers.Main) {
+            NativeAdsUtils.nativeLanguage2?.let { adHelper ->
+                viewBinding.frAdsNative.let { adHelper.setNativeContentView(it) }
+                viewBinding.shimmerContainerNative.let { adHelper.setShimmerLayoutView(it.shimmerContainerNative) }
+                adHelper.nativeAd?.let { AdNativeState.Loaded(it) }?.let { adHelper.handleShowAds(it) }
+            }
+//                ?:run{
+//                    reloadNativeLanguage2AndShow()
+//                }
+        }
 
+    }
+
+    private fun loadOnBoardingNativeAd() {
+        val  shouldLoadAds = spManager.hasChosenLanguage()
+        Log.d("AdDebug", "loadOnBoardingNativeAd: $shouldLoadAds")
+        if (!shouldLoadAds){
+            NativeAdsUtils.loadNativeOb1(this)
+            NativeAdsUtils.loadNativeOb2(this)
+            NativeAdsUtils.loadNativeFullScreen(this)
+        }
+    }
+
+    fun reloadNativeLanguage1AndShow(){
+        NativeAdsUtils.loadNativeLanguage1(this)
+        lifecycleScope.launch {
+            NativeAdsUtils.nativeLanguageA?.getAdNativeState()?.collect { state ->
+                when (state) {
+                    is AdNativeState.Loaded -> {
+                        NativeAdsUtils.nativeLanguageA?.let { adHelper ->
+                            viewBinding.frAdsNative.let { adHelper.setNativeContentView(it) }
+                            viewBinding.shimmerContainerNative.let {
+                                adHelper.setShimmerLayoutView(it.shimmerContainerNative)
+                            }
+                            adHelper.handleShowAds(state)
+                        }
+                        cancel() // dừng collect
+                    }
+
+                    is AdNativeState.Fail -> {
+                        Log.d("AdDebug", "Load lại quảng cáo thất bại")
+                        viewBinding.frAdsNative.visibility = View.GONE
+                        cancel()
+                    }
+
+                    else -> {}
+                }
+            }
+
+        }
+    }
+
+    fun reloadNativeLanguage2AndShow(){
+        NativeAdsUtils.loadNativeLanguage1(this)
+        lifecycleScope.launch {
+            NativeAdsUtils.nativeLanguage2?.getAdNativeState()?.collect { state ->
+                when (state) {
+                    is AdNativeState.Loaded -> {
+                        NativeAdsUtils.nativeLanguage2?.let { adHelper ->
+                            viewBinding.frAdsNative.let { adHelper.setNativeContentView(it) }
+                            viewBinding.shimmerContainerNative.let {
+                                adHelper.setShimmerLayoutView(it.shimmerContainerNative)
+                            }
+                            adHelper.handleShowAds(state)
+                        }
+                        cancel() // dừng collect
+                    }
+
+                    is AdNativeState.Fail -> {
+                        Log.d("AdDebug", "Load lại quảng cáo thất bại")
+                        viewBinding.frAdsNative.visibility = View.GONE
+                        cancel()
+                    }
+
+                    else -> {}
+                }
+            }
+
+        }
+    }
 }

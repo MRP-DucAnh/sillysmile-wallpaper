@@ -19,6 +19,7 @@ import com.afica.wallpaper.component.main.ui.showlivewallpaper.ShowLiveWallpaper
 import com.afica.wallpaper.component.main.ui.viewwallpaperactivity.ShowWallpaperActivity
 import com.afica.wallpaper.data.AppMemmory
 import com.afica.wallpaper.databinding.ActivitySeeMoreSillyBinding
+import com.afica.wallpaper.utils.ads.BannerAdsUtils
 import com.afica.wallpaper.utils.handledoubleclick.setSafeOnClickListener
 import dagger.hilt.android.AndroidEntryPoint
 import kotlin.getValue
@@ -35,6 +36,8 @@ class SeeMoreSillyActivity : BaseActivity<ActivitySeeMoreSillyBinding>() {
     }
     override fun initViews() {
         super.initViews()
+        BannerAdsUtils.initBannerAll(this, this, viewBinding.frAdsBanner)
+
         wallpaperAdapter = SillySmileGroupAdapter(this)
         setupRecyclerView()
         setUpToolBar()

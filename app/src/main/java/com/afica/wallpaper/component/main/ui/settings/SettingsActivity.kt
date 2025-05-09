@@ -17,14 +17,18 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.LinearLayoutManager
+
 import com.afica.wallpaper.BuildConfig
 
 import com.afica.wallpaper.R
 import com.afica.wallpaper.base.activity.BaseActivity
 import com.afica.wallpaper.component.language.LanguageActivity
+import com.afica.wallpaper.data.AppMemmory
 import com.afica.wallpaper.databinding.ActivitySettingsBinding
 import com.afica.wallpaper.utils.Constant
 import com.afica.wallpaper.utils.Logger
+import com.afica.wallpaper.utils.ads.BannerAdsUtils
+import com.afica.wallpaper.utils.ads.NativeAdsUtils
 import com.afica.wallpaper.utils.dialog.DialogManager
 import com.google.android.ump.UserMessagingPlatform
 
@@ -45,6 +49,7 @@ class SettingsActivity : BaseActivity<ActivitySettingsBinding>(){
     override fun initViews() {
         super.initViews()
         setUpToolBarView()
+        BannerAdsUtils.initBannerAll(this, this, viewBinding.frAdsBanner)
 
         settingsAdapter = SettingsAdapter(this)
 
@@ -58,6 +63,8 @@ class SettingsActivity : BaseActivity<ActivitySettingsBinding>(){
             it ->
             when (it.id){
                1 ->{
+                    loadLanguageNativeAd()
+                   AppMemmory.isGoFromSetting = true
                     startActivity(Intent(this@SettingsActivity, LanguageActivity::class.java))
                }
                 2->{
@@ -164,6 +171,12 @@ class SettingsActivity : BaseActivity<ActivitySettingsBinding>(){
     override fun onResume() {
         super.onResume()
         initBannerAd()
+    }
+
+    fun loadLanguageNativeAd() {
+        NativeAdsUtils.loadNativeLanguage1(this)
+//        NativeAdsUtils.loadNativeLanguage2(this)
+
     }
 
 

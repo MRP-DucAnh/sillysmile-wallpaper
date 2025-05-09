@@ -24,6 +24,7 @@ import com.afica.wallpaper.data.domain.DoubleWallpaperModel
 import com.afica.wallpaper.data.domain.LiveWallpaperModel
 import com.afica.wallpaper.data.domain.WallpaperModel
 import com.afica.wallpaper.databinding.ActivityShowWallpaperBinding
+import com.afica.wallpaper.utils.ads.BannerAdsUtils
 import com.afica.wallpaper.utils.dialog.SuccessDialogFragment
 import com.afica.wallpaper.utils.handledoubleclick.setSafeOnClickListener
 import com.afica.wallpaper.utils.shareimg.ImageUtils
@@ -55,6 +56,8 @@ class ShowWallpaperActivity : BaseActivity<ActivityShowWallpaperBinding>() {
 
     override fun initViews() {
         super.initViews()
+        BannerAdsUtils.initBannerAll(this, this, viewBinding.frAdsBanner)
+
         viewBinding.viewPager.apply {
             // Hiển thị các item bên cạnh
             clipToPadding = false

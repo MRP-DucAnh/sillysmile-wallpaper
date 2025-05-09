@@ -14,17 +14,17 @@
         android:scaleType="centerCrop"
         />
 
-<!--    <FrameLayout-->
-<!--        android:id="@+id/frAdsNative"-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="match_parent"-->
+    <FrameLayout
+        android:id="@+id/frAdsNative"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
 
-<!--        app:layout_constraintBottom_toBottomOf="parent">-->
+        app:layout_constraintBottom_toBottomOf="parent">
 
-<!--        <include-->
-<!--            android:id="@+id/shimmerContainerNative"-->
-<!--            layout="@layout/loading_native_fullscreen_view" />-->
-<!--    </FrameLayout>-->
+        <include
+            android:id="@+id/shimmerContainerNative"
+            layout="@layout/loading_native_fullscreen_view" />
+    </FrameLayout>
 
     <LinearLayout
         android:id="@+id/activityViewFrame"

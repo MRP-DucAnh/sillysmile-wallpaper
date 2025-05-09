@@ -10,6 +10,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.afica.wallpaper.R
 import com.afica.wallpaper.base.fragment.BaseFragment
 import com.afica.wallpaper.component.main.ui.animationsetting.AnimationSettingActivity
+import com.afica.wallpaper.component.main.ui.home.HomeActivity
 import com.afica.wallpaper.component.main.ui.seemoredouble.SeeMoreDoubleActivity
 import com.afica.wallpaper.component.main.ui.seemoresilly.SeeMoreSillyActivity
 import com.afica.wallpaper.component.main.ui.settings.SettingsActivity
@@ -163,29 +164,40 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
 
     private fun setupListeners() {
         wallpaperAdapter.onClick = { wallpaper ->
-            AppMemmory.currentWallpaper = wallpaper
-            AppMemmory.sourceWallpaper = "all"
-            findNavController().navigate(R.id.action_homeFragment_to_viewWallpaperFragment)
 
-            AppMemmory.currentWallpapersPos = wallpaperAdapter.getItemPosition(wallpaper)
+            (requireActivity() as? HomeActivity)?.showInterHomeAds {
+                AppMemmory.currentWallpaper = wallpaper
+                AppMemmory.sourceWallpaper = "all"
+                findNavController().navigate(R.id.action_homeFragment_to_viewWallpaperFragment)
+
+                AppMemmory.currentWallpapersPos = wallpaperAdapter.getItemPosition(wallpaper)
+            }
+
         }
 
 
         doubleWallpaperAdapter.onClick = { wallpaper ->
-            AppMemmory.currentDoubleWallpaper = wallpaper
+
+            (requireActivity() as? HomeActivity)?.showInterHomeAds {
+                AppMemmory.currentDoubleWallpaper = wallpaper
 //            findNavController().navigate(R.id.action_homeFragment_to_viewDoubleWallpaperFragment)
-            startActivity(
-                Intent(requireContext(), ViewDoubleWallpaperActivity::class.java)
-            )
+                startActivity(
+                    Intent(requireContext(), ViewDoubleWallpaperActivity::class.java)
+                )
+            }
+
         }
 
         sillySmileAdapter.onClick = { wallpaper ->
-            AppMemmory.currentVideoPath = wallpaper.path
-            AppMemmory.currentLiveWallpaper = wallpaper
+            (requireActivity() as? HomeActivity)?.showInterHomeAds {
+                AppMemmory.currentVideoPath = wallpaper.path
+                AppMemmory.currentLiveWallpaper = wallpaper
 //            findNavController().navigate(R.id.action_homeFragment_to_viewDoubleWallpaperFragment)
-            startActivity(
-                Intent(requireContext(), ShowLiveWallpaperActivity::class.java)
-            )
+                startActivity(
+                    Intent(requireContext(), ShowLiveWallpaperActivity::class.java)
+                )
+            }
+
         }
     }
 
@@ -205,7 +217,6 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
     private fun startSeeMoreDoulbeActivity() {
         startActivity(Intent(requireContext(), SeeMoreDoubleActivity::class.java))
     }
-
 
 
 }

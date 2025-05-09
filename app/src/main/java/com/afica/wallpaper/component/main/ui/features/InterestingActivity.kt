@@ -2,21 +2,27 @@ package com.afica.wallpaper.component.main.ui.features
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
 
 import com.afica.wallpaper.databinding.ActivityInterestingBinding
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.ads.admob.helper.adnative.params.AdNativeState
 import com.afica.wallpaper.R
 import com.afica.wallpaper.base.activity.BaseActivity
 import com.afica.wallpaper.component.main.ui.home.HomeActivity
 import com.afica.wallpaper.utils.SpManager
+import com.afica.wallpaper.utils.ads.NativeAdsUtils
 import com.afica.wallpaper.utils.handledoubleclick.setSafeOnClickListener
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -57,6 +63,7 @@ class InterestingActivity : BaseActivity<ActivityInterestingBinding>() {
             startActivity(Intent(this, HomeActivity::class.java))
             spManager.setChosenLanguage()
         }
+        initNativeFeature()
     }
 
     override fun initObserver() {
@@ -64,6 +71,20 @@ class InterestingActivity : BaseActivity<ActivityInterestingBinding>() {
         viewModel.items.observe(this) { items ->
             interestingAdapter.setData(ArrayList(items))
         }
+    }
+
+    private fun initNativeFeature() {
+            Log.d("AdDebug", "initNativeAd2()")
+            lifecycleScope.launch(Dispatchers.Main) {
+                NativeAdsUtils.nativeFeature?.let { adHelper ->
+                    viewBinding.frAdsNative.let { adHelper.setNativeContentView(it) }
+                    viewBinding.shimmerContainerNative.let { adHelper.setShimmerLayoutView(it.shimmerContainerNative) }
+                    adHelper.nativeAd?.let { AdNativeState.Loaded(it) }?.let { adHelper.handleShowAds(it) }
+                }
+                    ?:run{
+//                        reloadNativeLanguage2AndShow()
+                    }
+            }
     }
 
 }

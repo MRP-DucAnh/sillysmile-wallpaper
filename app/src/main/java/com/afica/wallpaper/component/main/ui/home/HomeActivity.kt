@@ -7,6 +7,8 @@ import android.graphics.Typeface
 import android.view.View
 import android.widget.PopupMenu
 import androidx.navigation.fragment.NavHostFragment
+import com.afica.wallpaper.App
+import com.afica.wallpaper.BuildConfig
 import com.afica.wallpaper.R
 import com.afica.wallpaper.base.activity.BaseActivity
 import com.afica.wallpaper.component.main.ui.animationsetting.AnimationSettingActivity
@@ -18,6 +20,9 @@ import com.afica.wallpaper.databinding.ActivityHomeBinding
 import com.afica.wallpaper.utils.FileManager
 import com.afica.wallpaper.utils.ImagePicker
 import com.afica.wallpaper.utils.VideoPicker
+import com.afica.wallpaper.utils.ads.AdPlacement
+import com.afica.wallpaper.utils.ads.BannerAdsUtils
+import com.afica.wallpaper.utils.ads.InterAdsUtils
 
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -46,6 +51,7 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>()
         super.initViews()
 
         FileManager.deleteAllExportedVideos(this)
+        BannerAdsUtils.initBannerAll(this, this, viewBinding.frAdsBanner)
 
         val navHostFragment = supportFragmentManager.findFragmentById(R.id.fragmentContainerView) as NavHostFragment
         val navController = navHostFragment.navController
@@ -65,10 +71,14 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>()
         // Xóa ảnh đã chọn trước đó
         FileManager.deleteAllImages(this)
 
-
-
-
-
+        //        load quảng cáo Inter_home
+        InterAdsUtils.loadInterAds(
+            this@HomeActivity,
+            BuildConfig.inter_home,
+            AdPlacement.INTER_HOME,
+            firebaseConfigManager.adConfig.enableInterHome
+        )
+        App.appResumeAdHelper?.requestAppOpenResume()
 
     }
 
@@ -105,6 +115,19 @@ class HomeActivity : BaseActivity<ActivityHomeBinding>()
     override fun onResume() {
         super.onResume()
         initBannerAd()
+    }
+
+    fun showInterHomeAds(invoke: (() -> Unit)? = null) {
+        InterAdsUtils.showInterAds(
+            this,
+            this,
+            this,
+            AdPlacement.INTER_HOME,
+            true,
+            action = {
+                invoke?.invoke() // Safe call khi invoke là null
+            }
+        )
     }
 
 

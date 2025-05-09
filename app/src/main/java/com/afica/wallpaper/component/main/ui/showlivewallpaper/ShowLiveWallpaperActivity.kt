@@ -23,6 +23,7 @@ import com.afica.wallpaper.data.AppMemmory
 import com.afica.wallpaper.data.domain.DoubleWallpaperModel
 import com.afica.wallpaper.data.domain.LiveWallpaperModel
 import com.afica.wallpaper.databinding.ActivityShowLiveWallpaperBinding
+import com.afica.wallpaper.utils.ads.BannerAdsUtils
 import com.afica.wallpaper.utils.handledoubleclick.setSafeOnClickListener
 import com.afica.wallpaper.utils.sharevideo.VideoUtils
 import com.afica.wallpaper.utils.wallpaperhelper.VideoLiveWallpaperService
@@ -45,6 +46,7 @@ class ShowLiveWallpaperActivity : BaseActivity<ActivityShowLiveWallpaperBinding>
     override fun initViews() {
         super.initViews()
         setUpToolBarView()
+        BannerAdsUtils.initBannerAll(this, this, viewBinding.frAdsBanner)
 
         viewBinding.viewPager.apply {
             // Hiển thị các item bên cạnh

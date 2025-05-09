@@ -50,4 +50,14 @@
         android:layout_marginTop="20dp"
         />
 
+    <FrameLayout
+        android:id="@+id/frAdsBanner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <include layout="@layout/layout_banner_control" />
+    </FrameLayout>
+
+
 </androidx.constraintlayout.widget.ConstraintLayout>

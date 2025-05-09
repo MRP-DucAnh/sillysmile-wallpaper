@@ -8,10 +8,11 @@ data class AdConfig(
     @SerializedName("native_language") @Expose var enableNativeLanguage: Boolean = true,
     @SerializedName("native_language_s2") @Expose var enableNativeLanguageS2: Boolean = true,
     @SerializedName("native_onboarding") @Expose var enableNativeOnBoarding: Boolean = true,
+    @SerializedName("native_feature") @Expose var enableNativeFeature: Boolean = true,
 
     @SerializedName("app_open") @Expose var enableAppOpen: Boolean = true,
     @SerializedName("inter_home") @Expose var enableInterHome: Boolean = true,
     @SerializedName("banner_splash") @Expose var enableBannerSplash: Boolean = true,
-    @SerializedName("banner_splash_all_screen") @Expose var enableBannerSplashAllScreen: Boolean = true,
+    @SerializedName("banner_all_screen") @Expose var enableBannerAllScreen: Boolean = true,
     @SerializedName("native_full_screen") @Expose var enableNativeFullscreen: Boolean = true
 )
