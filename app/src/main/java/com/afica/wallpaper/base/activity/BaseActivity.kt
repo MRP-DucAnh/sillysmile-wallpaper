@@ -1,14 +1,17 @@
 package com.afica.wallpaper.base.activity
 
 import android.content.Context
+import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
 import android.view.View
+import android.view.ViewGroup
 import android.view.WindowManager
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.commit
@@ -60,6 +63,22 @@ abstract class BaseActivity<V : ViewBinding> : AppCompatActivity() {
                 onBack()
             }
         })
+    }
+
+    fun setFullscreen() {
+        applyFitsSystemWindows(viewBinding.root.rootView, false)
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        window.statusBarColor = Color.TRANSPARENT
+        WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars = true
+    }
+
+    private fun applyFitsSystemWindows(view: View?, fitSystemWindows: Boolean) {
+        if (view is ViewGroup) {
+            ViewCompat.setFitsSystemWindows(view, fitSystemWindows)
+            for (i in 0 until view.childCount) {
+                applyFitsSystemWindows(view.getChildAt(i), fitSystemWindows)
+            }
+        }
     }
 
 //    open fun initStatusBarColor(): Int = R.color.colorPrimary

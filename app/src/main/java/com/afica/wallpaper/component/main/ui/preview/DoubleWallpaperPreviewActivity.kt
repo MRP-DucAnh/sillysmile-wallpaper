@@ -21,6 +21,7 @@ import com.afica.wallpaper.component.main.ui.preview.WallpaperPreviewActivity
 import com.afica.wallpaper.component.main.ui.viewwallpaperactivity.SetAsBottomDialogFragment
 import com.afica.wallpaper.data.AppMemmory
 import com.afica.wallpaper.databinding.ActivityDoubleWallpaperPreviewBinding
+import com.afica.wallpaper.utils.ads.BannerAdsUtils
 import com.afica.wallpaper.utils.dialog.SuccessDialogFragment
 import com.afica.wallpaper.utils.handledoubleclick.setSafeOnClickListener
 import com.afica.wallpaper.utils.shareimg.ImageUtils
@@ -41,6 +42,7 @@ class DoubleWallpaperPreviewActivity : BaseActivity<ActivityDoubleWallpaperPrevi
     }
     override fun initViews() {
         super.initViews()
+        BannerAdsUtils.initBannerAll(this, this, viewBinding.frAdsBanner)
 
 
         setupViewPager()

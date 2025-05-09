@@ -15,6 +15,7 @@ import com.afica.wallpaper.R
 import com.afica.wallpaper.base.activity.BaseActivity
 import com.afica.wallpaper.data.AppMemmory
 import com.afica.wallpaper.databinding.ActivityVideoPreviewBinding
+import com.afica.wallpaper.utils.ads.BannerAdsUtils
 import com.afica.wallpaper.utils.handledoubleclick.setSafeOnClickListener
 import com.afica.wallpaper.utils.video.ViewToVideoRecorder
 import com.google.android.exoplayer2.C
@@ -53,6 +54,8 @@ class VideoPreviewActivity : BaseActivity<ActivityVideoPreviewBinding>() {
 
     override fun initViews() {
         super.initViews()
+        BannerAdsUtils.initBannerAll(this, this, viewBinding.frAdsBanner)
+
         setUpToolBarView()
     }
 

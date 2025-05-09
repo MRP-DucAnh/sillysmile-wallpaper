@@ -275,7 +275,7 @@ dependencies {
     implementation ("com.faltenreich:skeletonlayout:5.0.0")
 
 
-
+    implementation ("com.github.razaghimahdi:Android-Loading-Dots:1.3.2")
 }
 
 // Allow references to generated code

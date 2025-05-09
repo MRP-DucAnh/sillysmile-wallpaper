@@ -21,6 +21,7 @@ import com.afica.wallpaper.component.main.ui.viewwallpaperactivity.SetAsBottomDi
 import com.afica.wallpaper.component.main.ui.viewwallpaperactivity.WallpaperViewModel
 import com.afica.wallpaper.data.AppMemmory
 import com.afica.wallpaper.databinding.ActivityWallpaperPreviewBinding
+import com.afica.wallpaper.utils.ads.BannerAdsUtils
 import com.afica.wallpaper.utils.dialog.SuccessDialogFragment
 import com.afica.wallpaper.utils.handledoubleclick.setSafeOnClickListener
 import com.afica.wallpaper.utils.shareimg.ImageUtils
@@ -44,6 +45,7 @@ class WallpaperPreviewActivity : BaseActivity<ActivityWallpaperPreviewBinding>()
 
     override fun initViews() {
         super.initViews()
+        BannerAdsUtils.initBannerAll(this, this, viewBinding.frAdsBanner)
 
         loadImageFromAssets(AppMemmory.currentWallpaper.path,viewBinding.previewImg)
 

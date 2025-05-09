@@ -63,19 +63,21 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
-    <ProgressBar
+
+
+    <com.razzaghimahdi78.dotsloading.linear.LoadingFady
         android:id="@+id/progressBar"
-        style="?android:attr/progressBarStyleHorizontal"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true"
-        android:layout_marginHorizontal="@dimen/size20"
-        android:layout_marginBottom="@dimen/size20"
-        android:indeterminate="true"
-        android:indeterminateTint="@color/color_main"
+        app:dots_color="@color/color_main"
+        app:dots_count="5"
+        app:dots_duration="500"
+        app:dots_size="8dp"
+
         app:layout_constraintBottom_toTopOf="@+id/frAdsBanner"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toStartOf="parent"
+        />
 
     <FrameLayout
         android:id="@+id/frAdsBanner"

@@ -15,7 +15,6 @@ import com.ads.admob.helper.adnative.params.AdNativeState
 
 import com.afica.wallpaper.R
 import com.afica.wallpaper.base.activity.BaseActivity
-import com.afica.wallpaper.component.main.MainActivity
 import com.afica.wallpaper.component.main.ui.home.HomeActivity
 import com.afica.wallpaper.component.main.ui.onboard.OnboardActivity
 import com.afica.wallpaper.data.AppMemmory

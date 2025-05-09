@@ -204,7 +204,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
     private fun  setUpToolBar(){
         viewBinding.toolBar.tvTitle.text = getString(R.string.discoverwallpapers)
         viewBinding.toolBar.btnRight.visibility = View.VISIBLE
-        viewBinding.toolBar.btnRightImg.setImageResource(R.drawable.icon_settings)
+        viewBinding.toolBar.btnRightImg.setImageResource(R.drawable.setting_ic)
         viewBinding.toolBar.btnRight.setOnClickListener {
             startActivity(Intent(requireContext(), SettingsActivity::class.java))
         }

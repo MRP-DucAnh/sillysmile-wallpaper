@@ -29,6 +29,7 @@ import com.afica.wallpaper.data.domain.DoubleWallpaperModel
 import com.afica.wallpaper.data.local.entities.DoubleWallpaperEntity
 import com.afica.wallpaper.databinding.ActivityVideoPreviewBinding
 import com.afica.wallpaper.databinding.ActivityViewDoubleWallpaperBinding
+import com.afica.wallpaper.utils.ads.BannerAdsUtils
 import com.afica.wallpaper.utils.dialog.DialogManager
 import com.afica.wallpaper.utils.dialog.SuccessDialogFragment
 
@@ -57,6 +58,7 @@ class ViewDoubleWallpaperActivity : BaseActivity<ActivityViewDoubleWallpaperBind
 
     override fun initViews() {
         super.initViews()
+        BannerAdsUtils.initBannerAll(this, this, viewBinding.frAdsBanner)
         val currentDoubleWallpaper = AppMemmory.currentDoubleWallpaper
         viewBinding.apply {
             loadImageFromAssets(currentDoubleWallpaper.lockScreenPath, lockscreenImg)
