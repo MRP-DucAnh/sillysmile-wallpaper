@@ -71,6 +71,8 @@ android {
             )
         }
     }
+
+
 // sửa lỗi ngôn ngữ
     bundle {
         language {
@@ -159,7 +161,7 @@ android {
 
 
 dependencies {
-//    implementation(project(mapOf("path" to ":ads")))
+    implementation(project(mapOf("path" to ":ads")))
     implementation("androidx.core:core-ktx:1.16.0")
     implementation("androidx.appcompat:appcompat:1.7.0")
     implementation("com.google.android.material:material:1.12.0")

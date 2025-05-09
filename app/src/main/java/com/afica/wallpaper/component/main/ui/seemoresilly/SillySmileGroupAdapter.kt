@@ -79,6 +79,7 @@ class SillySmileGroupAdapter(
     private fun rearrangeConstraint(binding: ItemSillySmileGroupBinding, largeLeft: Boolean) {
         val set = ConstraintSet()
         set.clone(binding.root)
+        val margin = 5.dpToPx()
 
         val cardViewLarge = binding.cardViewLarge
         val cardViewSmall1 = binding.cardViewSmall1
@@ -89,32 +90,32 @@ class SillySmileGroupAdapter(
             set.clear(cardViewLarge.id, ConstraintSet.START)
             set.clear(cardViewLarge.id, ConstraintSet.END)
             set.connect(cardViewLarge.id, ConstraintSet.START, ConstraintSet.PARENT_ID, ConstraintSet.START)
-            set.connect(cardViewLarge.id, ConstraintSet.END, guideline.id, ConstraintSet.START, 5.dpToPx())
+            set.connect(cardViewLarge.id, ConstraintSet.END, guideline.id, ConstraintSet.START, margin)
 
             set.clear(cardViewSmall1.id, ConstraintSet.START)
             set.clear(cardViewSmall1.id, ConstraintSet.END)
-            set.connect(cardViewSmall1.id, ConstraintSet.START, guideline.id, ConstraintSet.END, 5.dpToPx())
+            set.connect(cardViewSmall1.id, ConstraintSet.START, guideline.id, ConstraintSet.END, margin)
             set.connect(cardViewSmall1.id, ConstraintSet.END, ConstraintSet.PARENT_ID, ConstraintSet.END)
 
             set.clear(cardViewSmall2.id, ConstraintSet.START)
             set.clear(cardViewSmall2.id, ConstraintSet.END)
-            set.connect(cardViewSmall2.id, ConstraintSet.START, guideline.id, ConstraintSet.END)
+            set.connect(cardViewSmall2.id, ConstraintSet.START, guideline.id, ConstraintSet.END, margin)
             set.connect(cardViewSmall2.id, ConstraintSet.END, ConstraintSet.PARENT_ID, ConstraintSet.END)
         } else {
             set.clear(cardViewLarge.id, ConstraintSet.START)
             set.clear(cardViewLarge.id, ConstraintSet.END)
-            set.connect(cardViewLarge.id, ConstraintSet.START, guideline.id, ConstraintSet.END, 5.dpToPx())
+            set.connect(cardViewLarge.id, ConstraintSet.START, guideline.id, ConstraintSet.END, margin)
             set.connect(cardViewLarge.id, ConstraintSet.END, ConstraintSet.PARENT_ID, ConstraintSet.END)
 
             set.clear(cardViewSmall1.id, ConstraintSet.START)
             set.clear(cardViewSmall1.id, ConstraintSet.END)
             set.connect(cardViewSmall1.id, ConstraintSet.START, ConstraintSet.PARENT_ID, ConstraintSet.START)
-            set.connect(cardViewSmall1.id, ConstraintSet.END, guideline.id, ConstraintSet.START, 5.dpToPx())
+            set.connect(cardViewSmall1.id, ConstraintSet.END, guideline.id, ConstraintSet.START, margin)
 
             set.clear(cardViewSmall2.id, ConstraintSet.START)
             set.clear(cardViewSmall2.id, ConstraintSet.END)
             set.connect(cardViewSmall2.id, ConstraintSet.START, ConstraintSet.PARENT_ID, ConstraintSet.START)
-            set.connect(cardViewSmall2.id, ConstraintSet.END, guideline.id, ConstraintSet.START)
+            set.connect(cardViewSmall2.id, ConstraintSet.END, guideline.id, ConstraintSet.START, margin)
         }
 
         set.applyTo(binding.root)
