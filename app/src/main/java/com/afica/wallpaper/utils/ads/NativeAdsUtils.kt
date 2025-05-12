@@ -103,7 +103,7 @@ object NativeAdsUtils {
             idAds,
             canShowAds = isEnable,
             canReloadAds = false,
-            layoutId = com.ads.admob.R.layout.layout_native_ad_view_type1,
+            layoutId = com.ads.admob.R.layout.layout_native_ad_view_type3,
             adPlacement = placement
         )
         nativeLanguageA = NativeAdHelper(activity, lifecycleOwner, nativeAdConfig).apply {
@@ -122,7 +122,7 @@ object NativeAdsUtils {
             idAds,
             canShowAds = isEnable,
             canReloadAds = false,
-            layoutId = com.ads.admob.R.layout.layout_native_ad_view_type1,
+            layoutId = com.ads.admob.R.layout.layout_native_ad_view_type3,
             adPlacement = placement
         )
         nativeLanguage2 = NativeAdHelper(activity, lifecycleOwner, nativeAdConfig).apply {
