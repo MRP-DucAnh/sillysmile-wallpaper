@@ -16,6 +16,7 @@ import com.ads.admob.data.ContentAd
 import com.ads.admob.helper.appoppen.AppResumeAdConfig
 import com.ads.admob.helper.appoppen.AppResumeAdHelper
 import com.ads.admob.listener.AppOpenAdCallBack
+import com.afica.wallpaper.component.main.ui.animationsetting.AnimationSettingActivity
 
 import com.afica.wallpaper.component.splash.SplashActivity
 import com.afica.wallpaper.di.AppOpenAd
@@ -54,6 +55,7 @@ class App : Application() {
         val listClassInValid = mutableListOf<Class<*>>()
         listClassInValid.add(AdActivity::class.java)
         listClassInValid.add(SplashActivity::class.java)
+        listClassInValid.add(AnimationSettingActivity::class.java)
         val config = AppResumeAdConfig(
             idAds = BuildConfig.appopen_resume,
             listClassInValid = listClassInValid,
